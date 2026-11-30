@@ -16,8 +16,12 @@ export const BASE = process.env.HP_BASE || 'https://www.hustleportal.online'
 
 export const SWEEP_CAPS = {
   tiktok: Number(process.env.TIKTOK_SWEEP_CAP_USD || 0.03),
-  facebook: Number(process.env.FB_SWEEP_CAP_USD || 0.03),
-  run: Number(process.env.RUN_CAP_USD || 0.2),
+  // Boss approved the FB channel go (2026-11-27): 2 calls = $0.2442, so the
+  // default cap now clears one deliberate FB sweep per run.
+  facebook: Number(process.env.FB_SWEEP_CAP_USD || 0.13),
+  // FB channel go means a daily run is now TikTok ~$0.01 + FB $0.2442 — the
+  // old $0.20 run cap would strangle the FB sweep it just approved.
+  run: Number(process.env.RUN_CAP_USD || 0.5),
 }
 
 /** Login as the ops seat; returns the session cookie. Exits 2 on any failure. */
