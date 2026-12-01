@@ -21,6 +21,7 @@ export interface PartnerDigest {
   accounts: number
   newAccountsWeek: number
   activated: number
+  pipelineLeads: number
   managedLeads: number
   shareCents: number
   topupsWeekCents: number
@@ -83,6 +84,16 @@ export async function computePartnerDigest(slug: string): Promise<PartnerDigest 
   }))
 
   const totalReveals = rows.reduce((n, r) => n + r.reveals, 0)
+  // Leads seated in the clients' pipelines (owner: the Kelo lens — how many
+  // prospects each signup is holding, same number the dashboard shows).
+  const leadRows = ids.length > 0
+    ? await db.lead.groupBy({
+        by: ['userId'],
+        where: { userId: { in: ids } },
+        _count: { _all: true },
+      })
+    : []
+  const pipelineLeads = leadRows.reduce((n, r) => n + r._count._all, 0)
   const name = (r: { businessName: string | null; name: string }) => r.businessName || r.name
   // Same closing targets as the dashboard: below one lead is a stalled card,
   // under three is a top-up conversation waiting to happen.
@@ -100,6 +111,7 @@ export async function computePartnerDigest(slug: string): Promise<PartnerDigest 
     accounts: rows.length,
     newAccountsWeek: rows.filter((r) => r.createdAt >= weekAgo).length,
     activated: rows.filter((r) => r.reveals > 0).length,
+    pipelineLeads,
     managedLeads: totalReveals,
     shareCents: totalReveals * REFERRAL_PER_LEAD_CENTS,
     topupsWeekCents: [...topupWeekByUser.values()].reduce((n, v) => n + v, 0),

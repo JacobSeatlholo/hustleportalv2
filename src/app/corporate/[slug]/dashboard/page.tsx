@@ -136,12 +136,32 @@ export default async function PartnerDashboardPage({
       })
     : 0
 
+  // LEADS IN THE PIPELINE (owner: "Kelo must see how many leads each signup
+  // has, like my exec dashboard"): how many prospects HQ / the engines have
+  // seated in each client's CRM, with the stage split. Counts only — the
+  // leads themselves live inside the client's account.
+  const leadStageRows = ids.length > 0
+    ? await db.lead.groupBy({
+        by: ['userId', 'stage'],
+        where: { userId: { in: ids } },
+        _count: { _all: true },
+      })
+    : []
+  const leadsByUser = new Map<string, { total: number; byStage: Record<string, number> }>()
+  for (const r of leadStageRows) {
+    const e = leadsByUser.get(r.userId) ?? { total: 0, byStage: {} }
+    e.total += r._count._all
+    e.byStage[r.stage] = r._count._all
+    leadsByUser.set(r.userId, e)
+  }
+
   const rows = accounts.map((a) => ({
     ...a,
     reveals: revealsByUser.get(a.id) ?? 0,
     lastActive: lastByUser.get(a.id) ?? null,
     topupCents: topupByUser.get(a.id) ?? 0,
     emails: emailByUser.get(a.id) ?? 0,
+    leads: leadsByUser.get(a.id) ?? { total: 0, byStage: {} },
     balance: a.wallet?.balance ?? 0,
   }))
 
@@ -164,6 +184,7 @@ export default async function PartnerDashboardPage({
   const topupTotal = rows.reduce((n, r) => n + r.topupCents, 0)
   const balanceTotal = rows.reduce((n, r) => n + r.balance, 0)
   const emailTotal = rows.reduce((n, r) => n + r.emails, 0)
+  const pipelineLeads = rows.reduce((n, r) => n + r.leads.total, 0)
   // Closing targets: a balance below one managed lead cannot reveal anything —
   // that account needs the top-up conversation now.
   const callNow = rows.filter((r) => r.reveals > 0 && r.balance < MANAGED_PER_LEAD_CENTS)
@@ -218,6 +239,7 @@ export default async function PartnerDashboardPage({
               { icon: Users, big: String(rows.length), small: 'corporate accounts opened through your door' },
               { icon: CalendarClock, big: String(new7), small: `sign-ups in the last 7 days · ${new30} in 30 days` },
               { icon: Zap, big: String(activated), small: 'accounts already revealing leads (activated)' },
+              { icon: Target, big: String(pipelineLeads), small: 'leads seated in your clients\u2019 pipelines, all accounts' },
               { icon: TrendingUp, big: String(totalReveals), small: 'managed leads delivered, all accounts' },
               { icon: Wallet, big: `R${Math.round(shareCents / 100)}`, small: 'your accrued share at R50 per managed lead' },
               { icon: Mail, big: String(emailTotal), small: `emails sent for your clients · ${email30} in the last 30 days` },
@@ -296,6 +318,7 @@ export default async function PartnerDashboardPage({
                         <th className="px-4 py-3 font-semibold">Account</th>
                         <th className="px-4 py-3 font-semibold">Status</th>
                         <th className="px-4 py-3 font-semibold">Opened</th>
+                        <th className="px-4 py-3 font-semibold">Leads in pipeline</th>
                         <th className="px-4 py-3 font-semibold">Balance</th>
                         <th className="px-4 py-3 font-semibold">Leads revealed</th>
                         <th className="px-4 py-3 font-semibold">Top-ups</th>
@@ -323,6 +346,18 @@ export default async function PartnerDashboardPage({
                               </div>
                             </td>
                             <td className="px-4 py-3 text-muted-foreground text-xs">{sast(r.createdAt)}</td>
+                            <td className="px-4 py-3 text-xs">
+                              {r.leads.total > 0 ? (
+                                <span>
+                                  <span className="font-semibold">{r.leads.total}</span>
+                                  <span className="block text-[10px] text-muted-foreground">
+                                    {`NEW ${r.leads.byStage.NEW ?? 0} · CONTACTED ${r.leads.byStage.CONTACTED ?? 0} · LATER ${(r.leads.total - (r.leads.byStage.NEW ?? 0) - (r.leads.byStage.CONTACTED ?? 0))}`}
+                                  </span>
+                                </span>
+                              ) : (
+                                <span className="text-muted-foreground">none yet</span>
+                              )}
+                            </td>
                             <td className="px-4 py-3">
                               <span className={`font-semibold ${r.balance < MANAGED_PER_LEAD_CENTS ? 'text-amber-600' : ''}`}>
                                 {`R${Math.round(r.balance / 100)}`}

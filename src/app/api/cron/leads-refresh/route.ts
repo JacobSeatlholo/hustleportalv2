@@ -5,6 +5,7 @@ import { expleeHotLeads, projectLabelForCampaign } from '@/lib/explee'
 import { getConfig, CONFIG_KEYS } from '@/lib/config'
 import { globalCooldown } from '@/lib/ratelimit'
 import { sweepPendingWelcome } from '@/lib/welcomesweep'
+import { sweepPendingOnboarding } from '@/lib/onboardingmail'
 
 export const maxDuration = 60
 
@@ -192,6 +193,17 @@ export async function GET(req: NextRequest) {
     console.error('[leads-refresh] welcome sweep net failed', e)
   }
 
+  // 5) ONBOARDING SEQUENCE: the retention letters (D0 welcome / D3 rhythm /
+  //    D10 check-in) on their fixed day windows. Self-guarded: bench accounts
+  //    skipped, each stage sends at most once per account (ScanRun marker),
+  //    bounded per run. A failure here never breaks the freshness work above.
+  let onboarded: Array<{ email: string; stage: string; ok: boolean; skipped?: string; error?: string }> = []
+  try {
+    onboarded = await sweepPendingOnboarding(6)
+  } catch (e) {
+    console.error('[leads-refresh] onboarding sequence failed', e)
+  }
+
   return NextResponse.json({
     ok: true,
     demoted: demoted.count,
@@ -201,6 +213,7 @@ export async function GET(req: NextRequest) {
     prunedScans: pruned.count,
     whitelabelSwept: swept,
     welcomeSwept,
+    onboarded,
     ...(feed ? { feed } : {}),
   })
 }

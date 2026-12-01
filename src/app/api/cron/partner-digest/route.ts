@@ -41,6 +41,7 @@ function digestBody(d: PartnerDigest): string {
     `Corporate accounts opened through your door: ${d.accounts}`,
     `New this week: ${d.newAccountsWeek}`,
     `Activated — already revealing leads: ${d.activated}`,
+    `Leads seated in your clients' pipelines right now: ${d.pipelineLeads}`,
     `Managed leads delivered, all accounts: ${d.managedLeads}`,
     `Your accrued share (R50 per managed lead): ${rands(d.shareCents)}`,
     `Top-ups this week: ${rands(d.topupsWeekCents)}`,
