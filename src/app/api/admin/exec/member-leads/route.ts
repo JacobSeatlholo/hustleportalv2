@@ -12,7 +12,7 @@ import { emailReach } from '@/lib/reach'
 //
 // Body: { email | userId, campaign?, projectId?, leads: [...] } (1..50 rows)
 //   lead: { company* , contactName, role, profileUrl, email, phone, website,
-//           address, industry, city, value, notes?, why?, sourceUrl? }
+//           address, industry, city, value, notes?, why?, sourceUrl?, postDate? }
 //
 // Laws this endpoint obeys, inherited from the member routes:
 //   - source stamps as WEB (the neutral face a member understands; the
@@ -39,11 +39,33 @@ type IncomingLead = {
   notes?: unknown
   why?: unknown
   sourceUrl?: unknown
+  /** When the prospect actually posted/asked (ISO date). Public-post
+      campaigns must carry it: the member reads the age in the note, and the
+      freshness law refuses rows whose post has gone cold. */
+  postDate?: unknown
 }
 
 const str = (v: unknown): string | null => {
   const s = String(v ?? '').trim()
   return s ? s : null
+}
+
+// THE FRESHNESS LAW (owner, Kabir wave-1 feedback: "the leads are quite old,
+// from 2 months to 3 years"): a public-post prospect carries the date of the
+// original post. Older than 60 days the intent is cold — the row is refused
+// with a named reason instead of quietly diluting the member's pipeline.
+const MAX_POST_AGE_DAYS = 60
+
+function parsePostDate(v: unknown): { date: Date | null; rejected?: string } {
+  const s = str(v)
+  if (!s) return { date: null }
+  const d = new Date(s)
+  if (isNaN(d.getTime())) return { date: null, rejected: `postDate "${s}" is not a parseable date` }
+  const ageDays = (Date.now() - d.getTime()) / 86_400_000
+  if (ageDays > MAX_POST_AGE_DAYS) {
+    return { date: null, rejected: `post is ${Math.round(ageDays)} days old (limit ${MAX_POST_AGE_DAYS}) — freshness law` }
+  }
+  return { date: d }
 }
 
 export async function POST(req: NextRequest) {
@@ -101,6 +123,13 @@ export async function POST(req: NextRequest) {
     }
     seen.add(key)
 
+    // Freshness law: a dated post older than 60 days never reaches the pool.
+    const { date: postDate, rejected } = parsePostDate(raw.postDate)
+    if (rejected) {
+      skipped.push({ company, reason: rejected })
+      continue
+    }
+
     // The reachable promise at capture, same as the member routes: a provably
     // dead address is stripped, the row and every other fact still land.
     let cleanEmail = contactEmail
@@ -114,6 +143,8 @@ export async function POST(req: NextRequest) {
     const noteParts = [`[${campaign}] HQ-loaded lead.`]
     const sourceUrl = str(raw.sourceUrl)
     if (sourceUrl) noteParts.push(`Seen: ${sourceUrl}`)
+    // The post date rides in the note: the member sees the age at a glance.
+    if (postDate) noteParts.push(`Found: ${postDate.toISOString().slice(0, 10)}.`)
     const why = str(raw.why)
     const notes = str(raw.notes)
     if (why) noteParts.push(`Why: ${why}`)
@@ -157,14 +188,17 @@ export async function POST(req: NextRequest) {
 }
 
 // GET /api/admin/exec/member-leads?email=... — the campaign lens: what the
-// member's pool holds right now (stage counts + the newest 20 rows), so the
-// boss can verify a load landed before telling the member.
+// member's pool holds right now (stage counts + the newest rows), so the
+// boss can verify a load landed before telling the member. ?take= raises the
+// row cap for big pools (default 20, max 200).
 export async function GET(req: NextRequest) {
   const gate = await requireExec()
   if (!gate.ok) return gate.res
 
-  const email = str(new URL(req.url).searchParams.get('email'))?.toLowerCase()
-  const userIdParam = str(new URL(req.url).searchParams.get('userId'))
+  const url = new URL(req.url)
+  const email = str(url.searchParams.get('email'))?.toLowerCase()
+  const userIdParam = str(url.searchParams.get('userId'))
+  const take = Math.min(Math.max(Number(url.searchParams.get('take')) || 20, 1), 200)
   if (!email && !userIdParam) {
     return NextResponse.json({ error: 'Name the member: email or userId.' }, { status: 400 })
   }
@@ -179,7 +213,7 @@ export async function GET(req: NextRequest) {
     db.lead.findMany({
       where: { userId: user.id },
       orderBy: { createdAt: 'desc' },
-      take: 20,
+      take,
       select: { id: true, company: true, contactName: true, email: true, phone: true, city: true, industry: true, stage: true, source: true, notes: true, createdAt: true },
     }),
     db.lead.count({ where: { userId: user.id } }),
@@ -190,4 +224,38 @@ export async function GET(req: NextRequest) {
     byStage: byStage.map((s) => ({ stage: s.stage, count: s._count._all })),
     newest,
   })
+}
+
+// DELETE /api/admin/exec/member-leads?email=...&ids=a,b,c — the bad-load
+// correction tool: HQ wipes rows it loaded by mistake (wrong vertical, a
+// doubled paste past the dedupe keys, setup noise). Exec only, id-capped at
+// 50, and every id is re-checked against the member's own pool — a delete
+// can never reach another member's row.
+export async function DELETE(req: NextRequest) {
+  const gate = await requireExec()
+  if (!gate.ok) return gate.res
+
+  const url = new URL(req.url)
+  const email = str(url.searchParams.get('email'))?.toLowerCase()
+  const userIdParam = str(url.searchParams.get('userId'))
+  if (!email && !userIdParam) {
+    return NextResponse.json({ error: 'Name the member: email or userId.' }, { status: 400 })
+  }
+  const ids = (url.searchParams.get('ids') || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean)
+  if (!ids.length) return NextResponse.json({ error: 'ids[] is empty.' }, { status: 400 })
+  if (ids.length > 50) return NextResponse.json({ error: '50 ids per call — split the correction.' }, { status: 400 })
+
+  const user = await db.user.findUnique({
+    where: email ? { email: email! } : { id: userIdParam! },
+    select: { id: true, email: true },
+  })
+  if (!user) return NextResponse.json({ error: 'Member not found.' }, { status: 404 })
+
+  // The where-clause carries the member id: only THIS pool's rows can die.
+  const gone = await db.lead.deleteMany({ where: { userId: user.id, id: { in: ids } } })
+  console.log(`[member-leads] HQ correction: removed ${gone.count} rows from ${user.email} (${ids.length} ids named)`)
+  return NextResponse.json({ ok: true, removed: gone.count })
 }
