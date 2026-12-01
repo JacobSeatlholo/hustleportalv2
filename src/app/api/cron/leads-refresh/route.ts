@@ -46,7 +46,10 @@ export async function GET(req: NextRequest) {
   })
 
   // 2) Re-check the stalest website bearing records (skip anything verified in
-  //    the last 2 days so the batch always works on the oldest first).
+  //    the last 2 days so the batch always works on the oldest first). The
+  //    batch doubled to 120/night with a hard time budget: the boss's freshness
+  //    law ("ALL leads fresh and useful") means the 30-60-day last-seen debt
+  //    must actually drain, not just hold. Plain HTTP pings, no AI quota.
   const freshCut = new Date(Date.now() - 2 * 86_400_000)
   const batch = await db.leadPool.findMany({
     where: {
@@ -56,12 +59,17 @@ export async function GET(req: NextRequest) {
       OR: [{ lastVerifiedAt: null }, { lastVerifiedAt: { lt: freshCut } }],
     },
     orderBy: [{ lastVerifiedAt: { sort: 'asc', nulls: 'first' } }, { lastSeenAt: 'desc' }],
-    take: 60,
+    take: 120,
   })
 
+  // The time budget: stop STARTING new waves once the function has burned
+  // ~45s — a wave already in flight always finishes, so nothing is left
+  // half-verified. Whatever did not fit continues tomorrow night.
+  const deadline = Date.now() + 45_000
   let live = 0
   let dead = 0
   for (let i = 0; i < batch.length; i += 8) {
+    if (Date.now() > deadline) break
     await Promise.all(
       batch.slice(i, i + 8).map(async (r) => {
         const host = hostOf(r.website || '')

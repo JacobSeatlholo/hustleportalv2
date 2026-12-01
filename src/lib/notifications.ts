@@ -63,7 +63,7 @@ export async function computeNotifications(userId: string): Promise<Notification
       key: 'tasks',
       count: tasks,
       label: 'Your tasks',
-      line: `${tasks} task${tasks === 1 ? '' : 's'} carry your name. One move today keeps the week honest.`,
+      line: `${tasks} task${tasks === 1 ? '' : 's'} with your name. One move today keeps the week honest.`,
       view: 'tasks',
     })
   }
