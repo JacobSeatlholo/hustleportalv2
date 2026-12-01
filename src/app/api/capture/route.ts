@@ -58,7 +58,11 @@ export async function POST(req: NextRequest) {
   const hp = typeof body?.hp === 'string' ? body.hp : ''
   if (hp) return NextResponse.json({ ok: true }) // swallow bots silently
 
-  const cooldown = globalCooldown('capture:public', 5_000)
+  // Per-IP cooldown (the honest version of what the header comment claimed):
+  // one key per source address, so two different humans submitting around the
+  // same moment never block each other — only the same one hammering the form.
+  const ip = (req.headers.get('x-forwarded-for') || 'unknown').split(',')[0].trim()
+  const cooldown = globalCooldown(`capture:${ip}`, 5_000)
   if (!cooldown.ran) {
     return NextResponse.json({ error: 'One moment — try again in a few seconds.' }, { status: 429 })
   }
