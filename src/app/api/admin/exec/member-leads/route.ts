@@ -3,6 +3,7 @@ import { requireExec } from '@/lib/admin'
 import { db } from '@/lib/db'
 import { resolveProject } from '@/lib/workspace'
 import { emailReach } from '@/lib/reach'
+import { sendPushToUser } from '@/lib/push'
 
 // POST /api/admin/exec/member-leads — HQ loads done-for-you leads straight
 // into a member's pool. The engine behind the "done for you" promise: the
@@ -173,6 +174,18 @@ export async function POST(req: NextRequest) {
       select: { id: true, company: true },
     })
     created.push(lead)
+  }
+
+  // The DFU moment, made physical: the pocket buzzes, the bell dot lights,
+  // the member opens the app and the leads are right there. Fire-and-forget —
+  // a dead push subscription must never fail a load that already landed.
+  if (created.length > 0) {
+    sendPushToUser(user.id, {
+      title: 'Fresh leads landed',
+      body: `${created.length} new lead${created.length === 1 ? '' : 's'} are waiting in your pipeline — open them while they are warm.`,
+      url: '/?view=leads',
+      tag: 'leads-loaded',
+    }).catch(() => {})
   }
 
   return NextResponse.json({

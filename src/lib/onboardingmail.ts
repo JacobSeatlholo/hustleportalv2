@@ -25,15 +25,19 @@ import { isProbeEmail, isInternalEmail } from '@/lib/probe'
  *     over a few nights if a wave of signups arrives together.
  */
 
-export type OnboardingStage = 'D0' | 'D3' | 'D10'
+export type OnboardingStage = 'D0' | 'D1' | 'D3' | 'D10'
 
 const DAY = 24 * 60 * 60 * 1000
 const TOPIC = 'onboarding'
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL?.trim() || 'https://www.hustleportal.online'
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL?.replace(/\/$/, '') || 'https://www.hustleportal.online'
 
-// Day windows (account age): [minDays, maxDays). D0 catches fresh signups.
+// Day windows (account age): [minDays, maxDays). D0 catches fresh signups;
+// D1 lands the unlock guide the morning after — before they stall on a
+// locked lead and quietly decide the system "does not work" (the exact gap
+// Kabir hit: "awaiting on guide to unlock leads").
 const WINDOWS: Record<OnboardingStage, [number, number]> = {
   D0: [0, 3],
+  D1: [1, 4],
   D3: [2, 7],
   D10: [9, 21],
 }
@@ -58,6 +62,21 @@ function stageMail(stage: OnboardingStage, name: string): { subject: string; bod
       ].join('\n\n'),
       ctaLabel: 'Open my dashboard',
       ctaUrl: `${APP_URL}/?view=dashboard`,
+    }
+  }
+  if (stage === 'D1') {
+    return {
+      headline: 'How to unlock a lead',
+      subject: `${first}, how to unlock a lead: credits, reveals and your wallet`,
+      body: [
+        `Hi ${first}, quick guide today — the mechanics of turning a locked lead into a phone call. This is the one that saves people.`,
+        `Some leads arrive with contact details already visible. Others arrive locked: you can read who they are, what they need and why they fit, but the phone number and email wait behind one click.`,
+        `That click is called a REVEAL. Open the lead, press Reveal contact details, and the platform spends a little wallet credit to unlock the full record — phone, email, website, everything, logged on the lead forever.`,
+        `Your wallet credit comes from your plan: every account starts with credit on the card, and the Wallet view shows the balance and the full history — every reveal, every top-up, nothing hidden. When the meter runs low, the Wallet tops it up in a minute.`,
+        `When to spend a reveal is the skill: unlock the leads you will actually contact THIS WEEK. A revealed number you call within 48 hours is the best money the platform spends for you. A reveal that sits untouched for three weeks is a lesson, not a loss — and now you know.`,
+      ].join('\n\n'),
+      ctaLabel: 'Open my wallet',
+      ctaUrl: `${APP_URL}/?view=wallet`,
     }
   }
   if (stage === 'D3') {
@@ -131,7 +150,7 @@ export async function sweepPendingOnboarding(
   maxPerStage = 6,
 ): Promise<Array<{ email: string; stage: OnboardingStage; ok: boolean; skipped?: string; error?: string }>> {
   const out: Array<{ email: string; stage: OnboardingStage; ok: boolean; skipped?: string; error?: string }> = []
-  const stages: OnboardingStage[] = ['D0', 'D3', 'D10']
+  const stages: OnboardingStage[] = ['D0', 'D1', 'D3', 'D10']
   for (const stage of stages) {
     const [minDays, maxDays] = WINDOWS[stage]
     const rows = await db.user.findMany({

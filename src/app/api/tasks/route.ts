@@ -5,6 +5,7 @@ import { bumpChallenge } from '@/lib/gamification'
 import { recordTaskEvent } from '@/lib/taskrecord'
 import { canSeeDeal } from '@/lib/dealroom'
 import { sendTaskAssignedMail } from '@/lib/taskmail'
+import { sendPushToUser } from '@/lib/push'
 
 // GET /api/tasks?scope=mine|team
 export async function GET(req: NextRequest) {
@@ -155,6 +156,15 @@ export async function POST(req: NextRequest) {
     await recordTaskEvent(task.id, 'SENT', userId, `sent to ${task.assignee.name}`)
     // The inbox announcement rides the shared door in taskmail.ts.
     await sendTaskAssignedMail(task, task.creator?.name || 'A teammate')
+    // The pocket nudge rides the push door (installed apps get it instantly;
+    // the bell panel carries it for everyone else). Fire-and-forget: a dead
+    // push subscription must never fail a task that was already created.
+    sendPushToUser(task.assignee.id, {
+      title: 'New task allocated',
+      body: `${task.creator?.name || 'A teammate'} assigned you: ${task.title}`.slice(0, 140),
+      url: '/?view=tasks',
+      tag: `task-${task.id}`,
+    }).catch(() => {})
   } else {
     await recordTaskEvent(
       task.id,

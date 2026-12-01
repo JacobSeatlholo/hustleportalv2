@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import type { NotificationSummary } from '@/lib/notifications'
 import {
   Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle,
 } from '@/components/ui/dialog'
@@ -41,7 +42,7 @@ import {
   LayoutDashboard, Target, ListTodo, Wallet, BrainCircuit, TrendingUp,
   UserCog, ShieldCheck, Menu, X, Sparkles, LogOut, ShoppingCart, BookOpen, Users, Briefcase,
   Mail, CalendarDays, ReceiptText, LineChart, PlugZap, Building2, ChevronDown, CreditCard, Gift,
-  Boxes, LayoutGrid, Flame, Twitter, Instagram, PanelLeftClose, PanelLeftOpen, LifeBuoy, ScrollText, BarChart3, ExternalLink } from 'lucide-react'
+  Boxes, LayoutGrid, Flame, Twitter, Instagram, PanelLeftClose, PanelLeftOpen, LifeBuoy, ScrollText, BarChart3, ExternalLink, Bell } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 import { LEVELS, isPremiumTier } from '@/lib/levels'
 
@@ -92,6 +93,23 @@ export default function AppShell() {
   const [showTiltTip, setShowTiltTip] = useState(false)
   // The tailored workspace: module keys the user switched off (UserSetting MODULES).
   const [disabledModules, setDisabledModules] = useState<string[]>([])
+  // The notification brain: nav dots + the bell panel ride this one summary.
+  // Polled every minute and re-pulled on every view change, so a dot dies the
+  // moment the user has been shown the thing it was pointing at.
+  const [notif, setNotif] = useState<NotificationSummary>({ total: 0, items: [] })
+  const [bellOpen, setBellOpen] = useState(false)
+
+  useEffect(() => {
+    let alive = true
+    const load = () => {
+      api<NotificationSummary>('/api/notifications')
+        .then((r) => { if (alive) setNotif(r) })
+        .catch(() => {})
+    }
+    load()
+    const t = setInterval(load, 60000)
+    return () => { alive = false; clearInterval(t) }
+  }, [view])
 
   useEffect(() => {
     let alive = true
@@ -263,6 +281,7 @@ export default function AppShell() {
           logout={logout}
           disabledModules={disabledModules}
           streak={session.streak ?? 0}
+          notif={notif}
         />
       </aside>
 
@@ -283,6 +302,7 @@ export default function AppShell() {
               logout={async () => { setSidebarOpen(false); await logout() }}
               disabledModules={disabledModules}
               streak={session.streak ?? 0}
+              notif={notif}
             />
           </aside>
         </div>
@@ -321,6 +341,20 @@ export default function AppShell() {
             </div>
             <ProjectSwitcher />
             <div className="ml-auto flex items-center gap-2">
+              <button
+                onClick={() => setBellOpen(true)}
+                className="rounded-full border bg-card px-3.5 min-h-[40px] text-xs font-medium hover:border-brand transition flex items-center gap-1.5 relative"
+                aria-label="Notifications"
+                title="What's new since your last visit"
+              >
+                <Bell className="h-3.5 w-3.5 text-brand" />
+                <span className="hidden sm:inline">Alerts</span>
+                {notif.total > 0 && (
+                  <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-brand text-black text-[10px] font-bold flex items-center justify-center">
+                    {notif.total > 9 ? '9+' : notif.total}
+                  </span>
+                )}
+              </button>
               <button
                 onClick={() => setView('wallet')}
                 className="rounded-full border bg-card px-3.5 min-h-[40px] text-xs font-medium hover:border-brand transition flex items-center gap-1.5"
@@ -379,6 +413,44 @@ export default function AppShell() {
           <UpgradeListener />
         </div>
 
+        {/* The bell panel (retention law, boss: "a dot on the menu or a
+            notifications popup — something strategic"): everything that moved
+            since the last login, one specific line each, one tap to act. */}
+        <Dialog open={bellOpen} onOpenChange={setBellOpen}>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-2">
+                <Bell className="h-4 w-4 text-brand" /> While you were away
+              </DialogTitle>
+              <DialogDescription>
+                Everything that moved since your last login. One tap takes you there.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="space-y-2 max-h-[60vh] overflow-y-auto">
+              {notif.items.length === 0 && (
+                <div className="rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">
+                  All quiet — nothing new since your last visit. The next fresh lead, allocated task or
+                  sign-up through your link lights this bell up.
+                </div>
+              )}
+              {notif.items.map((i) => (
+                <button
+                  key={i.key}
+                  onClick={() => { setBellOpen(false); setView(i.view as ViewKey) }}
+                  className="w-full text-left rounded-lg border border-border bg-card p-3.5 hover:border-brand transition space-y-1"
+                >
+                  <p className="font-semibold text-sm flex items-center justify-between">
+                    {i.label}
+                    <span className="rounded-full bg-brand/15 text-brand text-[11px] font-bold px-2 py-0.5">{i.count}</span>
+                  </p>
+                  <p className="text-[13px] text-muted-foreground">{i.line}</p>
+                </button>
+              ))}
+            </div>
+            <Button variant="outline" className="w-full" onClick={() => setBellOpen(false)}>Close</Button>
+          </DialogContent>
+        </Dialog>
+
         {/* Thumb-reach bottom navigation (phones only), the fix for top-bar buttons
             being out of comfortable reach on tall screens. */}
         <nav
@@ -388,18 +460,26 @@ export default function AppShell() {
         >
           <div className="grid grid-cols-5">
             {/* disabled modules must not sit in the bar as silent dead taps */}
-            {BOTTOM_NAV.filter((n) => !disabledModules.includes(n.key)).map((n) => (
-              <button
-                key={n.key}
-                onClick={() => setView(n.key)}
-                className={`flex flex-col items-center gap-0.5 py-2 text-[10px] font-medium transition min-h-[56px] justify-center ${
-                  view === n.key ? 'text-brand' : 'text-muted-foreground hover:text-foreground'
-                }`}
-              >
-                {n.icon}
-                {n.label}
-              </button>
-            ))}
+            {BOTTOM_NAV.filter((n) => !disabledModules.includes(n.key)).map((n) => {
+              const c = notif.items.find((i) => i.view === n.key)?.count ?? 0
+              return (
+                <button
+                  key={n.key}
+                  onClick={() => setView(n.key)}
+                  className={`relative flex flex-col items-center gap-0.5 py-2 text-[10px] font-medium transition min-h-[56px] justify-center ${
+                    view === n.key ? 'text-brand' : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  {n.icon}
+                  {n.label}
+                  {c > 0 && (
+                    <span className="absolute top-1 right-2 min-w-[16px] h-4 px-1 rounded-full bg-brand text-black text-[9px] font-bold flex items-center justify-center">
+                      {c > 9 ? '9+' : c}
+                    </span>
+                  )}
+                </button>
+              )
+            })}
             <button
               onClick={() => setSidebarOpen(true)}
               className={`flex flex-col items-center gap-0.5 py-2 text-[10px] font-medium transition min-h-[56px] justify-center ${
@@ -559,7 +639,7 @@ const ADMIN_NAV: { key: ViewKey; label: string; icon: React.ReactNode } = {
  * Long-press (hold ~1/3s) any menu item, then drag to sort the menu YOUR priority order.
  * Click still navigates; the order persists per user (UserSetting: NAV_ORDER).
  */
-function SidebarContent({ view, setView, session, doneChallenges, totalChallenges, logout, disabledModules, streak }: {
+function SidebarContent({ view, setView, session, doneChallenges, totalChallenges, logout, disabledModules, streak, notif }: {
   view: ViewKey
   setView: (v: ViewKey) => void
   session: { user: { name: string; businessName: string | null; role: string; xp: number; pricingTier: string; email: string }; level: { icon: string; name: string; min: number; next: { level: number; name: string; min: number } | null }; statementAccess?: boolean; partnerDashboard?: { slug: string; name: string } | null }
@@ -568,6 +648,7 @@ function SidebarContent({ view, setView, session, doneChallenges, totalChallenge
   logout: () => Promise<void>
   disabledModules: string[]
   streak: number
+  notif?: NotificationSummary
 }) {
   const isAdmin = session.user.role === 'ADMIN'
   const partnerDash = session.partnerDashboard
@@ -700,28 +781,36 @@ function SidebarContent({ view, setView, session, doneChallenges, totalChallenge
       </div>
 
       <nav className="flex-1 px-3 space-y-1 overflow-y-auto hp-scroll">
-        {nav.map((n) => (
-          <button
-            key={n.key}
-            ref={(el) => { if (el) itemRefs.current.set(n.key, el); else itemRefs.current.delete(n.key) }}
-            onClick={() => { if (suppressClick.current) return; setView(n.key) }}
-            onPointerDown={(e) => onItemPointerDown(e, n.key)}
-            onPointerMove={(e) => onItemPointerMove(e, n.key)}
-            onPointerUp={() => endItemInteraction(n.key, false)}
-            onPointerCancel={() => endItemInteraction(n.key, true)}
-            onContextMenu={(e) => { if (dragKey) e.preventDefault() }}
-            style={{ touchAction: dragKey === n.key ? 'none' : undefined }}
-            className={`w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition select-none ${
-              dragKey === n.key
-                ? 'relative z-10 bg-brand text-black ring-2 ring-brand shadow-lg scale-[1.02]'
-                : view === n.key
-                  ? 'bg-brand text-black'
-                  : 'text-white/70 hover:bg-white/10 hover:text-white'
-            } ${dragKey && dragKey !== n.key ? 'transition-transform' : ''}`}
-          >
-            {n.icon} {n.label}
-          </button>
-        ))}
+        {nav.map((n) => {
+          const count = notif?.items.find((i) => i.view === n.key)?.count ?? 0
+          return (
+            <button
+              key={n.key}
+              ref={(el) => { if (el) itemRefs.current.set(n.key, el); else itemRefs.current.delete(n.key) }}
+              onClick={() => { if (suppressClick.current) return; setView(n.key) }}
+              onPointerDown={(e) => onItemPointerDown(e, n.key)}
+              onPointerMove={(e) => onItemPointerMove(e, n.key)}
+              onPointerUp={() => endItemInteraction(n.key, false)}
+              onPointerCancel={() => endItemInteraction(n.key, true)}
+              onContextMenu={(e) => { if (dragKey) e.preventDefault() }}
+              style={{ touchAction: dragKey === n.key ? 'none' : undefined }}
+              className={`relative w-full flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition select-none ${
+                dragKey === n.key
+                  ? 'relative z-10 bg-brand text-black ring-2 ring-brand shadow-lg scale-[1.02]'
+                  : view === n.key
+                    ? 'bg-brand text-black'
+                    : 'text-white/70 hover:bg-white/10 hover:text-white'
+              } ${dragKey && dragKey !== n.key ? 'transition-transform' : ''}`}
+            >
+              {n.icon} <span className="flex-1 text-left">{n.label}</span>
+              {count > 0 && (
+                <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-brand text-black text-[10px] font-bold flex items-center justify-center">
+                  {count > 9 ? '9+' : count}
+                </span>
+              )}
+            </button>
+          )
+        })}
         {session.statementAccess && (
           <button
             onClick={() => setView('statements' as ViewKey)}

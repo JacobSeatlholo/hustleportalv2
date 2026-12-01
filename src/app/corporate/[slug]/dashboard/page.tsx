@@ -89,7 +89,7 @@ export default async function PartnerDashboardPage({
     where: { corporatePartner: slug },
     orderBy: { createdAt: 'desc' },
     select: {
-      id: true, name: true, businessName: true, email: true, createdAt: true,
+      id: true, name: true, businessName: true, email: true, createdAt: true, lastLoginAt: true,
       wallet: { select: { balance: true } },
     },
   })
@@ -323,6 +323,7 @@ export default async function PartnerDashboardPage({
                         <th className="px-4 py-3 font-semibold">Leads revealed</th>
                         <th className="px-4 py-3 font-semibold">Top-ups</th>
                         <th className="px-4 py-3 font-semibold">Emails sent</th>
+                        <th className="px-4 py-3 font-semibold">Last login</th>
                         <th className="px-4 py-3 font-semibold">Last activity</th>
                       </tr>
                     </thead>
@@ -368,6 +369,12 @@ export default async function PartnerDashboardPage({
                               {r.topupCents > 0 ? `R${Math.round(r.topupCents / 100)}` : '—'}
                             </td>
                             <td className="px-4 py-3 text-muted-foreground">{r.emails > 0 ? r.emails : '—'}</td>
+                            <td className="px-4 py-3 text-muted-foreground text-xs">
+                              {/* The sales-decision lens (boss: "enough information to make
+                                  decisions"): a login is the cheapest proof of life — an
+                                  account that has not logged in for weeks needs the call. */}
+                              {r.lastLoginAt ? sast(r.lastLoginAt) : 'never logged in'}
+                            </td>
                             <td className="px-4 py-3 text-muted-foreground text-xs">
                               {r.lastActive ? sast(r.lastActive) : 'not yet'}
                             </td>
