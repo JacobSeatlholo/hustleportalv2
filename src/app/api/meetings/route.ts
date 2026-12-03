@@ -311,6 +311,17 @@ export async function PATCH(req: NextRequest) {
     return NextResponse.json({ lead, alreadyFed: false }, { status: 201 })
   }
 
+  // The owner's housekeeping: the capture door is public, so stray or spam
+  // proposals are possible and must be scrubbable without a database shell.
+  // Quiet decline — no party emails, the row just lands DECLINED and drops
+  // out of every human count through the noise/status lenses.
+  if (body.decline) {
+    if (current.status === 'CONFIRMED') {
+      return NextResponse.json({ error: 'A confirmed meeting cannot be scrubbed here.' }, { status: 400 })
+    }
+    current = await db.meeting.update({ where: { id }, data: { status: 'DECLINED' } })
+  }
+
   if (body.confirm) {
     if (current.status === 'DECLINED') {
       return NextResponse.json({ error: 'This meeting was declined.' }, { status: 400 })
