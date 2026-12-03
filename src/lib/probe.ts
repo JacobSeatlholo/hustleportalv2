@@ -14,6 +14,11 @@ export const QA_DOMAIN = 'hustleqa.example.com'
 /** Throwaway domains the automated suites register against. */
 const PROBE_DOMAINS = [
   QA_DOMAIN,
+  // The corporate-funnel bench (partner funnel, esign, managed-lead QA all
+  // register here). It sat outside this list once and the DFU campaigns card
+  // drowned in "QA Closing Targets" rows — the shared lens only works when
+  // every bench domain the suites actually use is in it.
+  'bhqa.co.za',
   'probe.local',
   'diagcheck.local',
   'testmail.co.za',
