@@ -200,15 +200,15 @@ export async function GET() {
   // automatically), wallet, team credit HQ loaded, and the last-login
   // proof-of-life. The boss promised these members results, so the dashboard
   // shows results, not promises.
-  const dfuMembers = await db.user.findMany({
+  const dfuMembers = (await db.user.findMany({
     where: { pricingTier: 'PREMIUM_DFY' },
     select: {
       id: true, name: true, email: true, businessName: true, lastLoginAt: true, createdAt: true,
       wallet: { select: { balance: true } },
     },
     orderBy: { createdAt: 'desc' },
-    take: 50,
-  })
+    take: 200,
+  })).filter((u) => !isProbeEmail(u.email) && !isInternalEmail(u.email) && !isExecEmail(u.email))
   const dfuIds = dfuMembers.map((u) => u.id)
   const [dfuStages, dfuReveals, dfuMeetingsRows, dfuTeamCreditRows] = await Promise.all([
     db.lead.groupBy({ by: ['userId', 'stage'], where: { userId: { in: dfuIds } }, _count: { _all: true } }),
