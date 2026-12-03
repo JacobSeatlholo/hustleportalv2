@@ -32,7 +32,13 @@ const PROBE_DOMAINS = [
 ]
 
 /** House owned product domains: staff, demo and e2e accounts live here. */
-const HOUSE_DOMAINS = ['hustleportal.co.za', 'hustleportal.online']
+const HOUSE_DOMAINS = [
+  'hustleportal.co.za',
+  'hustleportal.online',
+  // The company's own seat domain (team@businesshustle.co.za — the TEAM_INBOX
+  // address lives here). House accounts are clients on no lens.
+  'businesshustle.co.za',
+]
 
 function domainOf(email?: string | null): string | null {
   if (!email) return null
