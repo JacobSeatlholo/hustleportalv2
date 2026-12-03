@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
+import crypto from 'node:crypto'
 import { db } from '@/lib/db'
 import { sendPushToUser } from '@/lib/push'
 import { globalCooldown } from '@/lib/ratelimit'
+import { sendSystemMail } from '@/lib/mailer'
+import { jitsiMeetLink } from '@/lib/meet'
+import { inviteEmail, meetingWhen } from '@/lib/meeting'
 
 // POST /api/capture — the ads landing page's lead door. Public (no auth):
 // this is where a Meta/Google campaign sends a person who just filled in the
@@ -51,6 +55,15 @@ const NEEDS = [
   'Not sure — help me choose',
 ]
 
+// Next weekday 09:00 South African time (UTC+2 year-round, no DST): a fresh
+// capture on Friday evening proposes Monday morning, never a weekend slot.
+function nextWeekdayMorning(from: Date): Date {
+  const d = new Date(from.getTime() + 24 * 60 * 60_000)
+  while (d.getUTCDay() === 0 || d.getUTCDay() === 6) d.setTime(d.getTime() + 24 * 60 * 60_000)
+  d.setUTCHours(7, 0, 0, 0)
+  return d
+}
+
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => ({}))
 
@@ -88,7 +101,7 @@ export async function POST(req: NextRequest) {
 
   const member = await db.user.findUnique({
     where: { email: targetEmail },
-    select: { id: true, email: true },
+    select: { id: true, email: true, name: true, businessName: true },
   })
   if (!member) return NextResponse.json({ error: 'This campaign link is not active.' }, { status: 404 })
 
@@ -129,5 +142,49 @@ export async function POST(req: NextRequest) {
     tag: 'capture-lead',
   }).catch(() => {})
 
-  return NextResponse.json({ ok: true, id: lead.id })
+  // The Explee lesson (boss, 2026-12-03): the agencies that win don't stop
+  // at a captured lead — they propose the meeting in the same breath, and the
+  // "email → meeting booked" ratio is the north-star metric. So when the
+  // lead left an email, this door opens a PROPOSED meeting on the adviser's
+  // calendar for the next weekday morning and the guest confirms or declines
+  // with one tap from the invite mail. Phone-only leads stay call-first — no
+  // fabricated addresses in the meetings book. A meeting glitch must never
+  // eat the lead, so the whole proposal is wrapped and the lead stands alone.
+  let meetingProposed = false
+  if (email) {
+    try {
+      const startsAt = nextWeekdayMorning(new Date())
+      const meeting = await db.meeting.create({
+        data: {
+          ownerId: member.id,
+          title: `Adviser call — ${name}`,
+          memberUserId: member.id,
+          memberName: member.name || 'Your adviser',
+          memberEmail: member.email,
+          memberBusiness: member.businessName || null,
+          guestName: name,
+          guestEmail: email,
+          startsAt,
+          endsAt: new Date(startsAt.getTime() + 45 * 60_000),
+          meetLink: jitsiMeetLink(`adviser-call-${name}`),
+          notes: `[Ads campaign ${token}] Need: ${need}. POPIA consent: yes. Lead id: ${lead.id}. Proposed automatically by the capture door.`,
+          confirmToken: crypto.randomBytes(24).toString('hex'),
+          invitedAt: new Date(),
+        },
+      })
+      const inv = inviteEmail(meeting)
+      sendSystemMail({ to: email, ...inv, mascot: 'calendar' }).catch(() => {})
+      sendPushToUser(member.id, {
+        title: 'Meeting proposed',
+        body: `${name} asked for help with ${need.toLowerCase()} — the invite went out for ${meetingWhen(startsAt)}. Confirm the calendar slot.`,
+        url: '/?view=meetings',
+        tag: 'capture-meeting',
+      }).catch(() => {})
+      meetingProposed = true
+    } catch {
+      // The lead is the paid thing; the meeting is the bonus. Lead already saved.
+    }
+  }
+
+  return NextResponse.json({ ok: true, id: lead.id, meeting: meetingProposed })
 }

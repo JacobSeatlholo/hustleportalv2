@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import ExecTestimonials from './ExecTestimonials'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
@@ -66,6 +66,27 @@ interface Kpis {
   meetingsAwaiting?: number
 }
 
+// The done-for-you lens (boss, 2026-12-03): how the DFU campaigns are going —
+// per PREMIUM_DFY member, leads by stage, reveals spent, meetings the capture
+// door proposed and guests confirmed, wallet, team credit HQ loaded, last login.
+interface DfuLens {
+  teamCreditCents: number
+  campaigns: Array<{
+    name: string | null
+    email: string
+    businessName: string | null
+    joinedAt: string
+    lastLoginAt: string | null
+    walletCents: number
+    teamCreditCents: number
+    leadsTotal: number
+    stages: Record<string, number>
+    revealCount: number
+    revealSpendCents: number
+    meetings: { proposed: number; confirmed: number; declined: number }
+  }>
+}
+
 interface RosterRow {
   id: string
   name: string
@@ -125,6 +146,7 @@ interface ExecData {
   treg?: TregBlock
   meetings?: MeetingRow[]
   meetingsKpi?: { total: number; confirmed: number; awaiting: number; declined: number }
+  dfu?: DfuLens
   payments?: {
     keyMode: 'live' | 'test' | null
     webhookConfigured: boolean
@@ -2755,6 +2777,64 @@ function KpiCard({ icon, label, value, sub, hot }: { icon: React.ReactNode; labe
   )
 }
 
+// The done-for-you campaigns panel (boss, 2026-12-03): one honest glance at
+// how each PREMIUM_DFY member's campaign is actually going — leads by stage,
+// reveals spent, meetings the capture door proposed and guests confirmed,
+// wallet, team credit HQ loaded, and the last-login proof of life. The boss
+// promised these members results; this card shows results, not promises.
+function DfuCampaignsCard({ dfu }: { dfu: DfuLens | null }) {
+  if (!dfu || dfu.campaigns.length === 0) return null
+  const ago = (iso: string | null) => {
+    if (!iso) return 'never logged in'
+    const d = Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000)
+    return d <= 0 ? 'logged in today' : d === 1 ? 'logged in yesterday' : `last login ${d}d ago`
+  }
+  return (
+    <Card>
+      <CardHeader className="pb-2">
+        <CardTitle className="text-base flex items-center gap-2 flex-wrap">
+          <Briefcase className="h-4 w-4 text-brand" /> Done-for-you campaigns
+          {dfu.teamCreditCents > 0 && (
+            <Badge variant="outline" className="text-[10px] border-brand/40 text-brand">
+              team credit {rands(dfu.teamCreditCents)} live
+            </Badge>
+          )}
+        </CardTitle>
+        <CardDescription>
+          Per member: leads by stage, reveals spent, meetings proposed and confirmed, wallet and team credit. The capture door proposes the meeting the same breath the lead lands.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="p-0">
+        <div className="divide-y">
+          {dfu.campaigns.map((c) => {
+            const stages = Object.entries(c.stages).map(([s, n]) => `${n} ${s.toLowerCase()}`).join(' · ') || 'none yet'
+            return (
+              <div key={c.email} className="px-4 py-3 space-y-1.5">
+                <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                  <div className="text-sm font-medium">
+                    {c.name || c.email}
+                    {c.businessName ? ` · ${c.businessName}` : ''}
+                  </div>
+                  <div className="text-xs text-muted-foreground">{ago(c.lastLoginAt)}</div>
+                </div>
+                <div className="flex flex-wrap gap-1.5 text-[11px]">
+                  <span className="rounded border px-1.5 py-0.5 border-border">Leads {c.leadsTotal} · {stages}</span>
+                  <span className="rounded border px-1.5 py-0.5 border-border">Reveals {c.revealCount} · {rands(c.revealSpendCents)} spent</span>
+                  <span className="rounded border px-1.5 py-0.5 border-border">
+                    Meetings {c.meetings.proposed} proposed · {c.meetings.confirmed} confirmed{c.meetings.declined > 0 ? ` · ${c.meetings.declined} declined` : ''}
+                  </span>
+                  <span className="rounded border px-1.5 py-0.5 border-border">Wallet {rands(c.walletCents)}</span>
+                  <span className="rounded border px-1.5 py-0.5 border-brand/40 text-brand">Team credit {rands(c.teamCreditCents)}</span>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
 export default function AdminView() {
   const { toast } = useToast()
   const [exec, setExec] = useState<ExecData | null>(null)
@@ -2871,12 +2951,13 @@ export default function AdminView() {
           <Skeleton className="h-24 rounded-lg" /><Skeleton className="h-24 rounded-lg" /><Skeleton className="h-24 rounded-lg" />
         </div>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-8 gap-3">
           <KpiCard hot icon={<UserPlus className="h-3 w-3" />} label="New signups 7d" value={String(k.new7)} sub={`+${k.new30} in 30 days`} />
           <KpiCard icon={<Users className="h-3 w-3" />} label="Humans" value={String(k.realMembers)} sub={`${k.new7 > 0 ? `+${k.new7} this week · ` : ''}${k.suspended > 0 ? `${k.suspended} paused · ` : ''}${k.qaAccounts > 0 ? `${k.qaAccounts} test · ` : ''}${k.internalAccounts > 0 ? `${k.internalAccounts} house` : 'none internal'}`} />
           <KpiCard icon={<Crown className="h-3 w-3" />} label="MRR" value={rands(k.mrrCents)} sub={`${k.subscribers} paying · ${k.subsPastDue} past due${k.subsPending > 0 ? ` · ${k.subsPending} at the till` : ''}${k.testMrrCents > 0 ? ` · ${rands(k.testMrrCents)} in test plans` : ''}`} />
           <KpiCard icon={<Coins className="h-3 w-3" />} label="Top ups 30d" value={rands(k.topups30dCents)} sub={`real card money${k.sandboxTopups30dCents > 0 ? ` · ${rands(k.sandboxTopups30dCents)} test bench` : ''}`} />
           <KpiCard icon={<Wallet className="h-3 w-3" />} label="Wallet float" value={rands(k.humanWalletFloatCents ?? k.walletFloatCents)} sub={`${k.humanWalletFloatCents != null && k.walletFloatCents > k.humanWalletFloatCents ? `client credit on hand · ${rands(k.walletFloatCents - k.humanWalletFloatCents)} on test wallets` : 'client credit on hand'}`} />
+          <KpiCard icon={<Briefcase className="h-3 w-3" />} label="Team credit" value={rands(exec?.dfu?.teamCreditCents ?? 0)} sub="HQ-loaded campaign credit working" />
           <KpiCard icon={<Target className="h-3 w-3" />} label="Leads" value={String(k.leadsPlatform)} sub={`across all pipelines · ${k.poolNew} in pools${k.poolArrivals24h > 0 ? ` · +${k.poolArrivals24h} today` : ''}`} />
           <KpiCard icon={<CalendarClock className="h-3 w-3" />} label="Meetings set" value={String(k.meetingsSet ?? 0)} sub={`${k.meetingsConfirmed ?? 0} confirmed · ${k.meetingsAwaiting ?? 0} awaiting`} />
         </div>
@@ -2886,6 +2967,11 @@ export default function AdminView() {
           under the KPIs so it is never buried below the fold again. Nothing
           leaves the platform until the send button is pressed on purpose. */}
       <WinBackCard />
+
+      {/* Done-for-you campaigns: the PREMIUM_DFY members' honest scorecard —
+          leads by stage, reveals, meetings, team credit. The boss promised
+          these members results; the dashboard shows results. */}
+      <DfuCampaignsCard dfu={exec?.dfu ?? null} />
 
       {/* Meetings: the business cases you set, with the one tap confirm state */}
       <MeetingsCard meetings={exec?.meetings ?? null} roster={exec?.roster ?? null} onChanged={() => setTick((t) => t + 1)} />

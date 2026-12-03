@@ -194,7 +194,72 @@ export async function GET() {
   const tregSnap = await tregExecSnapshot({ ledgerTake: 0 })
   const tregUsd = (micro: number) => Number((micro / 1e6).toFixed(4))
 
+  // The done-for-you lens (boss, 2026-12-03): the PREMIUM_DFY members and how
+  // their campaigns are actually going — leads by stage, reveals spent,
+  // meetings proposed/confirmed (the capture door now proposes them
+  // automatically), wallet, team credit HQ loaded, and the last-login
+  // proof-of-life. The boss promised these members results, so the dashboard
+  // shows results, not promises.
+  const dfuMembers = await db.user.findMany({
+    where: { pricingTier: 'PREMIUM_DFY' },
+    select: {
+      id: true, name: true, email: true, businessName: true, lastLoginAt: true, createdAt: true,
+      wallet: { select: { balance: true } },
+    },
+    orderBy: { createdAt: 'desc' },
+    take: 50,
+  })
+  const dfuIds = dfuMembers.map((u) => u.id)
+  const [dfuStages, dfuReveals, dfuMeetingsRows, dfuTeamCreditRows] = await Promise.all([
+    db.lead.groupBy({ by: ['userId', 'stage'], where: { userId: { in: dfuIds } }, _count: { _all: true } }),
+    db.creditTx.groupBy({
+      by: ['userId'],
+      where: { userId: { in: dfuIds }, type: 'LEAD_REVEAL' },
+      _count: { _all: true },
+      _sum: { amount: true },
+    }),
+    // Meetings tallied in JS, not groupBy, so QA probes (noise emails) never
+    // masquerade as campaign meetings — same rule the human meetings KPI obeys.
+    db.meeting.findMany({
+      where: { memberUserId: { in: dfuIds } },
+      select: { memberUserId: true, status: true, guestEmail: true },
+    }),
+    // The team-credit book: HQ-loaded campaign credit rides type BONUS with a
+    // TEAM_CREDIT marker in the description (see POST /api/admin/exec/credit).
+    // The marker is the ledger truth the dashboard sums — not a made-up number.
+    db.creditTx.groupBy({
+      by: ['userId'],
+      where: { type: 'BONUS', description: { startsWith: 'TEAM_CREDIT' } },
+      _sum: { amount: true },
+    }),
+  ])
+  const dfuCampaigns = dfuMembers.map((u) => {
+    const stages: Record<string, number> = {}
+    for (const r of dfuStages.filter((s) => s.userId === u.id)) stages[r.stage] = r._count._all
+    const reveals = dfuReveals.find((r) => r.userId === u.id)
+    const mtgs = dfuMeetingsRows.filter((m) => m.memberUserId === u.id && !isNoiseEmail(m.guestEmail))
+    const ms = (s: string) => mtgs.filter((m) => m.status === s).length
+    return {
+      name: u.name,
+      email: u.email,
+      businessName: u.businessName,
+      joinedAt: u.createdAt,
+      lastLoginAt: u.lastLoginAt,
+      walletCents: u.wallet?.balance ?? 0,
+      teamCreditCents: dfuTeamCreditRows.find((r) => r.userId === u.id)?._sum.amount ?? 0,
+      leadsTotal: Object.values(stages).reduce((a, b) => a + b, 0),
+      stages,
+      revealCount: reveals?._count._all ?? 0,
+      revealSpendCents: Math.abs(reveals?._sum.amount ?? 0),
+      meetings: { proposed: ms('PROPOSED'), confirmed: ms('CONFIRMED'), declined: ms('DECLINED') },
+    }
+  })
+
   return NextResponse.json({
+    dfu: {
+      teamCreditCents: dfuCampaigns.reduce((a, c) => a + c.teamCreditCents, 0),
+      campaigns: dfuCampaigns,
+    },
     kpis: {
       members: userCount,
       qaAccounts,
