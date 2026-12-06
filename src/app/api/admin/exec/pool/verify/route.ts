@@ -55,8 +55,12 @@ const DRIP_PACING_MS = 18_000
  *  History: $0.30 while the owner chose not to top up (the treg minimum is $10).
  *  Raised to $2.00 on 2026-10-31 after the owner loaded the balance (~$10.87) —
  *  enough to clear the whole ~900-row pending backlog (~$1.61 at $0.00178/call,
- *  DNS-dead rows killed free first) with the floor and the guards unchanged. */
-const SWEEP_BUDGET_USD = 2.0
+ *  DNS-dead rows killed free first) with the floor and the guards unchanged.
+ *  Raised to $3.00 on 2026-12-06 (boss, "do D today"): the freshness brief needs
+ *  EVERY pool row re-verified — 1,455 rows 30-60d old, worst case ~$2.59 paid
+ *  after the free DNS kills. $3.00 lets the mode:"all" cursor walk reach
+ *  nextCursor null in one campaign instead of stalling at $2.00 mid-pool. */
+const SWEEP_BUDGET_USD = 3.0
 /** Never START a call when less than this much of the function clock remains — a call started at T-15s with a 15s timeout lands exactly on the kill line, never past it. */
 const CLOCK_GUARD_MS = 15_000
 /** The function clock this route may use (matches maxDuration above; raised
