@@ -38,6 +38,10 @@ const HOUSE_DOMAINS = [
   // The company's own seat domain (team@businesshustle.co.za — the TEAM_INBOX
   // address lives here). House accounts are clients on no lens.
   'businesshustle.co.za',
+  // The demo/e2e seeding domain (seed_demo.ts): demo-trinitydirect-*@ and
+  // friends. Found leaking through the lens 2026-12-06 — the lifecycle day-7
+  // lane was dry-reporting "you never started" nudges at demo accounts.
+  'demo.hustleportal.internal',
 ]
 
 function domainOf(email?: string | null): string | null {
