@@ -76,6 +76,17 @@ export async function apiPost(cookie, path, body, timeoutMs = 90_000) {
   return { status: res.status, json }
 }
 
+/** DELETE wrapper with the session cookie (query params ride in the path). */
+export async function apiDelete(cookie, path, timeoutMs = 45_000) {
+  const res = await fetch(`${BASE}${path}`, {
+    method: 'DELETE',
+    headers: { cookie },
+    signal: AbortSignal.timeout(timeoutMs),
+  })
+  const json = await res.json().catch(() => null)
+  return { status: res.status, json }
+}
+
 /**
  * The treg truth: balance, probe budget, whether the door is lit at all.
  * Returns { ok, treg, budget } or { ok: false, error } — never throws.

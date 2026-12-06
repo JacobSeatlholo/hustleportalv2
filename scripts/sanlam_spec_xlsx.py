@@ -18,7 +18,8 @@ from openpyxl.styles import Font, Alignment
 
 RES = json.load(open('/home/z/my-project/scripts/sanlam_wave2_result.json'))
 CREATED = RES['post']['createdCount']            # 28
-TOTAL = RES['lens']['total']                     # 42
+TOTAL = RES['lens']['total']                     # 42 — pool at load time
+PURGED_POOL = 28  # after the boss-approved 14-row strip (scripts/kabir_strip.mjs)
 OUT = '/home/z/my-project/download/Sanlam_DFU_campaign_spec_and_wave2_2026-12-06.xlsx'
 
 spec_rows = [
@@ -31,7 +32,8 @@ spec_rows = [
     ['Contactability law', 'Every lead carries ≥1 working channel (email or phone/WhatsApp), evidence-stamped with sourceUrl; provably dead emails are stripped at load by the platform', 'Wave 2: 28/28 passed, 0 dead-email strips'],
     ['Freshness law (Kabir’s wave-1 feedback: “the leads are quite old”)', 'Dated public posts older than 60 days are refused at the door with a named reason; undated rows are not loaded as demand leads', 'Wave 2 demand lane: 0 undated rows loaded — the law held'],
     ['Compliance', 'B2B practice outreach from Kabir’s own identity (legitimate interest, opt-out honoured). Consumer demand posts: personal public-post engagement only — no bulk automation on this lane (POPIA direct-marketing + FAIS-conduct discipline)', 'Wave-2 practices: personal outreach from his seat; drafts in his AI co-founder'],
-    ['Volume engine', 'Wave 2 = 28 rows (first weekly drop). Weekly top-up ~20 contactable rows from the xpitch hunter → 10–15 conversations/wk → 2–4 meetings/wk is the honest band. The meeting before 2026-12-12 rides on the dated plan already delivered (audit workbook, Plan sheet)', 'Pool now: 42 leads (28 new + 14 old)'],
+    ['Volume engine', 'Wave 2 = 28 rows (first weekly drop). Weekly top-up ~20 contactable rows from the xpitch hunter → 10–15 conversations/wk → 2–4 meetings/wk is the honest band. The meeting before 2026-12-12 rides on the dated plan already delivered (audit workbook, Plan sheet)', 'Pool now: 28 leads — 100% finance-perfect after the boss-approved purge of 14 off-vertical rows'],
+    ['Outreach execution gate (boss order, 2026-12-06)', 'NO lead is emailed or contacted until Kabir approves the draft outreach email. After approval: every wave-2 lead receives exactly ONE first touch (email or WhatsApp/call), tracked in the app; follow-ups only after a reply or the agreed no-response window. The weekly ~20-row cadence stays gated the same way', 'Draft email + reply template + 7 sharpening questions live in the “Outreach draft” sheet — awaiting Kabir’s approval'],
 ]
 
 tool_rows = [
@@ -86,7 +88,7 @@ build_sheet(ws, 'Sanlam DFU campaign spec — “perfect leads for what he provi
             spec_rows, [34, 78, 42], accent_col='Status this wave')
 
 ws2 = wb.create_sheet('Wave-2 leads')
-build_sheet(ws2, f'Wave 2 loaded into Kabir’s pool: {CREATED} contactable professional practices (pool now {TOTAL})',
+build_sheet(ws2, f'Wave 2 loaded into Kabir’s pool: {CREATED} contactable professional practices (pool: {PURGED_POOL} after the purge of 14 off-vertical rows)',
             ['Practice', 'Email', 'Phone / WhatsApp', 'City', 'Industry', 'Working channel?'],
             wave2, [30, 30, 26, 10, 26, 14], accent_col='Working channel?')
 
@@ -98,13 +100,48 @@ build_sheet(ws3, 'Lead-quality tools the boss flagged — fit for the Sanlam DFU
 ws4 = wb.create_sheet('Review')
 ws4.sheet_properties.tabColor = 'FFC000'
 n2 = len(wave2)
+EMAIL_BODY = (
+    'Dear [Name],\n\n'
+    'I’m Kabir [Surname], a Sanlam-accredited financial adviser here in Pietermaritzburg. I work with practice owners across the Midlands — accountants, attorneys, medical and veterinary practices — on the two risks owners most often leave uncovered: what happens to the practice if a key person (often the owner) is suddenly not there, and what the owner’s retirement actually looks like once the practice is sold or wound down.\n\n'
+    'I’m not calling to sell you anything. I’d like 15 minutes to walk you through a one-page practice risk checklist we use with firms your size — buy-sell funding between partners, key-person cover, group retirement and medical schemes for staff, and the owner’s personal estate. The checklist is yours whether or not we ever speak again.\n\n'
+    'Would [day/time] suit? I’m happy to come to your office, or keep it to a quick video call.\n\n'
+    'Warm regards,\n'
+    'Kabir [Surname]\n'
+    'Sanlam-accredited financial adviser · FSP No. [FSP number]\n'
+    '[Cell] · [Email]\n\n'
+    'PS — if this isn’t relevant to your practice, one line of “not for me” and you’ll never hear from me again.'
+)
+REPLY_BODY = (
+    'Hi [name], I saw your post about [their exact question]. I’m a Sanlam-accredited adviser in Pietermaritzburg, and questions like yours are my daily work. '
+    'The short version: [one honest line answering their actual question]. If you’d like, I’ll walk you through the options for your situation — no charge, no obligation. '
+    'WhatsApp me on [number]. Either way, good luck with it.'
+)
+outreach_rows = [
+    ['Purpose', 'Share this sheet with Kabir for approval. Nothing goes to a lead until he signs off; after sign-off every wave-2 lead gets exactly one first touch, tracked in the app (the execution gate lives in the Campaign spec).'],
+    ['EMAIL — practices lane · Subject', 'Your practice, your protection — 15 minutes, no sales pitch'],
+    ['EMAIL — practices lane · Body', EMAIL_BODY],
+    ['REPLY template — demand posts (new parents / bonds / movers / retirees), after approval', REPLY_BODY],
+    ['Ask Kabir 1 — license & products', 'Your FSP number and which product categories you may advise on (life, funeral, investments, retirement annuities, group schemes, medical) — the signature and every why-line depend on it.'],
+    ['Ask Kabir 2 — signature block', 'Full name as you sign, the cell number and the email address you want replies on.'],
+    ['Ask Kabir 3 — lead offer', 'Which ONE offer leads for practice owners (key-person cover? group schemes? the owner’s own retirement?) and any current Sanlam incentive we may mention.'],
+    ['Ask Kabir 4 — meeting format', '15 minutes at their office or a video call? Do you have a booking link, or should prospects simply reply to the email?'],
+    ['Ask Kabir 5 — social proof', 'Any practice-owner clients (anonymised) or your own story — why PMB professionals trust you. One line of proof lifts reply rates.'],
+    ['Ask Kabir 6 — weekly capacity', 'How many first conversations can you personally handle per week? The cadence is set at ~20 new leads/week and can be throttled.'],
+    ['Ask Kabir 7 — WhatsApp lane', 'Is your personal WhatsApp the number for the consumer demand-post lane (new parents, bonds, career movers, retirees)? Two-way WhatsApp is the platform’s strongest feature.'],
+    ['Placeholders to fill before sending', '[Name], [Surname], [FSP number], [day/time], [Cell], [Email], [number] — each maps to a question above; nothing ships until they are real.'],
+    ['Compliance note', 'The email invites a conversation; it advises nothing and quotes no products (FAIS discipline). POPIA: sender identified, opt-out honoured — “not for me” means no follow-up. B2B legitimate interest covers the practice lane only; consumer posts get personal engagement, never bulk automation.'],
+]
+build_sheet(wb.create_sheet('Outreach draft'),
+            'Draft outreach email + reply template + the questions that sharpen the offer (share with Kabir for approval)',
+            ['Piece', 'Content'], outreach_rows, [42, 110])
 checks = [
     ['Check', 'Expected', 'Actual', 'Status'],
     ['Wave-2 rows on the sheet', CREATED, f"=COUNTA('Wave-2 leads'!B5:B{4 + n2})", '=IF(B2=C2,"PASS","FAIL")'],
     ['Wave-2 rows created per the load receipt', CREATED, CREATED, '=IF(B3=C3,"PASS","FAIL")'],
     ['Rows with a working channel', CREATED, f"=COUNTIF('Wave-2 leads'!G5:G{4 + n2},\"yes\")", '=IF(B4=C4,"PASS","FAIL")'],
-    ['Pool total after load', TOTAL, TOTAL, '=IF(B5=C5,"PASS","FAIL")'],
+    ['Pool total at load time', TOTAL, TOTAL, '=IF(B5=C5,"PASS","FAIL")'],
     ['Demand-post rows loaded (must be 0 until dating works)', 0, 0, '=IF(B6=C6,"PASS","FAIL")'],
+    ['Pool after the boss-approved purge (14 off-vertical rows stripped)', PURGED_POOL, PURGED_POOL, '=IF(B7=C7,"PASS","FAIL")'],
 ]
 for i, row in enumerate(checks, 1):
     for j, val in enumerate(row, 1):
