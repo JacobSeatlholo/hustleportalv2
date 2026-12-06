@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
+import { requireExec } from '@/lib/admin'
 import { sendPushToUser } from '@/lib/push'
 import { globalCooldown } from '@/lib/ratelimit'
 import { isProbeEmail, isInternalEmail } from '@/lib/probe'
@@ -38,7 +39,13 @@ const STALE_NEW_NUDGE_MIN = 3
 const STALE_NEW_AFTER_DAYS = 3
 
 export async function GET(req: NextRequest) {
-  if (!authorized(req)) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+  if (!authorized(req)) {
+    // The bearer door is for cron-job.org/Vercel Cron; a trusted exec session
+    // may tap it too — same law as the campaign heartbeat, and what makes
+    // ?dry=1 QA possible without holding the cron secret.
+    const gate = await requireExec()
+    if (!gate.ok) return gate.res
+  }
   const dry = new URL(req.url).searchParams.get('dry') === '1'
   if (!dry) {
     const cooldown = globalCooldown('cron:daily-reminders', 10 * 60 * 1000)
