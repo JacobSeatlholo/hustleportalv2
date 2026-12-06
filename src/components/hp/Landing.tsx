@@ -557,7 +557,7 @@ export default function Landing() {
           {STACK_ROWS.map((r) => (
             <div
               key={r.name}
-              className="mt-2 rounded-full border border-white/10 bg-white/[0.045] px-4 md:px-6 py-3 flex flex-col md:grid md:grid-cols-[1.2fr_1.5fr_0.85fr_0.85fr] md:items-center gap-2 md:gap-3"
+              className="mt-2 rounded-2xl border border-white/10 bg-white/[0.045] px-4 md:px-6 py-3 flex flex-col md:grid md:grid-cols-[1.2fr_1.5fr_0.85fr_0.85fr] md:items-center gap-2 md:gap-3 md:rounded-full"
             >
               <span className="text-[13px] md:text-sm font-semibold tracking-wide uppercase">{r.name}</span>
               <span className="flex flex-wrap gap-1.5 md:justify-center">
