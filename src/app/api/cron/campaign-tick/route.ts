@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { requireExec } from '@/lib/admin'
 import { tickCampaigns } from '@/lib/campaignqueue'
 import { runLifecycleSweep } from '@/lib/lifecycle'
+import { runSalesflowSweep } from '@/lib/salesflow'
 
 export const maxDuration = 60
 
@@ -48,5 +49,9 @@ export async function GET(req: NextRequest) {
   lastTickAt = now
   const r = await tickCampaigns(30)
   const lifecycle = await runLifecycleSweep(dry)
-  return NextResponse.json({ ok: true, ...r, lifecycle })
+  // The same heartbeat drives the salesflow machine (the GoHighLevel copies,
+  // 2026-12-06): meeting reminders inside 90 minutes, unconfirmed-capture-door
+  // nudges, and won-lead review asks — same hourly law, same dry mode.
+  const salesflow = await runSalesflowSweep(dry)
+  return NextResponse.json({ ok: true, ...r, lifecycle, salesflow })
 }

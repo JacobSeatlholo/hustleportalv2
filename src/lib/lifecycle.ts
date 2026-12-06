@@ -63,7 +63,7 @@ async function isSuppressed(email: string): Promise<boolean> {
   return Boolean(row)
 }
 
-async function alreadySent(userId: string, tag: string): Promise<boolean> {
+export async function alreadySent(userId: string, tag: string): Promise<boolean> {
   const row = await db.emailLog.findFirst({ where: { userId, campaign: tag }, select: { id: true } })
   return Boolean(row)
 }
@@ -85,7 +85,7 @@ async function recordSend(userId: string, to: string, subject: string, body: str
   })
 }
 
-async function sendMilestone(
+export async function sendMilestone(
   user: { id: string; name: string; email: string },
   subject: string,
   body: string,
