@@ -144,7 +144,19 @@ export async function runLifecycleSweep(dry = false): Promise<LifecycleReport> {
     take: 500,
     orderBy: { createdAt: 'desc' },
   })
-  const people = humans.filter((u) => !isProbeEmail(u.email) && !isInternalEmail(u.email) && !isExecEmail(u.email))
+  let people = humans.filter((u) => !isProbeEmail(u.email) && !isInternalEmail(u.email) && !isExecEmail(u.email))
+  // HQ-served members never get onboarding nudges: team credit in the wallet
+  // means the done-for-you promise is already running — "your credits are
+  // untouched" would be a false premise (Hayley's R6,000, Kabir's R6,000,
+  // both loaded ahead of the money, 2026-12-06).
+  const servedIds = new Set(
+    (await db.creditTx.findMany({
+      where: { userId: { in: humans.map((u) => u.id) }, description: { startsWith: 'TEAM_CREDIT' } },
+      select: { userId: true },
+      take: 500,
+    })).map((t) => t.userId),
+  )
+  if (servedIds.size) people = people.filter((u) => !servedIds.has(u.id))
   report.checked = people.length
 
   const rand = await welcomeRand()
