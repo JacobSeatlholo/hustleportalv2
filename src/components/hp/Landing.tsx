@@ -47,6 +47,27 @@ const STAT_TILES = [
   { icon: BadgeCheck, big: 'R0', small: 'to start, and no card is needed' },
 ]
 
+/**
+ * The comparison table, recreated from the GoHighLevel landing play (boss,
+ * 2026-12-06: "we must recreate with South African pricing"). Each row is a
+ * thing HustlePortal already includes, the tools it replaces, and what that
+ * tool typically costs a South African owner per month on the cheapest useful
+ * tier. Other-tool prices are honest ballparks, never presented as quotes;
+ * OUR numbers are the real ones: R199 Operator launch (plans.ts), R499 Boss,
+ * R99 welcome credit. Tool-by-tool total: R3,090/month (arithmetic checked).
+ */
+const STACK_ROWS = [
+  { name: 'Verified lead database', replaces: ['Bought lists', 'LinkedIn Sales Nav'], price: 800 },
+  { name: 'Email marketing & campaigns', replaces: ['Mailchimp'], price: 250 },
+  { name: '2-way WhatsApp follow-up', replaces: ['WhatsApp API tools'], price: 400 },
+  { name: 'Booking & appointments', replaces: ['Calendly'], price: 200 },
+  { name: 'CRM & pipeline tracking', replaces: ['Pipedrive', 'HubSpot'], price: 400 },
+  { name: 'Invoicing & payments', replaces: ['Invoicing tools'], price: 200 },
+  { name: 'Tasks & daily reminders', replaces: ['Asana', 'Trello'], price: 190 },
+  { name: 'Workflow automations', replaces: ['Zapier'], price: 400 },
+  { name: 'Capture forms & surveys', replaces: ['Typeform'], price: 250 },
+]
+
 /** Real Google reviews, verbatim from the Business Hustle Google listing
  *  (4.8 ★, 12 reviews, 99 Kloof St, Gardens, Cape Town — verified Nov 2026).
  *  Nothing here is invented; quotes render exactly as they appear on Google. */
@@ -514,22 +535,70 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ===== Pricing: one calm line — the numbers live inside the platform ===== */}
-      <section id="pricing" className="rounded-2xl border bg-card p-6 md:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <div className="font-display text-xl">Simple plans, no lock-in</div>
-          <p className="text-sm text-muted-foreground mt-1 max-w-xl">
-            Start free — no card needed. Plans and credits live inside the platform, under{' '}
-            <span className="text-brand font-medium">Store and Services</span>. Take a look once you&apos;re in.
+      {/* ===== Pricing: the comparison table, recreated with SA pricing ===== */}
+      <section id="pricing" className="rounded-2xl bg-[#08101E] text-white p-6 md:p-10 space-y-6 relative overflow-hidden">
+        <div className="absolute inset-x-0 -top-24 h-48 bg-brand/20 blur-3xl rounded-full pointer-events-none" aria-hidden />
+        <div className="space-y-2 text-center relative">
+          <div className="hp-eyebrow text-brand">One login, one price, no tool zoo</div>
+          <h2 className="font-display text-3xl md:text-4xl mt-2">What&apos;s included with HustlePortal</h2>
+          <p className="text-sm text-white/70 max-w-2xl mx-auto">
+            Bought tool by tool, this stack costs a South African owner about{' '}
+            <span className="font-semibold text-white">R3,090 per month</span>. On HustlePortal it all
+            lives under one login — from <span className="font-semibold text-brand">R199/month</span>.
           </p>
         </div>
-        <a
-          href="#"
-          onClick={(e) => { e.preventDefault(); document.getElementById('a-email')?.focus({ preventScroll: false }); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
-          className="rounded-lg bg-brand px-5 h-10 inline-flex items-center text-sm font-semibold text-black hover:bg-brand/90 transition shrink-0"
-        >
-          Start free <ArrowRight className="h-4 w-4 ml-1.5" />
-        </a>
+        <div className="relative">
+          <div className="hidden md:grid grid-cols-[1.2fr_1.5fr_0.85fr_0.85fr] gap-3 px-6 pb-2 font-display text-lg md:text-xl items-end">
+            <span>Features</span>
+            <span className="text-center">Replaces</span>
+            <span className="text-center">Others charge</span>
+            <span className="text-right text-brand">HustlePortal</span>
+          </div>
+          {STACK_ROWS.map((r) => (
+            <div
+              key={r.name}
+              className="mt-2 rounded-full border border-white/10 bg-white/[0.045] px-4 md:px-6 py-3 flex flex-col md:grid md:grid-cols-[1.2fr_1.5fr_0.85fr_0.85fr] md:items-center gap-2 md:gap-3"
+            >
+              <span className="text-[13px] md:text-sm font-semibold tracking-wide uppercase">{r.name}</span>
+              <span className="flex flex-wrap gap-1.5 md:justify-center">
+                {r.replaces.map((t) => (
+                  <span key={t} className="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] text-white/80">{t}</span>
+                ))}
+              </span>
+              <span className="md:text-center text-sm font-semibold text-white/90">
+                R{r.price}<span className="text-[10px] text-white/60 font-normal"> / month</span>
+              </span>
+              <span className="md:text-right">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/15 border border-emerald-400/30">
+                  <Check className="h-3.5 w-3.5 text-emerald-400" />
+                </span>
+              </span>
+            </div>
+          ))}
+          <div className="mt-4 rounded-2xl border border-brand/30 bg-brand/10 px-4 md:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <div className="font-display text-lg md:text-xl">
+                The whole stack on HustlePortal: <span className="text-brand">R199/month</span>
+              </div>
+              <p className="text-xs md:text-sm text-white/70 mt-1 max-w-2xl">
+                Operator at the launch price (normally R299) — 5 verified lead reveals every month, unused
+                ones roll over and credits never expire. Boss at R499 for 14 reveals and 5 team seats.
+                R99 in lead credits lands the moment you join — no card needed to start.
+              </p>
+            </div>
+            <a
+              href="#"
+              onClick={(e) => { e.preventDefault(); document.getElementById('a-email')?.focus({ preventScroll: false }); window.scrollTo({ top: 0, behavior: 'smooth' }) }}
+              className="rounded-lg bg-brand px-5 h-10 inline-flex items-center text-sm font-semibold text-black hover:bg-brand/90 transition shrink-0 self-start md:self-center"
+            >
+              Start free <ArrowRight className="h-4 w-4 ml-1.5" />
+            </a>
+          </div>
+          <p className="text-[11px] text-white/50 mt-3 md:text-right">
+            Other-tool prices are typical monthly costs for the cheapest useful tier in South Africa — they
+            move; ours are the numbers you actually pay.
+          </p>
+        </div>
       </section>
 
       {/* ===== Demo: a working preview, built by Business Hustle ===== */}
