@@ -193,6 +193,10 @@ export async function POST(req: NextRequest) {
       await spendCredits(user.id, SPEND_ACTIONS.EMAIL_SEND.cents, `Outreach email to ${lead.company} (${blastCampaign})`, 'FEATURE_SPEND')
       spentCents += SPEND_ACTIONS.EMAIL_SEND.cents
       results.push({ company: lead.company, email: lead.email!, status: 'SENT', provider: result.provider })
+      // Pace the loop under the mail provider's 10 req/s limit — the first
+      // blast tripped 429 on three sends and a blast that drops leads to the
+      // rate limiter is a blast that fails quietly.
+      await new Promise((resolve) => setTimeout(resolve, 1_100))
     }
     const sent = results.filter((r) => r.status === 'SENT').length
     sendPushToUser(user.id, {
