@@ -4,6 +4,10 @@ import { db } from '@/lib/db'
 import { resolveProject } from '@/lib/workspace'
 import { emailReach } from '@/lib/reach'
 import { sendPushToUser } from '@/lib/push'
+import { sendMail } from '@/lib/mailer'
+import { spendCredits, formatRands } from '@/lib/wallet'
+import { SPEND_ACTIONS } from '@/lib/spend'
+import { APP_BASE } from '@/lib/campaignqueue'
 
 // POST /api/admin/exec/member-leads — HQ loads done-for-you leads straight
 // into a member's pool. The engine behind the "done for you" promise: the
@@ -24,6 +28,17 @@ import { sendPushToUser } from '@/lib/push'
 //     was actually seen) is the evidence trail, appended to the note
 //   - dedupe on (company + email + profileUrl) inside the target pool, so a
 //     re-run or a doubled paste never double-loads the same person
+//
+//   { email | userId, action: 'outreach-blast', subject, body, campaign? } —
+//   HQ fires the member's outreach for them (boss order 2026-12-07: the
+//   outreach gate is lifted, the wave-2 practices email goes to every
+//   contactable NEW lead). Each send stages its EmailLog row FIRST with
+//   leadId linked — the thread then shows on the lead and the open pixel's
+//   read receipt moves the stage NEW -> CONTACTED (only reads promote,
+//   silence never does) — then sends with the pixel bound to that row, and
+//   taps the member's wallet R1 (EMAIL_SEND) only on success: a failed send
+//   never costs a cent. Suppression is checked before every send; the law
+//   has no exceptions here either. The member gets the push, not a surprise.
 
 type IncomingLead = {
   company?: unknown
@@ -88,6 +103,115 @@ export async function POST(req: NextRequest) {
     select: { id: true, email: true, name: true, businessName: true },
   })
   if (!user) return NextResponse.json({ error: 'Member not found.' }, { status: 404 })
+
+  const action = str(body?.action)
+
+  if (action === 'outreach-blast') {
+    const subject = str(body?.subject)
+    const template = str(body?.body)
+    if (!subject || !template) {
+      return NextResponse.json({ error: 'subject and body are required for the blast.' }, { status: 400 })
+    }
+    const blastCampaign = str(body?.campaign) || 'Sanlam wave-2 outreach'
+    const leads = await db.lead.findMany({
+      where: { userId: user.id, stage: 'NEW', email: { not: null } },
+      select: { id: true, company: true, contactName: true, email: true },
+      orderBy: { createdAt: 'asc' },
+      take: 100,
+    })
+    if (leads.length === 0) {
+      return NextResponse.json({ error: 'No contactable NEW leads to blast.' }, { status: 400 })
+    }
+    const wallet = await db.wallet.findUnique({ where: { userId: user.id } })
+    const need = leads.length * SPEND_ACTIONS.EMAIL_SEND.cents
+    if (!wallet || wallet.balance < need) {
+      return NextResponse.json(
+        { error: `Wallet cannot cover ${leads.length} emails (${formatRands(need)} needed, ${formatRands(wallet?.balance ?? 0)} on hand).` },
+        { status: 402 },
+      )
+    }
+    const suppressions = await db.suppression.findMany({
+      where: { email: { in: leads.map((l) => l.email!) } },
+      select: { email: true },
+    })
+    const suppressed = new Set(suppressions.map((s) => s.email.toLowerCase()))
+    // Idempotency guard: a lead that already has a SENT row under this
+    // campaign never gets a second one, no matter how often the blast is
+    // re-run (deploy retries, manual pokes). One first touch per lead is
+    // the law the outreach gate was built on.
+    const priorRows = await db.emailLog.findMany({
+      where: { userId: user.id, campaign: blastCampaign, status: 'SENT', leadId: { not: null } },
+      select: { leadId: true },
+    })
+    const alreadySent = new Set(priorRows.map((r) => r.leadId!))
+    const results: { company: string; email: string; status: string; provider?: string; error?: string }[] = []
+    let spentCents = 0
+    for (const lead of leads) {
+      if (alreadySent.has(lead.id)) {
+        results.push({ company: lead.company, email: lead.email!, status: 'ALREADY_SENT' })
+        continue
+      }
+      if (suppressed.has(lead.email!.toLowerCase())) {
+        results.push({ company: lead.company, email: lead.email!, status: 'SKIPPED', error: 'suppressed' })
+        continue
+      }
+      const firstName = (lead.contactName || '').trim().split(/\s+/)[0] || ''
+      const mailBody = template.replaceAll('[Name]', firstName || 'Practice Owner')
+      // The row exists BEFORE the send so the pixel carries its id — the same
+      // staging contract as the member's own composer sends.
+      const row = await db.emailLog.create({
+        data: {
+          userId: user.id,
+          leadId: lead.id,
+          toEmail: lead.email!,
+          subject,
+          body: mailBody,
+          status: 'DRAFT',
+          provider: 'NONE',
+          campaign: blastCampaign,
+        },
+      })
+      const result = await sendMail(user.id, {
+        to: lead.email!,
+        subject,
+        body: mailBody,
+        pixelUrl: `${APP_BASE}/api/mail/open/${row.id}`,
+      })
+      await db.emailLog.update({
+        where: { id: row.id },
+        data: {
+          status: result.ok ? 'SENT' : 'FAILED',
+          provider: result.ok ? result.provider : 'NONE',
+          error: result.ok ? null : result.error,
+          ...(result.ok ? { sentAt: new Date() } : {}),
+        },
+      })
+      if (!result.ok) {
+        results.push({ company: lead.company, email: lead.email!, status: 'FAILED', error: result.error })
+        continue
+      }
+      await spendCredits(user.id, SPEND_ACTIONS.EMAIL_SEND.cents, `Outreach email to ${lead.company} (${blastCampaign})`, 'FEATURE_SPEND')
+      spentCents += SPEND_ACTIONS.EMAIL_SEND.cents
+      results.push({ company: lead.company, email: lead.email!, status: 'SENT', provider: result.provider })
+    }
+    const sent = results.filter((r) => r.status === 'SENT').length
+    sendPushToUser(user.id, {
+      title: 'Your outreach is out',
+      body: `${sent} practice emails went out from your seat today — replies land in your mail lane and a read moves that lead to Contacted.`,
+      url: '/?view=mail',
+      tag: 'outreach-blast',
+    }).catch(() => {})
+    return NextResponse.json({
+      ok: true,
+      name: user.name,
+      candidates: leads.length,
+      sent,
+      failed: results.filter((r) => r.status === 'FAILED').length,
+      suppressed: suppressed.size,
+      spentCents,
+      results,
+    })
+  }
 
   if (!incoming.length) return NextResponse.json({ error: 'leads[] is empty.' }, { status: 400 })
   if (incoming.length > 50) {
