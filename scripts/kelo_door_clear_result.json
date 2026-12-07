@@ -1,0 +1,112 @@
+{
+ "before": {
+  "httpStatus": 200,
+  "tiles": [
+   [
+    "corporate accounts opened through your door",
+    "21"
+   ],
+   [
+    "sign-ups in the last 7 days · 17 in 30 days",
+    "1"
+   ],
+   [
+    "accounts already revealing leads (activated)",
+    "13"
+   ],
+   [
+    "leads seated in your clients’ pipelines, all accounts",
+    "24"
+   ],
+   [
+    "managed leads delivered, all accounts",
+    "41"
+   ],
+   [
+    "your accrued share at R50 per managed lead",
+    "R2050"
+   ],
+   [
+    "emails sent for your clients · 43 in the last 30 days",
+    "245"
+   ],
+   [
+    "real money your clients topped up",
+    "R2030"
+   ],
+   [
+    "client credit on hand across all accounts",
+    "R11420"
+   ]
+  ]
+ },
+ "after": {
+  "httpStatus": 200,
+  "tiles": [
+   [
+    "corporate accounts opened through your door",
+    "0"
+   ],
+   [
+    "sign-ups in the last 7 days · 0 in 30 days",
+    "0"
+   ],
+   [
+    "accounts already revealing leads (activated)",
+    "0"
+   ],
+   [
+    "leads seated in your clients’ pipelines, all accounts",
+    "0"
+   ],
+   [
+    "managed leads delivered, all accounts",
+    "0"
+   ],
+   [
+    "your accrued share at R50 per managed lead",
+    "R0"
+   ],
+   [
+    "emails sent for your clients · 0 in the last 30 days",
+    "0"
+   ],
+   [
+    "real money your clients topped up",
+    "R0"
+   ],
+   [
+    "client credit on hand across all accounts",
+    "R0"
+   ]
+  ]
+ },
+ "cleared": {
+  "ok": true,
+  "slug": "trinitydirect",
+  "detached": 21,
+  "emails": [
+   "demo-trinitydirect-1@demo.hustleportal.internal",
+   "demo-trinitydirect-2@demo.hustleportal.internal",
+   "demo-trinitydirect-3@demo.hustleportal.internal",
+   "demo-trinitydirect-4@demo.hustleportal.internal",
+   "demo-trinitydirect-5@demo.hustleportal.internal",
+   "demo-trinitydirect-6@demo.hustleportal.internal",
+   "qa-corp-knd9m7@bhqa.co.za",
+   "qa-corp-knfddy@bhqa.co.za",
+   "qa-corp-koabeh@bhqa.co.za",
+   "qa-corp-kq7wdh@bhqa.co.za",
+   "qa-corp-l4naxc@bhqa.co.za",
+   "qa-corp-lt8fga@bhqa.co.za",
+   "qa-corp-lyvm1t@bhqa.co.za",
+   "qa-corp-mcxseb@bhqa.co.za",
+   "team@businesshustle.co.za",
+   "qa-corp-mi7qj9@bhqa.co.za",
+   "qa-corp-mit8us@bhqa.co.za",
+   "sapcpgau@gmail.com",
+   "kilder@realestateservices.co.za",
+   "johann@1618partners.com",
+   "ricardo@kgoritraining.co.za"
+  ]
+ }
+}
