@@ -103,6 +103,13 @@ export async function GET(req: NextRequest) {
 //         into the code so claims that ride it land on the right strategist.
 //   { action: 'deactivate-code', codeId } → pull a code off the street.
 //   { action: 'mark-application', leadId, status } → APPROVED | REJECTED | CONTACTED.
+//   { action: 'clear-partner-door', slug } → detach every QA-era account from a
+//     strategist's door (corporatePartner → null). Boss order 2026-12-07: the
+//     funnel QA benches and demo seeds clicked through Kelo's door, so his
+//     dashboard showed 21 accounts, R2030 "real money" top-ups and R11,420
+//     credit on hand that were never real commerce. Clear the door, not the
+//     data: every tile drops to a true zero, nothing is deleted, the ledger is
+//     untouched. Reversible — re-point an account by setting the slug back.
 export async function POST(req: NextRequest) {
   const gate = await requireExec()
   if (!gate.ok) return gate.res
@@ -148,6 +155,23 @@ export async function POST(req: NextRequest) {
     }
     const row = await db.corporateLead.update({ where: { id: leadId }, data: { status } })
     return NextResponse.json({ ok: true, id: row.id, status: row.status })
+  }
+
+  if (action === 'clear-partner-door') {
+    const slug = typeof body.slug === 'string' ? body.slug.toLowerCase().trim() : ''
+    if (!STRATEGISTS.some((s) => s.slug === slug)) {
+      return NextResponse.json({ error: 'Unknown strategist slug.' }, { status: 400 })
+    }
+    const attributed = await db.user.findMany({
+      where: { corporatePartner: slug },
+      select: { email: true, createdAt: true },
+      orderBy: { createdAt: 'asc' },
+    })
+    const cleared = await db.user.updateMany({
+      where: { corporatePartner: slug },
+      data: { corporatePartner: null },
+    })
+    return NextResponse.json({ ok: true, slug, detached: cleared.count, emails: attributed.map((a) => a.email) })
   }
 
   return NextResponse.json({ error: 'Unknown action. Use mint-code, deactivate-code or mark-application.' }, { status: 400 })
