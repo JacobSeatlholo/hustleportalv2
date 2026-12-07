@@ -1,0 +1,110 @@
+{
+ "before": {
+  "httpStatus": 200,
+  "tiles": [
+   [
+    "corporate accounts opened through your door",
+    "4"
+   ],
+   [
+    "sign-ups in the last 7 days · 4 in 30 days",
+    "1"
+   ],
+   [
+    "accounts already revealing leads (activated)",
+    "0"
+   ],
+   [
+    "leads seated in your clients’ pipelines, all accounts",
+    "15"
+   ],
+   [
+    "managed leads delivered, all accounts",
+    "0"
+   ],
+   [
+    "your accrued share at R50 per managed lead",
+    "R0"
+   ],
+   [
+    "emails sent for your clients · 0 in the last 30 days",
+    "0"
+   ],
+   [
+    "real money your clients topped up",
+    "R0"
+   ],
+   [
+    "client credit on hand across all accounts",
+    "R2200"
+   ]
+  ]
+ },
+ "cleared": {
+  "ok": true,
+  "slug": "trinitydirect",
+  "accountsChecked": 4,
+  "cleared": [
+   {
+    "email": "sapcpgau@gmail.com",
+    "removedCents": 55000
+   },
+   {
+    "email": "kilder@realestateservices.co.za",
+    "removedCents": 55000
+   },
+   {
+    "email": "johann@1618partners.com",
+    "removedCents": 55000
+   },
+   {
+    "email": "ricardo@kgoritraining.co.za",
+    "removedCents": 55000
+   }
+  ],
+  "totalRemovedCents": 220000
+ },
+ "after": {
+  "httpStatus": 200,
+  "tiles": [
+   [
+    "corporate accounts opened through your door",
+    "4"
+   ],
+   [
+    "sign-ups in the last 7 days · 4 in 30 days",
+    "1"
+   ],
+   [
+    "accounts already revealing leads (activated)",
+    "0"
+   ],
+   [
+    "leads seated in your clients’ pipelines, all accounts",
+    "15"
+   ],
+   [
+    "managed leads delivered, all accounts",
+    "0"
+   ],
+   [
+    "your accrued share at R50 per managed lead",
+    "R0"
+   ],
+   [
+    "emails sent for your clients · 0 in the last 30 days",
+    "0"
+   ],
+   [
+    "real money your clients topped up",
+    "R0"
+   ],
+   [
+    "client credit on hand across all accounts",
+    "R0"
+   ]
+  ]
+ },
+ "moneyZero": true,
+ "accountsFour": true
+}

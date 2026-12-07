@@ -1,0 +1,6 @@
+{
+  "verdict": "NOTHING TO REVERSE — Kabir's ledger carries zero TEAM_CREDIT (verified live 2026-12-07 ~17:58 UTC)",
+  "livenessProbe": { "email": "ops@hustleqa.example.com", "status": 400, "error": "Ops Seat has no TEAM_CREDIT on the ledger to reverse." },
+  "kabirReversal": { "email": "wealthykabir@gmail.com", "status": 400, "error": "Kabir Singh has no TEAM_CREDIT on the ledger to reverse.", "teamCreditCents": 0 },
+  "context": "The R6,000 team-credit load sits on Hayley McCabe's wallet (commit 80e8d48), not Kabir's; Kabir's balance is his own spend only. Boss order satisfied by verification: there is no R6000 on Kabir's budget to remove."
+}

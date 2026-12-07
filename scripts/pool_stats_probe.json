@@ -1,0 +1,1514 @@
+{
+ "root.kpis.poolNew": [
+  "30"
+ ],
+ "root.kpis.poolArrivals24h": [
+  "0"
+ ],
+ "root.roster[0].poolCount": [
+  "0"
+ ],
+ "root.roster[1].poolCount": [
+  "0"
+ ],
+ "root.roster[2].poolCount": [
+  "0"
+ ],
+ "root.roster[3].poolCount": [
+  "0"
+ ],
+ "root.roster[4].poolCount": [
+  "0"
+ ],
+ "root.roster[5].poolCount": [
+  "0"
+ ],
+ "root.roster[6].poolCount": [
+  "0"
+ ],
+ "root.roster[7].poolCount": [
+  "0"
+ ],
+ "root.roster[8].poolCount": [
+  "0"
+ ],
+ "root.roster[9].poolCount": [
+  "0"
+ ],
+ "root.roster[10].poolCount": [
+  "0"
+ ],
+ "root.roster[11].poolCount": [
+  "0"
+ ],
+ "root.roster[12].poolCount": [
+  "0"
+ ],
+ "root.roster[13].poolCount": [
+  "0"
+ ],
+ "root.roster[14].poolCount": [
+  "0"
+ ],
+ "root.roster[15].poolCount": [
+  "0"
+ ],
+ "root.roster[16].poolCount": [
+  "0"
+ ],
+ "root.roster[17].poolCount": [
+  "0"
+ ],
+ "root.roster[18].poolCount": [
+  "0"
+ ],
+ "root.roster[19].poolCount": [
+  "0"
+ ],
+ "root.roster[20].poolCount": [
+  "0"
+ ],
+ "root.roster[21].poolCount": [
+  "0"
+ ],
+ "root.roster[22].poolCount": [
+  "0"
+ ],
+ "root.roster[23].poolCount": [
+  "0"
+ ],
+ "root.roster[24].poolCount": [
+  "0"
+ ],
+ "root.roster[25].poolCount": [
+  "0"
+ ],
+ "root.roster[26].poolCount": [
+  "0"
+ ],
+ "root.roster[27].poolCount": [
+  "0"
+ ],
+ "root.roster[28].poolCount": [
+  "0"
+ ],
+ "root.roster[29].poolCount": [
+  "0"
+ ],
+ "root.roster[30].poolCount": [
+  "0"
+ ],
+ "root.roster[31].poolCount": [
+  "0"
+ ],
+ "root.roster[32].poolCount": [
+  "0"
+ ],
+ "root.roster[33].poolCount": [
+  "0"
+ ],
+ "root.roster[34].poolCount": [
+  "0"
+ ],
+ "root.roster[35].poolCount": [
+  "0"
+ ],
+ "root.roster[36].poolCount": [
+  "0"
+ ],
+ "root.roster[37].poolCount": [
+  "0"
+ ],
+ "root.roster[38].poolCount": [
+  "0"
+ ],
+ "root.roster[39].poolCount": [
+  "0"
+ ],
+ "root.roster[40].poolCount": [
+  "0"
+ ],
+ "root.roster[41].poolCount": [
+  "0"
+ ],
+ "root.roster[42].poolCount": [
+  "0"
+ ],
+ "root.roster[43].poolCount": [
+  "0"
+ ],
+ "root.roster[44].poolCount": [
+  "0"
+ ],
+ "root.roster[45].poolCount": [
+  "0"
+ ],
+ "root.roster[46].poolCount": [
+  "0"
+ ],
+ "root.roster[47].poolCount": [
+  "0"
+ ],
+ "root.roster[48].poolCount": [
+  "0"
+ ],
+ "root.roster[49].poolCount": [
+  "0"
+ ],
+ "root.roster[50].poolCount": [
+  "0"
+ ],
+ "root.roster[51].poolCount": [
+  "0"
+ ],
+ "root.roster[52].poolCount": [
+  "0"
+ ],
+ "root.roster[53].poolCount": [
+  "0"
+ ],
+ "root.roster[54].poolCount": [
+  "0"
+ ],
+ "root.roster[55].poolCount": [
+  "0"
+ ],
+ "root.roster[56].poolCount": [
+  "0"
+ ],
+ "root.roster[57].poolCount": [
+  "0"
+ ],
+ "root.roster[58].poolCount": [
+  "0"
+ ],
+ "root.roster[59].poolCount": [
+  "0"
+ ],
+ "root.roster[60].poolCount": [
+  "0"
+ ],
+ "root.roster[61].poolCount": [
+  "0"
+ ],
+ "root.roster[62].poolCount": [
+  "0"
+ ],
+ "root.roster[63].poolCount": [
+  "0"
+ ],
+ "root.roster[64].poolCount": [
+  "0"
+ ],
+ "root.roster[65].poolCount": [
+  "0"
+ ],
+ "root.roster[66].poolCount": [
+  "0"
+ ],
+ "root.roster[67].poolCount": [
+  "0"
+ ],
+ "root.roster[68].poolCount": [
+  "0"
+ ],
+ "root.roster[69].poolCount": [
+  "0"
+ ],
+ "root.roster[70].poolCount": [
+  "0"
+ ],
+ "root.roster[71].poolCount": [
+  "0"
+ ],
+ "root.roster[72].poolCount": [
+  "0"
+ ],
+ "root.roster[73].poolCount": [
+  "0"
+ ],
+ "root.roster[74].poolCount": [
+  "0"
+ ],
+ "root.roster[75].poolCount": [
+  "0"
+ ],
+ "root.roster[76].poolCount": [
+  "0"
+ ],
+ "root.roster[77].poolCount": [
+  "0"
+ ],
+ "root.roster[78].poolCount": [
+  "0"
+ ],
+ "root.roster[79].poolCount": [
+  "0"
+ ],
+ "root.roster[80].poolCount": [
+  "0"
+ ],
+ "root.roster[81].poolCount": [
+  "0"
+ ],
+ "root.roster[82].poolCount": [
+  "0"
+ ],
+ "root.roster[83].poolCount": [
+  "0"
+ ],
+ "root.roster[84].poolCount": [
+  "0"
+ ],
+ "root.roster[85].poolCount": [
+  "0"
+ ],
+ "root.roster[86].poolCount": [
+  "0"
+ ],
+ "root.roster[87].poolCount": [
+  "0"
+ ],
+ "root.roster[88].poolCount": [
+  "0"
+ ],
+ "root.roster[89].poolCount": [
+  "0"
+ ],
+ "root.roster[90].poolCount": [
+  "0"
+ ],
+ "root.roster[91].poolCount": [
+  "0"
+ ],
+ "root.roster[92].poolCount": [
+  "0"
+ ],
+ "root.roster[93].poolCount": [
+  "0"
+ ],
+ "root.roster[94].poolCount": [
+  "0"
+ ],
+ "root.roster[95].poolCount": [
+  "0"
+ ],
+ "root.roster[96].poolCount": [
+  "0"
+ ],
+ "root.roster[97].poolCount": [
+  "0"
+ ],
+ "root.roster[98].poolCount": [
+  "0"
+ ],
+ "root.roster[99].poolCount": [
+  "0"
+ ],
+ "root.roster[100].poolCount": [
+  "0"
+ ],
+ "root.roster[101].poolCount": [
+  "0"
+ ],
+ "root.roster[102].poolCount": [
+  "0"
+ ],
+ "root.roster[103].poolCount": [
+  "0"
+ ],
+ "root.roster[104].poolCount": [
+  "0"
+ ],
+ "root.roster[105].poolCount": [
+  "0"
+ ],
+ "root.roster[106].poolCount": [
+  "0"
+ ],
+ "root.roster[107].poolCount": [
+  "0"
+ ],
+ "root.roster[108].poolCount": [
+  "0"
+ ],
+ "root.roster[109].poolCount": [
+  "0"
+ ],
+ "root.roster[110].poolCount": [
+  "0"
+ ],
+ "root.roster[111].poolCount": [
+  "0"
+ ],
+ "root.roster[112].poolCount": [
+  "0"
+ ],
+ "root.roster[113].poolCount": [
+  "0"
+ ],
+ "root.roster[114].poolCount": [
+  "0"
+ ],
+ "root.roster[115].poolCount": [
+  "0"
+ ],
+ "root.roster[116].poolCount": [
+  "0"
+ ],
+ "root.roster[117].poolCount": [
+  "0"
+ ],
+ "root.roster[118].poolCount": [
+  "0"
+ ],
+ "root.roster[119].poolCount": [
+  "0"
+ ],
+ "root.roster[120].poolCount": [
+  "0"
+ ],
+ "root.roster[121].poolCount": [
+  "0"
+ ],
+ "root.roster[122].poolCount": [
+  "0"
+ ],
+ "root.roster[123].poolCount": [
+  "0"
+ ],
+ "root.roster[124].poolCount": [
+  "0"
+ ],
+ "root.roster[125].poolCount": [
+  "0"
+ ],
+ "root.roster[126].poolCount": [
+  "0"
+ ],
+ "root.roster[127].poolCount": [
+  "0"
+ ],
+ "root.roster[128].poolCount": [
+  "0"
+ ],
+ "root.roster[129].poolCount": [
+  "0"
+ ],
+ "root.roster[130].poolCount": [
+  "0"
+ ],
+ "root.roster[131].poolCount": [
+  "0"
+ ],
+ "root.roster[132].poolCount": [
+  "0"
+ ],
+ "root.roster[133].poolCount": [
+  "0"
+ ],
+ "root.roster[134].poolCount": [
+  "0"
+ ],
+ "root.roster[135].poolCount": [
+  "0"
+ ],
+ "root.roster[136].poolCount": [
+  "0"
+ ],
+ "root.roster[137].poolCount": [
+  "0"
+ ],
+ "root.roster[138].poolCount": [
+  "0"
+ ],
+ "root.roster[139].poolCount": [
+  "0"
+ ],
+ "root.roster[140].poolCount": [
+  "0"
+ ],
+ "root.roster[141].poolCount": [
+  "0"
+ ],
+ "root.roster[142].poolCount": [
+  "0"
+ ],
+ "root.roster[143].poolCount": [
+  "0"
+ ],
+ "root.roster[144].poolCount": [
+  "0"
+ ],
+ "root.roster[145].poolCount": [
+  "0"
+ ],
+ "root.roster[146].poolCount": [
+  "0"
+ ],
+ "root.roster[147].poolCount": [
+  "0"
+ ],
+ "root.roster[148].poolCount": [
+  "0"
+ ],
+ "root.roster[149].poolCount": [
+  "0"
+ ],
+ "root.roster[150].poolCount": [
+  "0"
+ ],
+ "root.roster[151].poolCount": [
+  "0"
+ ],
+ "root.roster[152].poolCount": [
+  "0"
+ ],
+ "root.roster[153].poolCount": [
+  "0"
+ ],
+ "root.roster[154].poolCount": [
+  "0"
+ ],
+ "root.roster[155].poolCount": [
+  "0"
+ ],
+ "root.roster[156].poolCount": [
+  "0"
+ ],
+ "root.roster[157].poolCount": [
+  "0"
+ ],
+ "root.roster[158].poolCount": [
+  "0"
+ ],
+ "root.roster[159].poolCount": [
+  "0"
+ ],
+ "root.roster[160].poolCount": [
+  "0"
+ ],
+ "root.roster[161].poolCount": [
+  "0"
+ ],
+ "root.roster[162].poolCount": [
+  "0"
+ ],
+ "root.roster[163].poolCount": [
+  "0"
+ ],
+ "root.roster[164].poolCount": [
+  "0"
+ ],
+ "root.roster[165].poolCount": [
+  "0"
+ ],
+ "root.roster[166].poolCount": [
+  "0"
+ ],
+ "root.roster[167].poolCount": [
+  "0"
+ ],
+ "root.roster[168].poolCount": [
+  "0"
+ ],
+ "root.roster[169].poolCount": [
+  "0"
+ ],
+ "root.roster[170].poolCount": [
+  "0"
+ ],
+ "root.roster[171].poolCount": [
+  "0"
+ ],
+ "root.roster[172].poolCount": [
+  "0"
+ ],
+ "root.roster[173].poolCount": [
+  "0"
+ ],
+ "root.roster[174].poolCount": [
+  "0"
+ ],
+ "root.roster[175].poolCount": [
+  "0"
+ ],
+ "root.roster[176].poolCount": [
+  "0"
+ ],
+ "root.roster[177].poolCount": [
+  "0"
+ ],
+ "root.roster[178].poolCount": [
+  "0"
+ ],
+ "root.roster[179].poolCount": [
+  "0"
+ ],
+ "root.roster[180].poolCount": [
+  "0"
+ ],
+ "root.roster[181].poolCount": [
+  "0"
+ ],
+ "root.roster[182].poolCount": [
+  "0"
+ ],
+ "root.roster[183].poolCount": [
+  "0"
+ ],
+ "root.roster[184].poolCount": [
+  "0"
+ ],
+ "root.roster[185].poolCount": [
+  "0"
+ ],
+ "root.roster[186].poolCount": [
+  "0"
+ ],
+ "root.roster[187].poolCount": [
+  "0"
+ ],
+ "root.roster[188].poolCount": [
+  "0"
+ ],
+ "root.roster[189].poolCount": [
+  "0"
+ ],
+ "root.roster[190].poolCount": [
+  "0"
+ ],
+ "root.roster[191].poolCount": [
+  "0"
+ ],
+ "root.roster[192].poolCount": [
+  "0"
+ ],
+ "root.roster[193].poolCount": [
+  "0"
+ ],
+ "root.roster[194].poolCount": [
+  "0"
+ ],
+ "root.roster[195].poolCount": [
+  "0"
+ ],
+ "root.roster[196].poolCount": [
+  "0"
+ ],
+ "root.roster[197].poolCount": [
+  "0"
+ ],
+ "root.roster[198].poolCount": [
+  "0"
+ ],
+ "root.roster[199].poolCount": [
+  "0"
+ ],
+ "root.roster[200].poolCount": [
+  "0"
+ ],
+ "root.roster[201].poolCount": [
+  "0"
+ ],
+ "root.roster[202].poolCount": [
+  "0"
+ ],
+ "root.roster[203].poolCount": [
+  "0"
+ ],
+ "root.roster[204].poolCount": [
+  "0"
+ ],
+ "root.roster[205].poolCount": [
+  "0"
+ ],
+ "root.roster[206].poolCount": [
+  "0"
+ ],
+ "root.roster[207].poolCount": [
+  "0"
+ ],
+ "root.roster[208].poolCount": [
+  "0"
+ ],
+ "root.roster[209].poolCount": [
+  "0"
+ ],
+ "root.roster[210].poolCount": [
+  "0"
+ ],
+ "root.roster[211].poolCount": [
+  "0"
+ ],
+ "root.roster[212].poolCount": [
+  "0"
+ ],
+ "root.roster[213].poolCount": [
+  "0"
+ ],
+ "root.roster[214].poolCount": [
+  "0"
+ ],
+ "root.roster[215].poolCount": [
+  "0"
+ ],
+ "root.roster[216].poolCount": [
+  "0"
+ ],
+ "root.roster[217].poolCount": [
+  "0"
+ ],
+ "root.roster[218].poolCount": [
+  "0"
+ ],
+ "root.roster[219].poolCount": [
+  "0"
+ ],
+ "root.roster[220].poolCount": [
+  "0"
+ ],
+ "root.roster[221].poolCount": [
+  "0"
+ ],
+ "root.roster[222].poolCount": [
+  "0"
+ ],
+ "root.roster[223].poolCount": [
+  "0"
+ ],
+ "root.roster[224].poolCount": [
+  "0"
+ ],
+ "root.roster[225].poolCount": [
+  "0"
+ ],
+ "root.roster[226].poolCount": [
+  "0"
+ ],
+ "root.roster[227].poolCount": [
+  "0"
+ ],
+ "root.roster[228].poolCount": [
+  "0"
+ ],
+ "root.roster[229].poolCount": [
+  "0"
+ ],
+ "root.roster[230].poolCount": [
+  "0"
+ ],
+ "root.roster[231].poolCount": [
+  "0"
+ ],
+ "root.roster[232].poolCount": [
+  "0"
+ ],
+ "root.roster[233].poolCount": [
+  "0"
+ ],
+ "root.roster[234].poolCount": [
+  "0"
+ ],
+ "root.roster[235].poolCount": [
+  "0"
+ ],
+ "root.roster[236].poolCount": [
+  "0"
+ ],
+ "root.roster[237].poolCount": [
+  "0"
+ ],
+ "root.roster[238].poolCount": [
+  "0"
+ ],
+ "root.roster[239].poolCount": [
+  "0"
+ ],
+ "root.roster[240].poolCount": [
+  "0"
+ ],
+ "root.roster[241].poolCount": [
+  "0"
+ ],
+ "root.roster[242].poolCount": [
+  "0"
+ ],
+ "root.roster[243].poolCount": [
+  "0"
+ ],
+ "root.roster[244].poolCount": [
+  "0"
+ ],
+ "root.roster[245].poolCount": [
+  "0"
+ ],
+ "root.roster[246].poolCount": [
+  "0"
+ ],
+ "root.roster[247].poolCount": [
+  "0"
+ ],
+ "root.roster[248].poolCount": [
+  "0"
+ ],
+ "root.roster[249].poolCount": [
+  "0"
+ ],
+ "root.roster[250].poolCount": [
+  "0"
+ ],
+ "root.roster[251].poolCount": [
+  "0"
+ ],
+ "root.roster[252].poolCount": [
+  "0"
+ ],
+ "root.roster[253].poolCount": [
+  "0"
+ ],
+ "root.roster[254].poolCount": [
+  "0"
+ ],
+ "root.roster[255].poolCount": [
+  "0"
+ ],
+ "root.roster[256].poolCount": [
+  "0"
+ ],
+ "root.roster[257].poolCount": [
+  "0"
+ ],
+ "root.roster[258].poolCount": [
+  "0"
+ ],
+ "root.roster[259].poolCount": [
+  "0"
+ ],
+ "root.roster[260].poolCount": [
+  "0"
+ ],
+ "root.roster[261].poolCount": [
+  "0"
+ ],
+ "root.roster[262].poolCount": [
+  "0"
+ ],
+ "root.roster[263].poolCount": [
+  "0"
+ ],
+ "root.roster[264].poolCount": [
+  "0"
+ ],
+ "root.roster[265].poolCount": [
+  "0"
+ ],
+ "root.roster[266].poolCount": [
+  "0"
+ ],
+ "root.roster[267].poolCount": [
+  "0"
+ ],
+ "root.roster[268].poolCount": [
+  "0"
+ ],
+ "root.roster[269].poolCount": [
+  "0"
+ ],
+ "root.roster[270].poolCount": [
+  "0"
+ ],
+ "root.roster[271].poolCount": [
+  "0"
+ ],
+ "root.roster[272].poolCount": [
+  "0"
+ ],
+ "root.roster[273].poolCount": [
+  "0"
+ ],
+ "root.roster[274].poolCount": [
+  "0"
+ ],
+ "root.roster[275].poolCount": [
+  "0"
+ ],
+ "root.roster[276].poolCount": [
+  "0"
+ ],
+ "root.roster[277].poolCount": [
+  "0"
+ ],
+ "root.roster[278].poolCount": [
+  "0"
+ ],
+ "root.roster[279].poolCount": [
+  "0"
+ ],
+ "root.roster[280].poolCount": [
+  "0"
+ ],
+ "root.roster[281].poolCount": [
+  "0"
+ ],
+ "root.roster[282].poolCount": [
+  "0"
+ ],
+ "root.roster[283].poolCount": [
+  "0"
+ ],
+ "root.roster[284].poolCount": [
+  "0"
+ ],
+ "root.roster[285].poolCount": [
+  "0"
+ ],
+ "root.roster[286].poolCount": [
+  "0"
+ ],
+ "root.roster[287].poolCount": [
+  "0"
+ ],
+ "root.roster[288].poolCount": [
+  "0"
+ ],
+ "root.roster[289].poolCount": [
+  "0"
+ ],
+ "root.roster[290].poolCount": [
+  "0"
+ ],
+ "root.roster[291].poolCount": [
+  "0"
+ ],
+ "root.roster[292].poolCount": [
+  "0"
+ ],
+ "root.roster[293].poolCount": [
+  "0"
+ ],
+ "root.roster[294].poolCount": [
+  "0"
+ ],
+ "root.roster[295].poolCount": [
+  "0"
+ ],
+ "root.roster[296].poolCount": [
+  "0"
+ ],
+ "root.roster[297].poolCount": [
+  "0"
+ ],
+ "root.roster[298].poolCount": [
+  "0"
+ ],
+ "root.roster[299].poolCount": [
+  "0"
+ ],
+ "root.roster[300].poolCount": [
+  "0"
+ ],
+ "root.roster[301].poolCount": [
+  "0"
+ ],
+ "root.roster[302].poolCount": [
+  "0"
+ ],
+ "root.roster[303].poolCount": [
+  "0"
+ ],
+ "root.roster[304].poolCount": [
+  "0"
+ ],
+ "root.roster[305].poolCount": [
+  "0"
+ ],
+ "root.roster[306].poolCount": [
+  "0"
+ ],
+ "root.roster[307].poolCount": [
+  "0"
+ ],
+ "root.roster[308].poolCount": [
+  "0"
+ ],
+ "root.roster[309].poolCount": [
+  "0"
+ ],
+ "root.roster[310].poolCount": [
+  "0"
+ ],
+ "root.roster[311].poolCount": [
+  "0"
+ ],
+ "root.roster[312].poolCount": [
+  "0"
+ ],
+ "root.roster[313].poolCount": [
+  "0"
+ ],
+ "root.roster[314].poolCount": [
+  "0"
+ ],
+ "root.roster[315].poolCount": [
+  "0"
+ ],
+ "root.roster[316].poolCount": [
+  "0"
+ ],
+ "root.roster[317].poolCount": [
+  "0"
+ ],
+ "root.roster[318].poolCount": [
+  "0"
+ ],
+ "root.roster[319].poolCount": [
+  "0"
+ ],
+ "root.roster[320].poolCount": [
+  "0"
+ ],
+ "root.roster[321].poolCount": [
+  "0"
+ ],
+ "root.roster[322].poolCount": [
+  "0"
+ ],
+ "root.roster[323].poolCount": [
+  "0"
+ ],
+ "root.roster[324].poolCount": [
+  "0"
+ ],
+ "root.roster[325].poolCount": [
+  "0"
+ ],
+ "root.roster[326].poolCount": [
+  "0"
+ ],
+ "root.roster[327].poolCount": [
+  "0"
+ ],
+ "root.roster[328].poolCount": [
+  "0"
+ ],
+ "root.roster[329].poolCount": [
+  "0"
+ ],
+ "root.roster[330].poolCount": [
+  "0"
+ ],
+ "root.roster[331].poolCount": [
+  "0"
+ ],
+ "root.roster[332].poolCount": [
+  "0"
+ ],
+ "root.roster[333].poolCount": [
+  "0"
+ ],
+ "root.roster[334].poolCount": [
+  "0"
+ ],
+ "root.roster[335].poolCount": [
+  "0"
+ ],
+ "root.roster[336].poolCount": [
+  "0"
+ ],
+ "root.roster[337].poolCount": [
+  "0"
+ ],
+ "root.roster[338].poolCount": [
+  "0"
+ ],
+ "root.roster[339].poolCount": [
+  "0"
+ ],
+ "root.roster[340].poolCount": [
+  "0"
+ ],
+ "root.roster[341].poolCount": [
+  "0"
+ ],
+ "root.roster[342].poolCount": [
+  "30"
+ ],
+ "root.roster[343].poolCount": [
+  "0"
+ ],
+ "root.roster[344].poolCount": [
+  "0"
+ ],
+ "root.roster[345].poolCount": [
+  "0"
+ ],
+ "root.roster[346].poolCount": [
+  "0"
+ ],
+ "root.roster[347].poolCount": [
+  "0"
+ ],
+ "root.roster[348].poolCount": [
+  "0"
+ ],
+ "root.roster[349].poolCount": [
+  "0"
+ ],
+ "root.roster[350].poolCount": [
+  "0"
+ ],
+ "root.roster[351].poolCount": [
+  "0"
+ ],
+ "root.roster[352].poolCount": [
+  "0"
+ ],
+ "root.roster[353].poolCount": [
+  "0"
+ ],
+ "root.roster[354].poolCount": [
+  "0"
+ ],
+ "root.roster[355].poolCount": [
+  "0"
+ ],
+ "root.roster[356].poolCount": [
+  "0"
+ ],
+ "root.roster[357].poolCount": [
+  "0"
+ ],
+ "root.roster[358].poolCount": [
+  "0"
+ ],
+ "root.roster[359].poolCount": [
+  "0"
+ ],
+ "root.roster[360].poolCount": [
+  "0"
+ ],
+ "root.roster[361].poolCount": [
+  "0"
+ ],
+ "root.roster[362].poolCount": [
+  "0"
+ ],
+ "root.roster[363].poolCount": [
+  "0"
+ ],
+ "root.roster[364].poolCount": [
+  "0"
+ ],
+ "root.roster[365].poolCount": [
+  "0"
+ ],
+ "root.roster[366].poolCount": [
+  "0"
+ ],
+ "root.roster[367].poolCount": [
+  "0"
+ ],
+ "root.roster[368].poolCount": [
+  "0"
+ ],
+ "root.roster[369].poolCount": [
+  "0"
+ ],
+ "root.roster[370].poolCount": [
+  "0"
+ ],
+ "root.roster[371].poolCount": [
+  "0"
+ ],
+ "root.roster[372].poolCount": [
+  "0"
+ ],
+ "root.roster[373].poolCount": [
+  "0"
+ ],
+ "root.roster[374].poolCount": [
+  "0"
+ ],
+ "root.roster[375].poolCount": [
+  "0"
+ ],
+ "root.roster[376].poolCount": [
+  "0"
+ ],
+ "root.roster[377].poolCount": [
+  "0"
+ ],
+ "root.roster[378].poolCount": [
+  "0"
+ ],
+ "root.roster[379].poolCount": [
+  "0"
+ ],
+ "root.roster[380].poolCount": [
+  "0"
+ ],
+ "root.roster[381].poolCount": [
+  "0"
+ ],
+ "root.roster[382].poolCount": [
+  "0"
+ ],
+ "root.roster[383].poolCount": [
+  "0"
+ ],
+ "root.roster[384].poolCount": [
+  "0"
+ ],
+ "root.roster[385].poolCount": [
+  "0"
+ ],
+ "root.roster[386].poolCount": [
+  "0"
+ ],
+ "root.roster[387].poolCount": [
+  "0"
+ ],
+ "root.roster[388].poolCount": [
+  "0"
+ ],
+ "root.roster[389].poolCount": [
+  "0"
+ ],
+ "root.roster[390].poolCount": [
+  "0"
+ ],
+ "root.roster[391].poolCount": [
+  "0"
+ ],
+ "root.roster[392].poolCount": [
+  "0"
+ ],
+ "root.roster[393].poolCount": [
+  "0"
+ ],
+ "root.roster[394].poolCount": [
+  "0"
+ ],
+ "root.roster[395].poolCount": [
+  "0"
+ ],
+ "root.roster[396].poolCount": [
+  "0"
+ ],
+ "root.roster[397].poolCount": [
+  "0"
+ ],
+ "root.roster[398].poolCount": [
+  "0"
+ ],
+ "root.roster[399].poolCount": [
+  "0"
+ ],
+ "root.roster[400].poolCount": [
+  "0"
+ ],
+ "root.roster[401].poolCount": [
+  "0"
+ ],
+ "root.roster[402].poolCount": [
+  "0"
+ ],
+ "root.roster[403].poolCount": [
+  "0"
+ ],
+ "root.roster[404].poolCount": [
+  "0"
+ ],
+ "root.roster[405].poolCount": [
+  "0"
+ ],
+ "root.roster[406].poolCount": [
+  "0"
+ ],
+ "root.roster[407].poolCount": [
+  "0"
+ ],
+ "root.roster[408].poolCount": [
+  "0"
+ ],
+ "root.roster[409].poolCount": [
+  "0"
+ ],
+ "root.roster[410].poolCount": [
+  "0"
+ ],
+ "root.roster[411].poolCount": [
+  "0"
+ ],
+ "root.roster[412].poolCount": [
+  "0"
+ ],
+ "root.roster[413].poolCount": [
+  "0"
+ ],
+ "root.roster[414].poolCount": [
+  "0"
+ ],
+ "root.roster[415].poolCount": [
+  "0"
+ ],
+ "root.roster[416].poolCount": [
+  "0"
+ ],
+ "root.roster[417].poolCount": [
+  "0"
+ ],
+ "root.roster[418].poolCount": [
+  "0"
+ ],
+ "root.roster[419].poolCount": [
+  "0"
+ ],
+ "root.roster[420].poolCount": [
+  "0"
+ ],
+ "root.roster[421].poolCount": [
+  "0"
+ ],
+ "root.roster[422].poolCount": [
+  "0"
+ ],
+ "root.roster[423].poolCount": [
+  "0"
+ ],
+ "root.roster[424].poolCount": [
+  "0"
+ ],
+ "root.roster[425].poolCount": [
+  "0"
+ ],
+ "root.roster[426].poolCount": [
+  "0"
+ ],
+ "root.roster[427].poolCount": [
+  "0"
+ ],
+ "root.roster[428].poolCount": [
+  "0"
+ ],
+ "root.roster[429].poolCount": [
+  "0"
+ ],
+ "root.roster[430].poolCount": [
+  "0"
+ ],
+ "root.roster[431].poolCount": [
+  "0"
+ ],
+ "root.roster[432].poolCount": [
+  "0"
+ ],
+ "root.roster[433].poolCount": [
+  "0"
+ ],
+ "root.roster[434].poolCount": [
+  "0"
+ ],
+ "root.roster[435].poolCount": [
+  "0"
+ ],
+ "root.roster[436].poolCount": [
+  "0"
+ ],
+ "root.roster[437].poolCount": [
+  "0"
+ ],
+ "root.roster[438].poolCount": [
+  "0"
+ ],
+ "root.roster[439].poolCount": [
+  "0"
+ ],
+ "root.roster[440].poolCount": [
+  "0"
+ ],
+ "root.roster[441].poolCount": [
+  "0"
+ ],
+ "root.roster[442].poolCount": [
+  "0"
+ ],
+ "root.roster[443].poolCount": [
+  "0"
+ ],
+ "root.roster[444].poolCount": [
+  "0"
+ ],
+ "root.roster[445].poolCount": [
+  "0"
+ ],
+ "root.roster[446].poolCount": [
+  "0"
+ ],
+ "root.roster[447].poolCount": [
+  "0"
+ ],
+ "root.roster[448].poolCount": [
+  "0"
+ ],
+ "root.roster[449].poolCount": [
+  "0"
+ ],
+ "root.roster[450].poolCount": [
+  "0"
+ ],
+ "root.roster[451].poolCount": [
+  "0"
+ ],
+ "root.roster[452].poolCount": [
+  "0"
+ ],
+ "root.roster[453].poolCount": [
+  "0"
+ ],
+ "root.roster[454].poolCount": [
+  "0"
+ ],
+ "root.roster[455].poolCount": [
+  "0"
+ ],
+ "root.roster[456].poolCount": [
+  "0"
+ ],
+ "root.roster[457].poolCount": [
+  "0"
+ ],
+ "root.roster[458].poolCount": [
+  "0"
+ ],
+ "root.roster[459].poolCount": [
+  "0"
+ ],
+ "root.roster[460].poolCount": [
+  "0"
+ ],
+ "root.roster[461].poolCount": [
+  "0"
+ ],
+ "root.roster[462].poolCount": [
+  "0"
+ ],
+ "root.roster[463].poolCount": [
+  "0"
+ ],
+ "root.roster[464].poolCount": [
+  "0"
+ ],
+ "root.roster[465].poolCount": [
+  "0"
+ ],
+ "root.roster[466].poolCount": [
+  "0"
+ ],
+ "root.roster[467].poolCount": [
+  "0"
+ ],
+ "root.roster[468].poolCount": [
+  "0"
+ ],
+ "root.roster[469].poolCount": [
+  "0"
+ ],
+ "root.roster[470].poolCount": [
+  "0"
+ ],
+ "root.roster[471].poolCount": [
+  "0"
+ ],
+ "root.roster[472].poolCount": [
+  "0"
+ ],
+ "root.roster[473].poolCount": [
+  "0"
+ ],
+ "root.roster[474].poolCount": [
+  "0"
+ ],
+ "root.roster[475].poolCount": [
+  "0"
+ ],
+ "root.roster[476].poolCount": [
+  "0"
+ ],
+ "root.roster[477].poolCount": [
+  "0"
+ ],
+ "root.roster[478].poolCount": [
+  "0"
+ ],
+ "root.roster[479].poolCount": [
+  "0"
+ ],
+ "root.roster[480].poolCount": [
+  "0"
+ ],
+ "root.roster[481].poolCount": [
+  "0"
+ ],
+ "root.roster[482].poolCount": [
+  "0"
+ ],
+ "root.roster[483].poolCount": [
+  "0"
+ ],
+ "root.roster[484].poolCount": [
+  "0"
+ ],
+ "root.roster[485].poolCount": [
+  "0"
+ ],
+ "root.roster[486].poolCount": [
+  "0"
+ ],
+ "root.roster[487].poolCount": [
+  "0"
+ ],
+ "root.roster[488].poolCount": [
+  "0"
+ ],
+ "root.roster[489].poolCount": [
+  "0"
+ ],
+ "root.roster[490].poolCount": [
+  "0"
+ ],
+ "root.roster[491].poolCount": [
+  "0"
+ ],
+ "root.roster[492].poolCount": [
+  "0"
+ ],
+ "root.roster[493].poolCount": [
+  "0"
+ ],
+ "root.roster[494].poolCount": [
+  "0"
+ ],
+ "root.roster[495].poolCount": [
+  "0"
+ ],
+ "root.roster[496].poolCount": [
+  "0"
+ ],
+ "root.roster[497].poolCount": [
+  "0"
+ ],
+ "root.roster[498].poolCount": [
+  "0"
+ ],
+ "root.roster[499].poolCount": [
+  "0"
+ ],
+ "root.treg.pool.verified": [
+  "259"
+ ],
+ "root.treg.leads.verified": [
+  "259"
+ ]
+}
