@@ -8,78 +8,46 @@ import { sendMail } from '@/lib/mailer'
 import { spendCredits, formatRands } from '@/lib/wallet'
 import { SPEND_ACTIONS } from '@/lib/spend'
 import { APP_BASE } from '@/lib/campaignqueue'
-import { jitsiMeetLink } from '@/lib/meet'
 import crypto from 'node:crypto'
 
-// THE BOOKING SET (boss order 2026-12-07: "a meeting link people can click
-// and choose a time and date — description and everything filled out"):
-// five PROPOSED 15-minute slots in the week after the send, all riding the
-// platform's public confirm flow — the recipient taps one slot on the
-// /book/<shareToken> picker, /api/meetings/confirm confirms it and emails
-// both parties the final details (Jitsi join link included). The set lives
-// under the exec seat (Meeting.ownerId) with the member as the host party;
-// the marker in `notes` is how the picker finds the siblings. Idempotent:
-// one set per guest per campaign week — a re-run reuses it, a new week gets
-// a fresh one, so the promised "next week" never goes stale.
-const BOOK_SLOTS = [
-  { dayOffset: 1, sastHour: 9 },
-  { dayOffset: 1, sastHour: 14 },
-  { dayOffset: 2, sastHour: 10 },
-  { dayOffset: 3, sastHour: 11 },
-  { dayOffset: 4, sastHour: 9 },
-] // Tue 09:00 · Tue 14:00 · Wed 10:00 · Thu 11:00 · Fri 09:00 — SAST (UTC+2)
+// THE BOOKING LINK (boss order 2026-12-07: "a meeting link people can click
+// and choose a time and date — the description and everything filled out").
+// The platform's public booking page /book/<slug> IS that system: the owner's
+// availability turns into real free slots over the next 14 days, the guest
+// picks one, signs with a name and email, and the booking lands CONFIRMED on
+// the owner's calendar — VIDEO kind mints the Jitsi join link into the
+// confirmation. [BOOK] in the outreach template resolves to the member's
+// outreach booking link, created fully-filled on first use. One link for
+// every recipient — the PAGE is what personalizes, not the URL, and the
+// link can never 404 because the row is created before any send carries it.
+const OUTREACH_BOOKING = {
+  title: 'Practice Risk & Continuity — 15-minute call with Kabir Singh',
+  kind: 'VIDEO',
+  durationMin: 15,
+  bufferMin: 15,
+  description:
+    'The 15 minutes covers the two continuity questions every practice owner faces — if you couldn\u2019t work tomorrow, how resilient is the practice, and is there a clear plan for the value you\u2019ve built when you eventually step away — plus a walk-through of the complimentary Practice Risk & Continuity Checklist (partner buy-and-sell arrangements, key-person protection, employee benefits, retirement planning and personal estate planning). The checklist is yours to keep and use as you see fit. No obligation, and nothing to prepare beforehand.',
+  // Weekday mornings + early afternoons, SAST wall times — protects the
+  // practice-day crunch while giving every diary in the Midlands a fair pick.
+  avail: JSON.stringify({
+    1: [{ s: '09:00', e: '11:00' }, { s: '14:00', e: '15:30' }],
+    2: [{ s: '09:00', e: '11:00' }, { s: '14:00', e: '15:30' }],
+    3: [{ s: '09:00', e: '11:00' }, { s: '14:00', e: '15:30' }],
+    4: [{ s: '09:00', e: '11:00' }, { s: '14:00', e: '15:30' }],
+    5: [{ s: '09:00', e: '11:00' }],
+  }),
+}
 
-async function ensureBookingSet(
-  ownerId: string,
-  member: { id: string; name: string; email: string; businessName: string | null },
-  guestName: string,
-  guestEmail: string,
-): Promise<string> {
-  const guest = guestEmail.toLowerCase()
-  // Monday of NEXT week — the email promises "next week", so the slots must
-  // always sit there, whatever day the send goes out.
-  const now = new Date()
-  const monday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()))
-  monday.setUTCDate(monday.getUTCDate() + ((8 - now.getUTCDay()) % 7 || 7))
-  const marker = `BOOKSET:${monday.toISOString().slice(0, 10)}:${guest}`
-  const existing = await db.meeting.findFirst({
-    where: { ownerId, guestEmail: guest, notes: marker },
-    orderBy: { startsAt: 'asc' },
+async function ensureOutreachBookingLink(userId: string): Promise<string> {
+  const existing = await db.bookingLink.findFirst({
+    where: { userId, active: true, title: { startsWith: 'Practice Risk & Continuity' } },
+    orderBy: { createdAt: 'asc' },
   })
-  if (existing) {
-    if (existing.shareToken) return `${APP_BASE}/book/${existing.shareToken}`
-    const shareToken = crypto.randomBytes(16).toString('base64url')
-    await db.meeting.update({ where: { id: existing.id }, data: { shareToken } })
-    return `${APP_BASE}/book/${shareToken}`
-  }
-  const shareToken = crypto.randomBytes(16).toString('base64url')
-  const title = `Practice Risk & Continuity — 15-minute call: ${guestName || guest}`
-  for (const slot of BOOK_SLOTS) {
-    const startsAt = new Date(monday)
-    startsAt.setUTCDate(startsAt.getUTCDate() + slot.dayOffset)
-    startsAt.setUTCHours(slot.sastHour - 2) // SAST = UTC+2
-    await db.meeting.create({
-      data: {
-        ownerId,
-        title,
-        memberUserId: member.id,
-        memberName: member.name,
-        memberEmail: member.email,
-        memberBusiness: member.businessName,
-        guestName: guestName || null,
-        guestEmail: guest,
-        startsAt,
-        endsAt: new Date(startsAt.getTime() + 15 * 60_000),
-        meetLink: jitsiMeetLink(title),
-        status: 'PROPOSED',
-        confirmToken: crypto.randomBytes(16).toString('base64url'),
-        shareToken,
-        notes: marker,
-        invitedAt: new Date(),
-      },
-    })
-  }
-  return `${APP_BASE}/book/${shareToken}`
+  if (existing) return existing.slug
+  const link = await db.bookingLink.create({
+    data: { userId, slug: crypto.randomBytes(12).toString('base64url'), active: true, ...OUTREACH_BOOKING },
+  })
+  return link.slug
 }
 
 // POST /api/admin/exec/member-leads — HQ loads done-for-you leads straight
@@ -231,10 +199,10 @@ export async function POST(req: NextRequest) {
       const firstName = (lead.contactName || '').trim().split(/\s+/)[0] || ''
       let mailBody = template.replaceAll('[Name]', firstName || 'Practice Owner')
       if (mailBody.includes('[BOOK]')) {
-        // The booking link rides the slot-picker: five real times, one tap
-        // confirms, both parties get the final details. Created BEFORE the
-        // send so the link can never 404 on a recipient.
-        const bookUrl = await ensureBookingSet(gate.me.id, user, firstName, lead.email!)
+        // The booking link: the member's public /book/<slug> page — real
+        // slots from their availability, one tap signs the guest up. The
+        // link row is created BEFORE the send so it can never 404.
+        const bookUrl = `${APP_BASE}/book/${await ensureOutreachBookingLink(user.id)}`
         mailBody = mailBody.replaceAll('[BOOK]', bookUrl)
       }
       // The row exists BEFORE the send so the pixel carries its id — the same
@@ -313,9 +281,9 @@ export async function POST(req: NextRequest) {
     const mailBody0 = template.replaceAll('[Name]', replicaName)
     let mailBody = mailBody0
     if (mailBody.includes('[BOOK]')) {
-      // The V2 preview: the boss sees the booking link live, and the picker
-      // set is minted here so the link is real, clickable and verifiable.
-      const bookUrl = await ensureBookingSet(gate.me.id, user, replicaName, to)
+      // The V2 preview: the boss sees the booking link live — the member's
+      // /book/<slug> page, created here if it doesn't exist yet.
+      const bookUrl = `${APP_BASE}/book/${await ensureOutreachBookingLink(user.id)}`
       mailBody = mailBody.replaceAll('[BOOK]', bookUrl)
     }
     const row = await db.emailLog.create({
