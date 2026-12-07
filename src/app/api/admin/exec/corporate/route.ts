@@ -110,6 +110,14 @@ export async function GET(req: NextRequest) {
 //     credit on hand that were never real commerce. Clear the door, not the
 //     data: every tile drops to a true zero, nothing is deleted, the ledger is
 //     untouched. Reversible — re-point an account by setting the slug back.
+//   { action: 'clear-partner-money', slug } → zero the QA-seeded credit on
+//     every account attributed to a strategist's door (boss order 2026-12-07,
+//     Kelo round 2: the four REAL apply-flow accounts carry funnel-QA wallet
+//     credit — "none have paid real money as yet" — and the door's 'client
+//     credit on hand' tile read R2200 of it). Each wallet is brought to zero
+//     with the conditional-decrement shape + an ADJUSTMENT ledger line, so the
+//     correction is auditable on the member's own history. Nothing is deleted:
+//     accounts, emails and spend history all stay exactly where they are.
 //   { action: 'attach-partner-accounts', slug, emails[] } → the scoped reverse:
 //     re-point specific real accounts onto a strategist's door without
 //     touching the benches. Boss round 2026-12-07: the four apply-flow
@@ -206,6 +214,49 @@ export async function POST(req: NextRequest) {
       attached: attached.count,
       accounts: found.map((f) => ({ email: f.email, businessName: f.businessName, createdAt: f.createdAt })),
       missing,
+    })
+  }
+
+  if (action === 'clear-partner-money') {
+    const slug = typeof body.slug === 'string' ? body.slug.toLowerCase().trim() : ''
+    if (!STRATEGISTS.some((s) => s.slug === slug)) {
+      return NextResponse.json({ error: 'Unknown strategist slug.' }, { status: 400 })
+    }
+    const attributed = await db.user.findMany({
+      where: { corporatePartner: slug },
+      select: { id: true, email: true },
+      orderBy: { createdAt: 'asc' },
+    })
+    const cleared: { email: string; removedCents: number }[] = []
+    for (const u of attributed) {
+      const removed = await db.$transaction(async (tx) => {
+        const w = await tx.wallet.findUnique({ where: { userId: u.id } })
+        if (!w || w.balance <= 0) return 0
+        // Conditional decrement (the REVERSE shape): a concurrent spend can
+        // never race the correction into an overdrawn wallet.
+        const after = await tx.wallet.update({
+          where: { id: w.id, balance: { gte: w.balance } },
+          data: { balance: { decrement: w.balance } },
+        })
+        await tx.creditTx.create({
+          data: {
+            userId: u.id,
+            type: 'ADJUSTMENT',
+            amount: -w.balance,
+            description: 'QA credit cleared from the strategist door — the dashboard must show real money only (boss order 2026-12-07)',
+            balanceAfter: after.balance,
+          },
+        })
+        return w.balance
+      })
+      if (removed > 0) cleared.push({ email: u.email, removedCents: removed })
+    }
+    return NextResponse.json({
+      ok: true,
+      slug,
+      accountsChecked: attributed.length,
+      cleared,
+      totalRemovedCents: cleared.reduce((n, c) => n + c.removedCents, 0),
     })
   }
 
