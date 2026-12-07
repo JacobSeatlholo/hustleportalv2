@@ -110,6 +110,11 @@ export async function GET(req: NextRequest) {
 //     credit on hand that were never real commerce. Clear the door, not the
 //     data: every tile drops to a true zero, nothing is deleted, the ledger is
 //     untouched. Reversible — re-point an account by setting the slug back.
+//   { action: 'attach-partner-accounts', slug, emails[] } → the scoped reverse:
+//     re-point specific real accounts onto a strategist's door without
+//     touching the benches. Boss round 2026-12-07: the four apply-flow
+//     accounts behind 1618 Partners / Real Estate Services / Kgori Training /
+//     sapcpgau are REAL — back on the door; demo + QA benches stay off.
 export async function POST(req: NextRequest) {
   const gate = await requireExec()
   if (!gate.ok) return gate.res
@@ -172,6 +177,36 @@ export async function POST(req: NextRequest) {
       data: { corporatePartner: null },
     })
     return NextResponse.json({ ok: true, slug, detached: cleared.count, emails: attributed.map((a) => a.email) })
+  }
+
+  if (action === 'attach-partner-accounts') {
+    const slug = typeof body.slug === 'string' ? body.slug.toLowerCase().trim() : ''
+    const emails = Array.isArray(body.emails)
+      ? body.emails.filter((e): e is string => typeof e === 'string').map((e) => e.trim().toLowerCase()).filter(Boolean)
+      : []
+    if (!STRATEGISTS.some((s) => s.slug === slug)) {
+      return NextResponse.json({ error: 'Unknown strategist slug.' }, { status: 400 })
+    }
+    if (emails.length === 0 || emails.length > 200) {
+      return NextResponse.json({ error: 'Provide 1..200 emails to attach.' }, { status: 400 })
+    }
+    const found = await db.user.findMany({
+      where: { email: { in: emails } },
+      select: { email: true, businessName: true, createdAt: true },
+      orderBy: { createdAt: 'asc' },
+    })
+    const missing = emails.filter((e) => !found.some((f) => f.email === e))
+    const attached = await db.user.updateMany({
+      where: { email: { in: emails } },
+      data: { corporatePartner: slug },
+    })
+    return NextResponse.json({
+      ok: true,
+      slug,
+      attached: attached.count,
+      accounts: found.map((f) => ({ email: f.email, businessName: f.businessName, createdAt: f.createdAt })),
+      missing,
+    })
   }
 
   return NextResponse.json({ error: 'Unknown action. Use mint-code, deactivate-code or mark-application.' }, { status: 400 })
