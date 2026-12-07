@@ -1,0 +1,112 @@
+{
+ "before": {
+  "httpStatus": 200,
+  "tiles": [
+   [
+    "corporate accounts opened through your door",
+    "0"
+   ],
+   [
+    "sign-ups in the last 7 days · 0 in 30 days",
+    "0"
+   ],
+   [
+    "accounts already revealing leads (activated)",
+    "0"
+   ],
+   [
+    "leads seated in your clients’ pipelines, all accounts",
+    "0"
+   ],
+   [
+    "managed leads delivered, all accounts",
+    "0"
+   ],
+   [
+    "your accrued share at R50 per managed lead",
+    "R0"
+   ],
+   [
+    "emails sent for your clients · 0 in the last 30 days",
+    "0"
+   ],
+   [
+    "real money your clients topped up",
+    "R0"
+   ],
+   [
+    "client credit on hand across all accounts",
+    "R0"
+   ]
+  ]
+ },
+ "after": {
+  "httpStatus": 200,
+  "tiles": [
+   [
+    "corporate accounts opened through your door",
+    "4"
+   ],
+   [
+    "sign-ups in the last 7 days · 4 in 30 days",
+    "1"
+   ],
+   [
+    "accounts already revealing leads (activated)",
+    "0"
+   ],
+   [
+    "leads seated in your clients’ pipelines, all accounts",
+    "15"
+   ],
+   [
+    "managed leads delivered, all accounts",
+    "0"
+   ],
+   [
+    "your accrued share at R50 per managed lead",
+    "R0"
+   ],
+   [
+    "emails sent for your clients · 0 in the last 30 days",
+    "0"
+   ],
+   [
+    "real money your clients topped up",
+    "R0"
+   ],
+   [
+    "client credit on hand across all accounts",
+    "R2200"
+   ]
+  ]
+ },
+ "attached": {
+  "ok": true,
+  "slug": "trinitydirect",
+  "attached": 4,
+  "accounts": [
+   {
+    "email": "sapcpgau@gmail.com",
+    "businessName": "Singing Energy Projects (Pty)Ltd",
+    "createdAt": "2026-11-20T12:47:30.990Z"
+   },
+   {
+    "email": "kilder@realestateservices.co.za",
+    "businessName": "KILDER REAL ESTATE SERVICES",
+    "createdAt": "2026-11-26T12:37:09.387Z"
+   },
+   {
+    "email": "johann@1618partners.com",
+    "businessName": "1618Partners",
+    "createdAt": "2026-11-28T14:50:38.066Z"
+   },
+   {
+    "email": "ricardo@kgoritraining.co.za",
+    "businessName": "Kgori Training Solutions",
+    "createdAt": "2026-12-04T07:35:56.497Z"
+   }
+  ],
+  "missing": []
+ }
+}
