@@ -33,7 +33,7 @@ spec_rows = [
     ['Freshness law (Kabir’s wave-1 feedback: “the leads are quite old”)', 'Dated public posts older than 60 days are refused at the door with a named reason; undated rows are not loaded as demand leads', 'Wave 2 demand lane: 0 undated rows loaded — the law held'],
     ['Compliance', 'B2B practice outreach from Kabir’s own identity (legitimate interest, opt-out honoured). Consumer demand posts: personal public-post engagement only — no bulk automation on this lane (POPIA direct-marketing + FAIS-conduct discipline)', 'Wave-2 practices: personal outreach from his seat; drafts in his AI co-founder'],
     ['Volume engine', 'Wave 2 = 28 rows (first weekly drop). Weekly top-up ~20 contactable rows from the xpitch hunter → 10–15 conversations/wk → 2–4 meetings/wk is the honest band. The meeting before 2026-12-12 rides on the dated plan already delivered (audit workbook, Plan sheet)', 'Pool now: 28 leads — 100% finance-perfect after the boss-approved purge of 14 off-vertical rows'],
-    ['Outreach execution gate (boss order, 2026-12-06)', 'NO lead is emailed or contacted until Kabir approves the draft outreach email. After approval: every wave-2 lead receives exactly ONE first touch (email or WhatsApp/call), tracked in the app; follow-ups only after a reply or the agreed no-response window. The weekly ~20-row cadence stays gated the same way', 'Draft email + reply template + 7 sharpening questions live in the “Outreach draft” sheet — awaiting Kabir’s approval'],
+    ['Outreach execution gate — LIFTED 2026-12-07 (boss order)', 'The boss ordered the blast: the practices email went to every emailable wave-2 lead from Kabir’s own seat on 2026-12-07. The one-first-touch law still holds via the platform guard (a lead can never receive this campaign’s email twice), reads promote NEW → CONTACTED, and follow-ups only after a reply or the agreed no-response window. The weekly ~20-row cadence rides the same guard', 'SENT 2026-12-07: 23 of 28 leads delivered (R23.00 spent) · AG Jenkins Attorneys CONTACTED within minutes · the 5 phone-only leads sit in Kabir’s WhatsApp/call lane — see the “Outreach draft” sheet'],
 ]
 
 tool_rows = [
@@ -102,14 +102,15 @@ ws4.sheet_properties.tabColor = 'FFC000'
 n2 = len(wave2)
 EMAIL_BODY = (
     'Dear [Name],\n\n'
-    'I’m Kabir [Surname], a Sanlam-accredited financial adviser here in Pietermaritzburg. I work with practice owners across the Midlands — accountants, attorneys, medical and veterinary practices — on the two risks owners most often leave uncovered: what happens to the practice if a key person (often the owner) is suddenly not there, and what the owner’s retirement actually looks like once the practice is sold or wound down.\n\n'
-    'I’m not calling to sell you anything. I’d like 15 minutes to walk you through a one-page practice risk checklist we use with firms your size — buy-sell funding between partners, key-person cover, group retirement and medical schemes for staff, and the owner’s personal estate. The checklist is yours whether or not we ever speak again.\n\n'
-    'Would [day/time] suit? I’m happy to come to your office, or keep it to a quick video call.\n\n'
+    'I’m Kabir Singh, a Sanlam-accredited financial adviser based in Pietermaritzburg. I work with professional practice owners across the Midlands to help them protect what they’ve built, plan for the unexpected and make informed decisions about their long-term financial position.\n\n'
+    'There are two questions I find particularly important for practice owners:\n\n'
+    'If you were suddenly unable to work, how financially resilient would your practice be? And when the time comes to step away, is there a clear plan for protecting the value you’ve spent years building?\n\n'
+    'These are areas that can easily be overlooked when running a busy practice.\n\n'
+    'I’d welcome 15 minutes to introduce a complimentary Practice Risk & Continuity Checklist, which I use to help identify potential gaps in areas such as partner buy-and-sell arrangements, key-person protection, employee benefits, retirement planning and personal estate planning.\n\n'
+    'There’s no obligation attached, and the checklist is yours to keep and use as you see fit.\n\n'
+    'Would you be available for a brief meeting next week? I’m happy to pop into your office or arrange a quick online conversation, whichever is more convenient.\n\n'
     'Warm regards,\n'
-    'Kabir [Surname]\n'
-    'Sanlam-accredited financial adviser · FSP No. [FSP number]\n'
-    '[Cell] · [Email]\n\n'
-    'PS — if this isn’t relevant to your practice, one line of “not for me” and you’ll never hear from me again.'
+    'Kabir Singh'
 )
 REPLY_BODY = (
     'Hi [name], I saw your post about [their exact question]. I’m a Sanlam-accredited adviser in Pietermaritzburg, and questions like yours are my daily work. '
@@ -117,9 +118,10 @@ REPLY_BODY = (
     'WhatsApp me on [number]. Either way, good luck with it.'
 )
 outreach_rows = [
-    ['Purpose', 'Share this sheet with Kabir for approval. Nothing goes to a lead until he signs off; after sign-off every wave-2 lead gets exactly one first touch, tracked in the app (the execution gate lives in the Campaign spec).'],
-    ['EMAIL — practices lane · Subject', 'Your practice, your protection — 15 minutes, no sales pitch'],
-    ['EMAIL — practices lane · Body', EMAIL_BODY],
+    ['Status (2026-12-07)', 'GATE LIFTED — the boss ordered the blast. 23 of the 28 wave-2 leads were emailable; all 23 received this email from Kabir’s own seat (R1.00 per send = R23.00 spent, wallet R358.00 own credit). A read moves the lead NEW → CONTACTED and the email thread sits on the lead — AG Jenkins Attorneys read within minutes and is CONTACTED already. The platform guard means a lead can never receive this campaign’s email twice.'],
+    ['EMAIL — practices lane · Subject (SENT)', 'A complimentary Practice Risk & Continuity Checklist for your practice'],
+    ['EMAIL — practices lane · Body (SENT verbatim, [Name] personalized per lead)', EMAIL_BODY],
+    ['Phone-only leads — Kabir’s WhatsApp/call lane (5 of 28)', 'Moffatt Optical Cascades — 033 347 1888 / WhatsApp 079 096 7840 · Deresh Panday Optometrist t/a Osman’s Optical — 033 342 2294 / 033 387 1585 · SF Ndlovu Optometrist — 033 345 4848 · Dr Bhagwan Dental — 033 391 0674 / WhatsApp 082 974 1284 · Parklane Dental — 033 342 7420 / WhatsApp 076 805 3056 — the same offer, one personal touch each, from Kabir’s own phone'],
     ['REPLY template — demand posts (new parents / bonds / movers / retirees), after approval', REPLY_BODY],
     ['Ask Kabir 1 — license & products', 'Your FSP number and which product categories you may advise on (life, funeral, investments, retirement annuities, group schemes, medical) — the signature and every why-line depend on it.'],
     ['Ask Kabir 2 — signature block', 'Full name as you sign, the cell number and the email address you want replies on.'],
@@ -132,7 +134,7 @@ outreach_rows = [
     ['Compliance note', 'The email invites a conversation; it advises nothing and quotes no products (FAIS discipline). POPIA: sender identified, opt-out honoured — “not for me” means no follow-up. B2B legitimate interest covers the practice lane only; consumer posts get personal engagement, never bulk automation.'],
 ]
 build_sheet(wb.create_sheet('Outreach draft'),
-            'Draft outreach email + reply template + the questions that sharpen the offer (share with Kabir for approval)',
+            'SENT 2026-12-07 — the practices email, the blast receipt, and the questions still open for Kabir',
             ['Piece', 'Content'], outreach_rows, [42, 110])
 checks = [
     ['Check', 'Expected', 'Actual', 'Status'],
