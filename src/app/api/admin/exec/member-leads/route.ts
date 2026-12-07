@@ -8,6 +8,79 @@ import { sendMail } from '@/lib/mailer'
 import { spendCredits, formatRands } from '@/lib/wallet'
 import { SPEND_ACTIONS } from '@/lib/spend'
 import { APP_BASE } from '@/lib/campaignqueue'
+import { jitsiMeetLink } from '@/lib/meet'
+import crypto from 'node:crypto'
+
+// THE BOOKING SET (boss order 2026-12-07: "a meeting link people can click
+// and choose a time and date — description and everything filled out"):
+// five PROPOSED 15-minute slots in the week after the send, all riding the
+// platform's public confirm flow — the recipient taps one slot on the
+// /book/<shareToken> picker, /api/meetings/confirm confirms it and emails
+// both parties the final details (Jitsi join link included). The set lives
+// under the exec seat (Meeting.ownerId) with the member as the host party;
+// the marker in `notes` is how the picker finds the siblings. Idempotent:
+// one set per guest per campaign week — a re-run reuses it, a new week gets
+// a fresh one, so the promised "next week" never goes stale.
+const BOOK_SLOTS = [
+  { dayOffset: 1, sastHour: 9 },
+  { dayOffset: 1, sastHour: 14 },
+  { dayOffset: 2, sastHour: 10 },
+  { dayOffset: 3, sastHour: 11 },
+  { dayOffset: 4, sastHour: 9 },
+] // Tue 09:00 · Tue 14:00 · Wed 10:00 · Thu 11:00 · Fri 09:00 — SAST (UTC+2)
+
+async function ensureBookingSet(
+  ownerId: string,
+  member: { id: string; name: string; email: string; businessName: string | null },
+  guestName: string,
+  guestEmail: string,
+): Promise<string> {
+  const guest = guestEmail.toLowerCase()
+  // Monday of NEXT week — the email promises "next week", so the slots must
+  // always sit there, whatever day the send goes out.
+  const now = new Date()
+  const monday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()))
+  monday.setUTCDate(monday.getUTCDate() + ((8 - now.getUTCDay()) % 7 || 7))
+  const marker = `BOOKSET:${monday.toISOString().slice(0, 10)}:${guest}`
+  const existing = await db.meeting.findFirst({
+    where: { ownerId, guestEmail: guest, notes: marker },
+    orderBy: { startsAt: 'asc' },
+  })
+  if (existing) {
+    if (existing.shareToken) return `${APP_BASE}/book/${existing.shareToken}`
+    const shareToken = crypto.randomBytes(16).toString('base64url')
+    await db.meeting.update({ where: { id: existing.id }, data: { shareToken } })
+    return `${APP_BASE}/book/${shareToken}`
+  }
+  const shareToken = crypto.randomBytes(16).toString('base64url')
+  const title = `Practice Risk & Continuity — 15-minute call: ${guestName || guest}`
+  for (const slot of BOOK_SLOTS) {
+    const startsAt = new Date(monday)
+    startsAt.setUTCDate(startsAt.getUTCDate() + slot.dayOffset)
+    startsAt.setUTCHours(slot.sastHour - 2) // SAST = UTC+2
+    await db.meeting.create({
+      data: {
+        ownerId,
+        title,
+        memberUserId: member.id,
+        memberName: member.name,
+        memberEmail: member.email,
+        memberBusiness: member.businessName,
+        guestName: guestName || null,
+        guestEmail: guest,
+        startsAt,
+        endsAt: new Date(startsAt.getTime() + 15 * 60_000),
+        meetLink: jitsiMeetLink(title),
+        status: 'PROPOSED',
+        confirmToken: crypto.randomBytes(16).toString('base64url'),
+        shareToken,
+        notes: marker,
+        invitedAt: new Date(),
+      },
+    })
+  }
+  return `${APP_BASE}/book/${shareToken}`
+}
 
 // POST /api/admin/exec/member-leads — HQ loads done-for-you leads straight
 // into a member's pool. The engine behind the "done for you" promise: the
@@ -156,7 +229,14 @@ export async function POST(req: NextRequest) {
         continue
       }
       const firstName = (lead.contactName || '').trim().split(/\s+/)[0] || ''
-      const mailBody = template.replaceAll('[Name]', firstName || 'Practice Owner')
+      let mailBody = template.replaceAll('[Name]', firstName || 'Practice Owner')
+      if (mailBody.includes('[BOOK]')) {
+        // The booking link rides the slot-picker: five real times, one tap
+        // confirms, both parties get the final details. Created BEFORE the
+        // send so the link can never 404 on a recipient.
+        const bookUrl = await ensureBookingSet(gate.me.id, user, firstName, lead.email!)
+        mailBody = mailBody.replaceAll('[BOOK]', bookUrl)
+      }
       // The row exists BEFORE the send so the pixel carries its id — the same
       // staging contract as the member's own composer sends.
       const row = await db.emailLog.create({
@@ -215,6 +295,58 @@ export async function POST(req: NextRequest) {
       spentCents,
       results,
     })
+  }
+
+  // The exact-send replica (boss, 2026-12-07: "send me a replica of the exact
+  // email so I can see what the users received"): same seat, same subject,
+  // same body treatment — one EmailLog row with NO leadId (the archive shows
+  // it, the ALREADY_SENT guard never sees it), one pixel, one R1 tap.
+  // { email | userId, action: 'outreach-replica', to, name, subject, body }
+  if (action === 'outreach-replica') {
+    const subject = str(body?.subject)
+    const template = str(body?.body)
+    const to = str(body?.to)
+    const replicaName = str(body?.name) || 'Practice Owner'
+    if (!subject || !template || !to) {
+      return NextResponse.json({ error: 'to, subject and body are required for the replica.' }, { status: 400 })
+    }
+    const mailBody0 = template.replaceAll('[Name]', replicaName)
+    let mailBody = mailBody0
+    if (mailBody.includes('[BOOK]')) {
+      // The V2 preview: the boss sees the booking link live, and the picker
+      // set is minted here so the link is real, clickable and verifiable.
+      const bookUrl = await ensureBookingSet(gate.me.id, user, replicaName, to)
+      mailBody = mailBody.replaceAll('[BOOK]', bookUrl)
+    }
+    const row = await db.emailLog.create({
+      data: {
+        userId: user.id,
+        toEmail: to,
+        subject,
+        body: mailBody,
+        status: 'DRAFT',
+        provider: 'NONE',
+        campaign: 'Sanlam wave-2 outreach — replica',
+      },
+    })
+    const result = await sendMail(user.id, {
+      to,
+      subject,
+      body: mailBody,
+      pixelUrl: `${APP_BASE}/api/mail/open/${row.id}`,
+    })
+    await db.emailLog.update({
+      where: { id: row.id },
+      data: {
+        status: result.ok ? 'SENT' : 'FAILED',
+        provider: result.ok ? result.provider : 'NONE',
+        error: result.ok ? null : result.error,
+        ...(result.ok ? { sentAt: new Date() } : {}),
+      },
+    })
+    if (!result.ok) return NextResponse.json({ error: result.error }, { status: 400 })
+    await spendCredits(user.id, SPEND_ACTIONS.EMAIL_SEND.cents, `Outreach replica to ${to} (boss QA)`, 'FEATURE_SPEND')
+    return NextResponse.json({ ok: true, to, subject, body: mailBody })
   }
 
   if (!incoming.length) return NextResponse.json({ error: 'leads[] is empty.' }, { status: 400 })
