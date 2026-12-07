@@ -149,6 +149,7 @@ export default function MailView() {
   // compose state
   const [leadId, setLeadId] = useState('')
   const [to, setTo] = useState('')
+  const [cc, setCc] = useState('') // carbon copies, comma-separated — the engine carries them, the log stays honest
   const [goal, setGoal] = useState(GOALS[0])
   const [customGoal, setCustomGoal] = useState('')
   const [subject, setSubject] = useState('')
@@ -932,6 +933,7 @@ export default function MailView() {
         body: JSON.stringify({
           draftId,
           to,
+          cc,
           subject,
           body,
           theme,
@@ -953,7 +955,7 @@ export default function MailView() {
               ? `${res.freeRemaining} free email${res.freeRemaining === 1 ? '' : 's'} left this plan. After that, airtime keeps you sending.`
               : `${subject} → ${to}`),
       })
-      setSubject(''); setBody(''); setTo(''); setDraftId(null); setVideoAttach(null); setFileAttaches([]); setTheme('plain')
+      setSubject(''); setBody(''); setTo(''); setCc(''); setDraftId(null); setVideoAttach(null); setFileAttaches([]); setTheme('plain')
       load()
     } catch (e) {
       // Calm inline card instead of a toast wall, details stay under the composer
@@ -972,6 +974,7 @@ export default function MailView() {
   function openDraft(e: EmailLogRow) {
     setReading(null)
     setTo(e.toEmail)
+    setCc(e.ccEmail || '')
     setSubject(e.subject)
     setBody(e.body)
     setDraftId(e.id)
@@ -1430,6 +1433,10 @@ export default function MailView() {
             <div className="space-y-1.5">
               <Label htmlFor="m-to">To</Label>
               <Input id="m-to" type="email" placeholder="prospect@business.co.za" value={to} onChange={(e) => setTo(e.target.value)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="m-cc">Cc</Label>
+              <Input id="m-cc" type="email" placeholder="other copies, comma-separated" value={cc} onChange={(e) => setCc(e.target.value)} />
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="m-subject">Subject</Label>
