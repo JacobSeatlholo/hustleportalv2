@@ -8,7 +8,7 @@ import { sendMail } from '@/lib/mailer'
 import { spendCredits, formatRands } from '@/lib/wallet'
 import { SPEND_ACTIONS } from '@/lib/spend'
 import { APP_BASE } from '@/lib/campaignqueue'
-import { tregAutofillCall, tregVerifyEmail } from '@/lib/tregverify'
+import { tregAutofillCall, tregAutofillSpendMicro, tregVerifyEmail, TREG_AUTOFILL_DAILY_BUDGET_USD } from '@/lib/tregverify'
 import crypto from 'node:crypto'
 
 // THE BOOKING LINK (boss order 2026-12-07: "a meeting link people can click
@@ -156,7 +156,22 @@ export async function POST(req: NextRequest) {
   // autofill budget lane (the $1/day cap), capped at 30 rows per run. Rows
   // with an email already are never touched; nothing is invented.
   if (action === 'enrich-emails') {
-    const max = Math.min(Math.max(Number(body?.max) || 20, 1), 30)
+    // The lane is the law here too: every row costs ~$0.01 all-in (employees
+    // list + email find + verification). Never spend past the daily cap.
+    const spentNow = await tregAutofillSpendMicro()
+    const remainingMicro = Math.max(0, Math.round(TREG_AUTOFILL_DAILY_BUDGET_USD * 1e6) - spentNow)
+    const affordable = Math.floor(remainingMicro / 10_000)
+    if (affordable === 0) {
+      return NextResponse.json({
+        ok: true,
+        member: { email: user.email, name: user.name },
+        attempted: 0,
+        enriched: 0,
+        results: [],
+        reason: `autofill lane spent $${(spentNow / 1e6).toFixed(2)} of its $${TREG_AUTOFILL_DAILY_BUDGET_USD.toFixed(2)} today — the daily reset frees the rest`,
+      })
+    }
+    const max = Math.min(Math.max(Number(body?.max) || 20, 1), 30, affordable)
     const targets = await db.lead.findMany({
       where: { userId: user.id, stage: 'NEW', email: null, website: { not: null } },
       select: { id: true, company: true, website: true, contactName: true, notes: true },
@@ -171,11 +186,25 @@ export async function POST(req: NextRequest) {
         results.push({ company: t.company, error: 'no usable domain on the row' })
         continue
       }
-      // Step 1: who are the decision makers? Charged per returned record.
+      // Step 1: who works here? aviato's employees list knows ZA small
+      // businesses (real names + titles + seniority, charged per company);
+      // the decision-maker finder is the fallback. A name is the identity the
+      // email finder requires — never guessed.
       let person: { name?: string; email?: string; title?: string } | null = null
-      const dm = await tregAutofillCall('getleadsio.people.decision_makers', { params: { domain, limit: 5 } }, { maxCostUsd: 0.02, timeoutMs: 30_000 })
-      const contacts = (dm.body as { contacts?: { name?: string; email?: string; title?: string }[] } | undefined)?.contacts || []
-      person = contacts.find((c) => c?.email) || contacts.find((c) => c?.name) || null
+      let source = 'aviato'
+      const emp = await tregAutofillCall('aviato.companies.employees', { params: { website: domain, perPage: 5, page: 0 } }, { maxCostUsd: 0.02, timeoutMs: 30_000 })
+      const employees = (emp.body as { employees?: { person?: { fullName?: string; firstName?: string; lastName?: string }; positionList?: { title?: string; seniorityScore?: number }[] }[] } | undefined)?.employees || []
+      const named = employees
+        .filter((e) => e?.person?.fullName)
+        .sort((a, b) => (b.positionList?.[0]?.seniorityScore || 0) - (a.positionList?.[0]?.seniorityScore || 0))
+      if (named[0]) {
+        person = { name: named[0].person.fullName, title: named[0].positionList?.[0]?.title }
+      } else {
+        const dm = await tregAutofillCall('getleadsio.people.decision_makers', { params: { domain, limit: 5 } }, { maxCostUsd: 0.02, timeoutMs: 30_000 })
+        const contacts = (dm.body as { contacts?: { name?: string; email?: string; title?: string }[] } | undefined)?.contacts || []
+        person = contacts.find((c) => c?.email) || contacts.find((c) => c?.name) || null
+        source = 'decision-makers'
+      }
       // Step 2: no contact email on file? The email finder needs a real name.
       let candidate = person?.email || null
       if (!candidate && person?.name) {
@@ -184,7 +213,7 @@ export async function POST(req: NextRequest) {
         candidate = typeof out === 'string' && out.includes('@') ? out : (out && typeof out === 'object' && out.email) || null
       }
       if (!candidate || !/@/.test(String(candidate))) {
-        results.push({ company: t.company, error: person?.name ? `found ${person.name} but no email` : 'no decision-maker data for this domain' })
+        results.push({ company: t.company, error: person?.name ? `found ${person.name} but no email` : 'no people data for this domain' })
         continue
       }
       // Step 3: verify before the fill — a dead address never enters the book.
@@ -199,11 +228,11 @@ export async function POST(req: NextRequest) {
           email: String(candidate).slice(0, 160),
           ...(person?.name && !t.contactName ? { contactName: String(person.name).slice(0, 120) } : {}),
           ...(person?.title ? { role: String(person.title).slice(0, 80) } : {}),
-          notes: `${t.notes ? `${t.notes} ` : ''}[enriched] Email found via treg decision-makers and verified ${v.verdict}.`,
+          notes: `${t.notes ? `${t.notes} ` : ''}[enriched] Contact found via treg (${source}${person?.name ? `: ${person.name}` : ''}) and verified ${v.verdict}.`,
         },
       })
       enriched++
-      results.push({ company: t.company, email: String(candidate), verdict: v.verdict, source: person?.email ? 'decision-makers' : 'email.find' })
+      results.push({ company: t.company, email: String(candidate), verdict: v.verdict, source })
     }
     return NextResponse.json({
       ok: true,

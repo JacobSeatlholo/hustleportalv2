@@ -124,12 +124,14 @@ export function isTradeRelevant(row: DescovoRow, words: string[]): boolean {
 
 /**
  * The same gate for rows ALREADY in the pool (purge mode): judged on what the
- * pool stored — company, industry, the why line (which carries the provider's
- * own description), the website. The stored facts are the row's own words.
+ * PROVIDER said about the row — company, industry, website, source ref. The
+ * why line is deliberately excluded: it is our own text and it names the
+ * trade by construction ("a wedding photographers seller joined…"), which
+ * made the first purge self-fulfilling. Only the provider's own labels count.
  */
-export function poolRowRelevant(row: { company?: string | null; industry?: string | null; why?: string | null; website?: string | null; sourceRef?: string | null }, words: string[]): boolean {
+export function poolRowRelevant(row: { company?: string | null; industry?: string | null; website?: string | null; sourceRef?: string | null }, words: string[]): boolean {
   return haystackRelevant(
-    [row.company, row.industry, row.why, row.website, row.sourceRef].map((x) => String(x || '')).join(' '),
+    [row.company, row.industry, row.website, row.sourceRef].map((x) => String(x || '')).join(' '),
     words
   )
 }

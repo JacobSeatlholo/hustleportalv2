@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
           ? { OR: [{ city: { contains: city, mode: 'insensitive' as const } }, { areaLabel: { contains: city, mode: 'insensitive' as const } }] }
           : {}),
       },
-      select: { id: true, company: true, industry: true, why: true, website: true, sourceRef: true, fingerprint: true },
+      select: { id: true, company: true, industry: true, website: true, sourceRef: true, fingerprint: true },
     })
     const failing = rows.filter((r) => !poolRowRelevant(r, words))
     await db.leadPool.deleteMany({ where: { id: { in: failing.map((r) => r.id) } } })
