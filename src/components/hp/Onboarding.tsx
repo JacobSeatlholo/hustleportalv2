@@ -26,6 +26,7 @@ import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog'
 import { Textarea } from '@/components/ui/textarea'
+import { Input } from '@/components/ui/input'
 import { Loader2, ArrowRight } from 'lucide-react'
 import { api } from './shared'
 import { useHp, type ViewKey } from './store'
@@ -72,6 +73,11 @@ export default function Onboarding() {
   // (leads, pitches, emails, the plan), so the survey collects it right here
   // instead of sending people hunting for a field that hid in Profile.
   const [valueProp, setValueProp] = useState('')
+  // Question 4: who they want as customers + where. The lead engine grounds
+  // its whole search definition on these two, so the survey collects them
+  // right here — the sharpest accuracy inputs, one screen after the offer.
+  const [targetMarket, setTargetMarket] = useState('')
+  const [city, setCity] = useState('')
   const [saving, setSaving] = useState(false)
 
   // Auto open for accounts that never answered. A settle (answered, or
@@ -108,7 +114,13 @@ export default function Onboarding() {
     try {
       await api('/api/onboard', {
         method: 'POST',
-        body: JSON.stringify({ persona, profession, valueProp: valueProp.trim().slice(0, 280) }),
+        body: JSON.stringify({
+          persona,
+          profession,
+          valueProp: valueProp.trim().slice(0, 280),
+          targetMarket: targetMarket.trim().slice(0, 280),
+          city: city.trim().slice(0, 80),
+        }),
       })
       try { localStorage.removeItem(DISMISS_KEY) } catch { /* private mode */ }
       await loadSession(true)
@@ -146,10 +158,10 @@ export default function Onboarding() {
         <DialogHeader>
           <div className="flex items-center justify-between gap-3 mb-1">
             <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-brand">
-              {step === 0 ? 'One minute, three questions' : step === 3 ? 'Your plan is ready' : `Question ${step + 1} of 3`}
+              {step === 0 ? 'One minute, four questions' : step === 4 ? 'Your plan is ready' : `Question ${step + 1} of 4`}
             </span>
             <div className="flex gap-1.5">
-              {[0, 1, 2, 3].map((i) => (
+              {[0, 1, 2, 3, 4].map((i) => (
                 <span
                   key={i}
                   className={`h-1.5 rounded-full transition-all ${i === step ? 'w-5 bg-brand' : i < step ? 'w-1.5 bg-brand/60' : 'w-1.5 bg-muted-foreground/30'}`}
@@ -183,6 +195,14 @@ export default function Onboarding() {
             </>
           )}
           {step === 3 && (
+            <>
+              <DialogTitle className="font-display text-2xl">Who is your ideal customer?</DialogTitle>
+              <DialogDescription className="text-sm">
+                The kinds of businesses or people you want as clients, and where they are. This is what makes your leads land on target.
+              </DialogDescription>
+            </>
+          )}
+          {step === 4 && (
             <>
               <DialogTitle className="font-display text-2xl">You are set, {first}.</DialogTitle>
               <DialogDescription className="text-sm">
@@ -241,13 +261,42 @@ export default function Onboarding() {
                 disabled={saving}
                 className="bg-brand text-black hover:bg-brand/90 font-semibold shrink-0"
               >
-                That is my business <ArrowRight className="h-3.5 w-3.5" />
+                Next <ArrowRight className="h-3.5 w-3.5" />
               </Button>
             </div>
           </div>
         )}
 
-        {step === 3 && pDef && (
+        {step === 3 && (
+          <div className="space-y-3">
+            <Textarea
+              rows={3}
+              value={targetMarket}
+              onChange={(e) => setTargetMarket(e.target.value)}
+              placeholder="e.g. Vet practices, accountants and law firms in Pretoria that want a steady flow of new clients"
+              className="text-sm"
+              autoFocus
+            />
+            <Input
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
+              placeholder="Your city or area (optional) — e.g. Pretoria"
+              className="text-sm"
+            />
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs text-muted-foreground">Optional — every lead search you run starts from this, so make it specific.</p>
+              <Button
+                onClick={() => setStep(4)}
+                disabled={saving}
+                className="bg-brand text-black hover:bg-brand/90 font-semibold shrink-0"
+              >
+                Those are my clients <ArrowRight className="h-3.5 w-3.5" />
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {step === 4 && pDef && (
           <div className="space-y-3">
             <div className="flex items-center gap-2">
               {fLabel && <Badge variant="secondary">{fLabel}</Badge>}

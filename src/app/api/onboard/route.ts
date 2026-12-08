@@ -52,11 +52,27 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    // Question 4, the ideal customer: the single sharpest accuracy input the
+    // lead engine has (the search definition grounds on WHO the seller wants,
+    // not just what they sell). Lands on the default workspace next to the
+    // valueProp line; a saved line is never overwritten by a survey replay,
+    // same law as above. Empty stays allowed so momentum never breaks. The
+    // area rides on the user: scans fall back to it when none is supplied.
+    const targetMarket = String(body.targetMarket || '').trim().slice(0, 280)
+    const city = String(body.city || '').trim().slice(0, 80)
+    if (targetMarket) {
+      const workspace = await getOrCreateDefaultProject(userId)
+      if (!workspace.targetMarket) {
+        await db.project.update({ where: { id: workspace.id }, data: { targetMarket } })
+      }
+    }
+
     const user = await db.user.update({
       where: { id: userId },
       data: {
         persona,
         profession,
+        ...(city ? { city } : {}),
         ...(before.onboardedAt ? {} : { onboardedAt: new Date() }),
       },
       select: { persona: true, profession: true, onboardedAt: true },

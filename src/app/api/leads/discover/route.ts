@@ -628,16 +628,18 @@ export async function POST(req: NextRequest) {
   if (!definition) {
     const project = await resolveProject(userId, body.projectId ?? null)
     const offering = project?.offerings?.trim() || project?.valueProp?.trim() || ''
+    const targetMarket = project?.targetMarket?.trim() || ''
     const sellerLine = [
       project?.website ? `Their website is ${project.website}.` : '',
       project?.name ? `Their business is called ${project.name}.` : '',
       project?.industry ? `They operate in: ${project.industry}.` : '',
+      targetMarket ? `Their ideal customers are: ${targetMarket}.` : '',
       user.industry ? `Industry: ${user.industry}.` : '',
     ].filter(Boolean).join(' ')
-    if (offering || sellerLine) {
+    if (offering || targetMarket || sellerLine) {
       teaser = true
       definition =
-        `Businesses that would realistically buy: ${offering || project?.industry || user.industry || 'their product or service'}` +
+        `Businesses that would realistically buy: ${offering || targetMarket || project?.industry || user.industry || 'their product or service'}` +
         (sellerLine ? `. Seller context: ${sellerLine}` : '')
       city = city || user.city || ''
     }
