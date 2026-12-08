@@ -8,6 +8,7 @@ import { sendMail } from '@/lib/mailer'
 import { spendCredits, formatRands } from '@/lib/wallet'
 import { SPEND_ACTIONS } from '@/lib/spend'
 import { APP_BASE } from '@/lib/campaignqueue'
+import { tregAutofillCall, tregVerifyEmail } from '@/lib/tregverify'
 import crypto from 'node:crypto'
 
 // THE BOOKING LINK (boss order 2026-12-07: "a meeting link people can click
@@ -146,6 +147,72 @@ export async function POST(req: NextRequest) {
   if (!user) return NextResponse.json({ error: 'Member not found.' }, { status: 404 })
 
   const action = str(body?.action)
+
+  // ENRICH-EMAILS (closes the treg supply gap of 2026-12-08): the member's NEW
+  // pipeline rows that carry a website but no email get one honest pass —
+  // the decision-maker finder names the people, the email finder needs a REAL
+  // identity ({domain, full_name}), never a guessed one, and every candidate
+  // address is verified before it may fill an empty email field. Rides the
+  // autofill budget lane (the $1/day cap), capped at 30 rows per run. Rows
+  // with an email already are never touched; nothing is invented.
+  if (action === 'enrich-emails') {
+    const max = Math.min(Math.max(Number(body?.max) || 20, 1), 30)
+    const targets = await db.lead.findMany({
+      where: { userId: user.id, stage: 'NEW', email: null, website: { not: null } },
+      select: { id: true, company: true, website: true, contactName: true, notes: true },
+      orderBy: { createdAt: 'desc' },
+      take: max,
+    })
+    const results: { company: string; email?: string; verdict?: string; source?: string; error?: string }[] = []
+    let enriched = 0
+    for (const t of targets) {
+      const domain = String(t.website || '').replace(/^https?:\/\//i, '').replace(/\/.*$/, '').trim()
+      if (!domain || !/\./.test(domain)) {
+        results.push({ company: t.company, error: 'no usable domain on the row' })
+        continue
+      }
+      // Step 1: who are the decision makers? Charged per returned record.
+      let person: { name?: string; email?: string; title?: string } | null = null
+      const dm = await tregAutofillCall('getleadsio.people.decision_makers', { params: { domain, limit: 5 } }, { maxCostUsd: 0.02, timeoutMs: 30_000 })
+      const contacts = (dm.body as { contacts?: { name?: string; email?: string; title?: string }[] } | undefined)?.contacts || []
+      person = contacts.find((c) => c?.email) || contacts.find((c) => c?.name) || null
+      // Step 2: no contact email on file? The email finder needs a real name.
+      let candidate = person?.email || null
+      if (!candidate && person?.name) {
+        const ef = await tregAutofillCall('treg.people.email.find', { params: { domain, full_name: person.name } }, { maxCostUsd: 0.01, timeoutMs: 30_000 })
+        const out = (ef.body as { output?: string | { email?: string } } | undefined)?.output
+        candidate = typeof out === 'string' && out.includes('@') ? out : (out && typeof out === 'object' && out.email) || null
+      }
+      if (!candidate || !/@/.test(String(candidate))) {
+        results.push({ company: t.company, error: person?.name ? `found ${person.name} but no email` : 'no decision-maker data for this domain' })
+        continue
+      }
+      // Step 3: verify before the fill — a dead address never enters the book.
+      const v = await tregVerifyEmail(String(candidate), { via: 'sweep' })
+      if (v.verdict === 'invalid') {
+        results.push({ company: t.company, email: String(candidate), verdict: v.verdict, error: 'address failed verification — not filled' })
+        continue
+      }
+      await db.lead.update({
+        where: { id: t.id },
+        data: {
+          email: String(candidate).slice(0, 160),
+          ...(person?.name && !t.contactName ? { contactName: String(person.name).slice(0, 120) } : {}),
+          ...(person?.title ? { role: String(person.title).slice(0, 80) } : {}),
+          notes: `${t.notes ? `${t.notes} ` : ''}[enriched] Email found via treg decision-makers and verified ${v.verdict}.`,
+        },
+      })
+      enriched++
+      results.push({ company: t.company, email: String(candidate), verdict: v.verdict, source: person?.email ? 'decision-makers' : 'email.find' })
+    }
+    return NextResponse.json({
+      ok: true,
+      member: { email: user.email, name: user.name },
+      attempted: targets.length,
+      enriched,
+      results,
+    })
+  }
 
   if (action === 'outreach-blast') {
     const subject = str(body?.subject)
@@ -455,7 +522,7 @@ export async function GET(req: NextRequest) {
       where: { userId: user.id },
       orderBy: { createdAt: 'desc' },
       take,
-      select: { id: true, company: true, contactName: true, email: true, phone: true, city: true, industry: true, stage: true, source: true, notes: true, createdAt: true },
+      select: { id: true, company: true, contactName: true, email: true, phone: true, city: true, industry: true, website: true, stage: true, source: true, notes: true, createdAt: true },
     }),
     db.lead.count({ where: { userId: user.id } }),
   ])
