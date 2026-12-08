@@ -1,0 +1,58 @@
+{
+ "credited": [
+  {
+   "email": "ricardo@kgoritraining.co.za",
+   "id": "cmx8o672p0000l008rsfh3hdv",
+   "before": 0,
+   "credited": 55000,
+   "after": 55000,
+   "ok": true,
+   "topUp": {
+    "id": "cmxeoejbg000bkx08s1wt2bxl",
+    "amountCents": 55000,
+    "provider": "MANUAL",
+    "reference": "exec-manual-1796732942668"
+   },
+   "ledger": {
+    "id": "cmxeoejcc000fkx08ch8vx0br",
+    "balanceAfter": 55000
+   }
+  },
+  {
+   "email": "kilder@realestateservices.co.za",
+   "id": "cmwxjeqvf0000jq07ml5pf1e2",
+   "before": 0,
+   "credited": 55000,
+   "after": 55000,
+   "ok": true,
+   "topUp": {
+    "id": "cmxeoejyu000hkx0845ktp5pm",
+    "amountCents": 55000,
+    "provider": "MANUAL",
+    "reference": "exec-manual-1796732943509"
+   },
+   "ledger": {
+    "id": "cmxeoejzv000lkx08qdgotvww",
+    "balanceAfter": 55000
+   }
+  },
+  {
+   "email": "sapcpgau@gmail.com",
+   "id": "cmwoz4yi60000l507sgqvp874",
+   "before": 0,
+   "credited": 55000,
+   "after": 55000,
+   "ok": true,
+   "topUp": {
+    "id": "cmxeoeko3000nkx0836dpor5x",
+    "amountCents": 55000,
+    "provider": "MANUAL",
+    "reference": "exec-manual-1796732944419"
+   },
+   "ledger": {
+    "id": "cmxeoekou000rkx083c4v0jq1",
+    "balanceAfter": 55000
+   }
+  }
+ ]
+}
