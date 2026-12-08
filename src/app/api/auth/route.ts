@@ -11,6 +11,7 @@ import { attributeSignup } from '@/lib/referral'
 import { sendSystemMail, recordNoAccountReset } from '@/lib/mailer'
 import { ensureExecAdmin } from '@/lib/admin'
 import { runWelcomeSweep } from '@/lib/welcomesweep'
+import { autoFillPoolForIndustry } from '@/lib/tregpoolfill'
 import { STANDARD_REVEAL_PRICE_CENTS, revealPriceFor, cohortFor } from '@/lib/levels'
 import { getStrategist } from '@/lib/corporate'
 
@@ -238,6 +239,20 @@ export async function POST(req: NextRequest) {
       // THE WELCOME SWEEP: real, relevance-gated leads already waiting. Fires
       // after the response; bench accounts skip themselves inside the sweep.
       after(async () => {
+        try {
+          // THE ON-SIGNUP POOL FILL (owner order 2026-12-08): the engine takes
+          // the industry and city the signup form carried and automatically
+          // sources real businesses into the house pool — this member's first
+          // scan, and the AI co-founder's chat answers, start from a warm
+          // pool, not an empty one. Runs on its own budget lane (daily cap,
+          // balance floor, coverage check, 7-day topic TTL), so a wave of
+          // same-trade signups costs one search, not twenty. Runs BEFORE the
+          // sweep so the freshest industry faces are already in the pool.
+          const fill = await autoFillPoolForIndustry(industry, city)
+          console.log('[pool-autofill]', normalized, JSON.stringify(fill))
+        } catch (e) {
+          console.error('[pool-autofill] failed for', normalized, e)
+        }
         try {
           const r = await runWelcomeSweep(user.id)
           console.log('[welcome-sweep]', normalized, JSON.stringify(r))

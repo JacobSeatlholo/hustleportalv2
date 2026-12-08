@@ -1,8 +1,9 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest, NextResponse, after } from 'next/server'
 import { db } from '@/lib/db'
 import { getUserId } from '@/lib/auth'
 import { rateLimit, clientIp, tooMany } from '@/lib/ratelimit'
 import { getOrCreateDefaultProject } from '@/lib/workspace'
+import { autoFillPoolForIndustry } from '@/lib/tregpoolfill'
 
 export const dynamic = 'force-dynamic'
 
@@ -75,8 +76,24 @@ export async function POST(req: NextRequest) {
         ...(city ? { city } : {}),
         ...(before.onboardedAt ? {} : { onboardedAt: new Date() }),
       },
-      select: { persona: true, profession: true, onboardedAt: true },
+      select: { persona: true, profession: true, onboardedAt: true, industry: true },
     })
+
+    // The pool fill's second door: signups that skipped the city field arrive
+    // here with one (onboarding question 4). Same guarded lane as the signup
+    // hook — budget, coverage and TTL guards decide inside — so a first
+    // completion and a survey replay can never double-spend.
+    if (!before.onboardedAt && user.industry && city) {
+      after(async () => {
+        try {
+          const fill = await autoFillPoolForIndustry(user.industry, city)
+          console.log('[pool-autofill:onboard]', userId, JSON.stringify(fill))
+        } catch (e) {
+          console.error('[pool-autofill:onboard] failed for', userId, e)
+        }
+      })
+    }
+
     return NextResponse.json({ ok: true, user })
   } catch (e) {
     console.error('onboard error', e)

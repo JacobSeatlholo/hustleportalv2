@@ -554,6 +554,97 @@ export async function tregProbeCall(
   }
 }
 
+// ---------- the auto pool filler's own metered lane ----------
+//
+// The on-signup pool filler (tregpoolfill.ts) spends treg balance
+// automatically, so it gets its OWN budget lane, separate from the probe
+// door's lifetime cap: a durable, DAY-RESET counter. A runaway never drains
+// the prepaid balance — the daily cap and the balance floor in the filler
+// guard it — and every call lands on the call ledger with via 'autofill'
+// for the executive lens.
+
+const AUTOFILL_SPEND_KEY = 'TREG_AUTOFILL_SPEND'
+export const TREG_AUTOFILL_DAILY_BUDGET_USD = 1.0
+
+/** SAST day stamp so "daily" means the portal's own business day. */
+function autofillDay(): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Johannesburg' }).format(new Date())
+}
+
+async function autofillSpendRead(): Promise<{ spendMicro: number; day: string }> {
+  try {
+    const { db } = await import('@/lib/db')
+    const row = await db.platformConfig.findUnique({ where: { key: AUTOFILL_SPEND_KEY } })
+    if (row?.value) {
+      const v = JSON.parse(row.value) as { spendMicro?: number; day?: string }
+      if (typeof v.spendMicro === 'number' && typeof v.day === 'string') return { spendMicro: v.spendMicro, day: v.day }
+    }
+  } catch { /* a missing counter is an empty one */ }
+  return { spendMicro: 0, day: autofillDay() }
+}
+
+/** Spent today on the auto pool filler (counter resets at the SAST day turn). */
+export async function tregAutofillSpendMicro(): Promise<number> {
+  const { spendMicro, day } = await autofillSpendRead()
+  return day === autofillDay() ? spendMicro : 0
+}
+
+async function autofillSpendAdd(micro: number): Promise<void> {
+  try {
+    const { db } = await import('@/lib/db')
+    const { spendMicro, day } = await autofillSpendRead()
+    const today = autofillDay()
+    const prev = day === today ? spendMicro : 0
+    await db.platformConfig.upsert({
+      where: { key: AUTOFILL_SPEND_KEY },
+      update: { value: JSON.stringify({ spendMicro: prev + micro, day: today, at: Date.now() }) },
+      create: { key: AUTOFILL_SPEND_KEY, value: JSON.stringify({ spendMicro: micro, day: today, at: Date.now() }) },
+    })
+  } catch { /* bookkeeping must never fail a fill */ }
+}
+
+/**
+ * One metered treg call on the autofill lane: same transport and receipt
+ * mapping as the probe door, its own budget lane. NEVER THROWS.
+ */
+export async function tregAutofillCall(
+  endpointId: string,
+  args: Record<string, unknown>,
+  opts?: { timeoutMs?: number; maxCostUsd?: number }
+): Promise<TregProbeResult> {
+  if (!tregEnabled) return { ok: false, error: 'TREG_TOKEN not set' }
+  try {
+    const receipt = await mcpCall(endpointId, args, opts?.timeoutMs ?? 45_000, opts?.maxCostUsd ?? 0.55, 'call')
+    if (!receipt) return { ok: false, error: 'treg returned no receipt' }
+    const costMicro = Math.round((receipt.cost_usd || 0) * 1_000_000)
+    if (receipt.call_id || costMicro > 0) {
+      await ledgerAdd({
+        id: receipt.call_id,
+        e: endpointId,
+        v: 'unknown',
+        c: costMicro,
+        via: 'autofill',
+        at: Date.now(),
+      })
+    }
+    if (costMicro > 0) await autofillSpendAdd(costMicro)
+    const isError = receipt.raw?.isError === true
+    const ok = receipt.status !== undefined ? receipt.status === 200 : !isError
+    const rawText = (receipt.raw?.content || []).map((c) => c.text || '').join('\n').trim()
+    return {
+      ok,
+      status: receipt.status,
+      costUsd: receipt.cost_usd ?? 0,
+      callId: receipt.call_id,
+      body: receipt.body ?? receipt.raw?.structuredContent ?? (rawText ? { text: rawText } : null),
+      whoseError: receipt.whose_error || undefined,
+      error: !ok ? receipt.error || receipt.detail || rawText.slice(0, 400) || `treg status ${receipt.status ?? 'unknown'}` : undefined,
+    }
+  } catch (e) {
+    return { ok: false, error: e instanceof Error ? e.message : String(e) }
+  }
+}
+
 // ---------- the executive lens: what did the gate buy, what did it cost ----------
 
 const DAY_MS = 86_400_000
