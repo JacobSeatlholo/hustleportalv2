@@ -1,0 +1,38 @@
+{
+ "topLevel": [
+  "dfu",
+  "kpis",
+  "meetings",
+  "meetingsKpi",
+  "roster",
+  "treg",
+  "payments"
+ ],
+ "kpis": {
+  "members": 517,
+  "qaAccounts": 436,
+  "internalAccounts": 8,
+  "realMembers": 73,
+  "new7": 1,
+  "new30": 11,
+  "subscribers": 0,
+  "mrrCents": 0,
+  "subsPastDue": 10,
+  "subsPaused": 16,
+  "subsCanceled": 0,
+  "subsPending": 2,
+  "topups30dCents": 20000,
+  "sandboxTopups30dCents": 150000,
+  "testMrrCents": 39800,
+  "walletFloatCents": 10438850,
+  "humanWalletFloatCents": 1983800,
+  "leadsPlatform": 1924,
+  "poolNew": 30,
+  "poolArrivals24h": 0,
+  "suspended": 0,
+  "meetingsSet": 1,
+  "meetingsConfirmed": 1,
+  "meetingsAwaiting": 0
+ },
+ "moneyKeys": {}
+}
