@@ -12,7 +12,7 @@
  * often the faster reference, and both are one tap apart.
  */
 import { useEffect, useState, type ReactNode } from 'react'
-import { Eye, Mail, Type } from 'lucide-react'
+import { Eye, Mail, Pencil, Type } from 'lucide-react'
 import { api } from './shared'
 import { Badge } from '@/components/ui/badge'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -53,7 +53,7 @@ function fmt(iso: string | null | undefined): string {
   return new Date(iso).toLocaleString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
 }
 
-export function EmailPreviewDialog({ row, onOpenChange, extraDescription }: { row: EmailPreviewRow | null; onOpenChange: (open: boolean) => void; /** Surface-specific context that rides under the subject (e.g. the exec archive's sender line). */ extraDescription?: ReactNode }) {
+export function EmailPreviewDialog({ row, onOpenChange, extraDescription, onEditDraft }: { row: EmailPreviewRow | null; onOpenChange: (open: boolean) => void; /** Surface-specific context that rides under the subject (e.g. the exec archive's sender line). */ extraDescription?: ReactNode; /** Staged drafts only: hand the row back so the caller can open it in the composer. Nothing sends until the member presses Send there. */ onEditDraft?: (row: EmailPreviewRow) => void }) {
   // Campaign rows with no look on record rode the engine default (goldrush);
   // everything else replays the look it actually carries, 'plain' stays text.
   const look = row?.campaign ? (row.theme || 'goldrush') : (row?.theme || '')
@@ -113,7 +113,16 @@ export function EmailPreviewDialog({ row, onOpenChange, extraDescription }: { ro
           <Badge variant="outline" className={`text-[10px] ${statusStyle(row.status)}`}>{row.status}</Badge>
           {branded && <Badge variant="outline" className="text-[10px] border-brand/40 text-brand">{LOOK_LABELS[look] || look}</Badge>}
           {opened && <Badge variant="outline" className="text-[10px] border-emerald-500/40 text-emerald-500">{opened}</Badge>}
-          {branded && html && (
+          {row.status === 'DRAFT' && onEditDraft && (
+            <button
+              onClick={() => onEditDraft(row)}
+              className="ml-auto text-[11px] font-medium text-muted-foreground hover:text-brand transition flex items-center gap-1"
+              aria-label="Edit and send this draft"
+            >
+              <Pencil className="h-3 w-3" /> Edit &amp; send
+            </button>
+          )}
+          {branded && html && !onEditDraft && (
             <button
               onClick={() => setMode(mode === 'sent' ? 'text' : 'sent')}
               className="ml-auto text-[11px] font-medium text-muted-foreground hover:text-brand transition flex items-center gap-1"
@@ -148,9 +157,11 @@ export function EmailPreviewDialog({ row, onOpenChange, extraDescription }: { ro
         )}
 
         <p className="text-[10px] text-muted-foreground">
-          {branded && html
-            ? 'Replayed from the sent words and the look on record — what landed in their inbox.'
-            : 'This send went out as plain text — the words above are exactly what they read.'}
+          {row.status === 'DRAFT'
+            ? 'Staged draft — nothing has sent yet. Edit anything, then press Send; it only goes out when you press.'
+            : branded && html
+              ? 'Replayed from the sent words and the look on record — what landed in their inbox.'
+              : 'This send went out as plain text — the words above are exactly what they read.'}
         </p>
       </DialogContent>
     </Dialog>

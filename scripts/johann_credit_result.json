@@ -1,0 +1,19 @@
+{
+ "johannId": "cmx0j23qq0000k507yt7b7uv0",
+ "creditedCents": 55000,
+ "walletBalanceAfter": 55000,
+ "topUp": {
+  "id": "cmxenbyp6000djn07yoikb1g7",
+  "provider": "MANUAL",
+  "status": "PAID",
+  "amountCents": 55000
+ },
+ "ledger": {
+  "id": "cmxenbyq4000hjn07w62qu97x",
+  "type": "TOPUP",
+  "amount": 55000,
+  "balanceAfter": 55000,
+  "description": "Evaluation credit (boss order 2026-12-08): 1618 Partners reveal allowance for the 1618 ICP rerun — 11 aligned leads loaded; covers the batch’s reveals. Manual top-up, no auto campaign."
+ },
+ "verified": true
+}

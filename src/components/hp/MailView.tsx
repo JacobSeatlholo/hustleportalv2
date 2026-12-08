@@ -1629,9 +1629,12 @@ export default function MailView() {
               {emails.map((e) => (
                 <div
                   key={e.id}
-                  onClick={() => setReading(e)}
+                  // A staged draft opens the composer itself — the read-only
+                  // preview has nothing to offer the sender yet. On a phone
+                  // there is no hover, so the tap IS the edit affordance.
+                  onClick={() => (e.status === 'DRAFT' ? openDraft(e) : setReading(e))}
                   className="group rounded-lg border p-2.5 text-sm cursor-pointer hover:border-brand/40 hover:bg-brand/5 transition"
-                  role="button" aria-label={`Read: ${e.subject}`}
+                  role="button" aria-label={e.status === 'DRAFT' ? `Edit and send draft: ${e.subject}` : `Read: ${e.subject}`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
@@ -1648,7 +1651,7 @@ export default function MailView() {
                       {e.status === 'DRAFT' && (
                         <button
                           onClick={(ev) => { ev.stopPropagation(); openDraft(e) }}
-                          className="opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-brand transition text-[11px] font-medium whitespace-nowrap"
+                          className="text-muted-foreground hover:text-brand transition text-[11px] font-medium whitespace-nowrap"
                           aria-label="Edit and send this draft"
                         >
                           Edit &amp; send
@@ -1725,8 +1728,10 @@ export default function MailView() {
 
       {/* Read view: the whole email, exactly as it went out — replayed from
           the log row, branded sends in a sandboxed frame, one tap to the
-          plain words. Serves the mail log AND the campaign read-out. */}
-      <EmailPreviewDialog row={reading} onOpenChange={(o) => { if (!o) setReading(null) }} />
+          plain words. Serves the mail log AND the campaign read-out. A
+          staged draft hands itself back here: the dialog's Edit & send
+          closes the read view and loads the composer. */}
+      <EmailPreviewDialog row={reading} onOpenChange={(o) => { if (!o) setReading(null) }} onEditDraft={(r) => { setReading(null); openDraft(r as EmailLogRow) }} />
 
       {/* Look preview: the recipient's exact view of the picked look, in a
           sandboxed frame. Plain has no chrome and says so in words. */}
