@@ -197,8 +197,9 @@ export async function POST(req: NextRequest) {
       const named = employees
         .filter((e) => e?.person?.fullName)
         .sort((a, b) => (b.positionList?.[0]?.seniorityScore || 0) - (a.positionList?.[0]?.seniorityScore || 0))
-      if (named[0]) {
-        person = { name: named[0].person.fullName, title: named[0].positionList?.[0]?.title }
+      const first = named[0]
+      if (first?.person?.fullName) {
+        person = { name: first.person.fullName, title: first.positionList?.[0]?.title }
       } else {
         const dm = await tregAutofillCall('getleadsio.people.decision_makers', { params: { domain, limit: 5 } }, { maxCostUsd: 0.02, timeoutMs: 30_000 })
         const contacts = (dm.body as { contacts?: { name?: string; email?: string; title?: string }[] } | undefined)?.contacts || []
