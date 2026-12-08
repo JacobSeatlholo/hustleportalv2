@@ -1,0 +1,78 @@
+{
+ "loaded": {
+  "ok": true,
+  "member": {
+   "email": "johann@1618partners.com",
+   "name": "Johann Malherbe",
+   "businessName": "1618Partners"
+  },
+  "campaign": "1618 ICP rerun — engineered product & capital",
+  "createdCount": 11,
+  "skippedCount": 0,
+  "deadEmailsStripped": 1,
+  "created": [
+   {
+    "id": "cmxemokzl0001l30888q6mgoc",
+    "company": "Addanode"
+   },
+   {
+    "id": "cmxemol7w0003l308hxaxf9f4",
+    "company": "The Awareness Company"
+   },
+   {
+    "id": "cmxemolq00005l3080sspl5i3",
+    "company": "Khoi Tech"
+   },
+   {
+    "id": "cmxemolqh0007l3083c6r3lvf",
+    "company": "Aerobotics"
+   },
+   {
+    "id": "cmxemolyk0009l308tpdloijg",
+    "company": "Lodox"
+   },
+   {
+    "id": "cmxemom1z000bl308rijzezfq",
+    "company": "Qwili"
+   },
+   {
+    "id": "cmxemom9k000dl308dv97rn3p",
+    "company": "CapeBio"
+   },
+   {
+    "id": "cmxemom9u000fl308usowzpf3",
+    "company": "DISA Medinotec"
+   },
+   {
+    "id": "cmxemomhd000hl308whwmhy1h",
+    "company": "Cape Biologix"
+   },
+   {
+    "id": "cmxemomid000jl3082k4g4aa2",
+    "company": "Secha Capital"
+   },
+   {
+    "id": "cmxemomp2000ll308gs2cyqgs",
+    "company": "Agile Capital"
+   }
+  ],
+  "skipped": []
+ },
+ "pipelineAfter": {
+  "total": 15,
+  "byStage": [
+   {
+    "stage": "NEW",
+    "count": 15
+   }
+  ],
+  "hqLoaded": 11
+ },
+ "keloId": "cmwiw6v3x001jjq08ctm8ighr",
+ "draft": {
+  "ok": true,
+  "created": 1,
+  "skipped": 0,
+  "message": "1 draft staged into Kelo Martins's Mail under \"johann-1618-partners-followup\". Nothing sends until they open, check and press Send."
+ }
+}

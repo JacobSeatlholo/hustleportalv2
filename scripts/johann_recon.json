@@ -1,0 +1,94 @@
+{
+ "johannLeads": {
+  "total": 4,
+  "byStage": [
+   {
+    "stage": "NEW",
+    "count": 4
+   }
+  ],
+  "newest": [
+   {
+    "id": "cmx307kwt0003jw07bf6avdho",
+    "company": "Marguerite Jay Physiotherapy",
+    "contactName": "Marguerite Jay",
+    "email": "admin@capetownphysio.co.za",
+    "phone": "084 499 6200",
+    "city": "Cape Town",
+    "industry": "Physiotherapy",
+    "stage": "NEW",
+    "source": "WEB",
+    "notes": "",
+    "createdAt": "2026-11-30T08:26:19.422Z"
+   },
+   {
+    "id": "cmx307k0c000fjq0883mxyyvi",
+    "company": "Yoga Life",
+    "contactName": "Maya",
+    "email": "info@yogalife.co.za",
+    "phone": "021 418 2884",
+    "city": "Cape Town",
+    "industry": "Yoga studio",
+    "stage": "NEW",
+    "source": "WEB",
+    "notes": "",
+    "createdAt": "2026-11-30T08:26:18.252Z"
+   },
+   {
+    "id": "cmx307izn000hl008ufvf07b5",
+    "company": "Studio A Projects",
+    "contactName": "Tristan",
+    "email": "tristan@studioaprojects.com",
+    "phone": "021 421 6803",
+    "city": "Cape Town",
+    "industry": "Interior design",
+    "stage": "NEW",
+    "source": "WEB",
+    "notes": null,
+    "createdAt": "2026-11-30T08:26:16.931Z"
+   },
+   {
+    "id": "cmx307iym000fl008refr482w",
+    "company": "Safwaan Ahmed Biokineticist",
+    "contactName": "Safwaan Ahmed",
+    "email": "saf.bio99@gmail.com",
+    "phone": "083 786 2375",
+    "city": "Cape Town",
+    "industry": "Biokinetics",
+    "stage": "NEW",
+    "source": "WEB",
+    "notes": "",
+    "createdAt": "2026-11-30T08:26:16.895Z"
+   }
+  ]
+ },
+ "johannLens": {
+  "name": "Johann Malherbe",
+  "email": "johann@1618partners.com",
+  "businessName": "1618Partners",
+  "joinedAt": "2026-11-28T14:50:38.066Z",
+  "lastLoginAt": "2026-12-01T05:49:07.149Z",
+  "walletCents": 0,
+  "teamCreditCents": 0,
+  "leadsTotal": 4,
+  "stages": {
+   "NEW": 4
+  },
+  "revealCount": 0,
+  "revealSpendCents": 0,
+  "meetings": {
+   "proposed": 0,
+   "confirmed": 0,
+   "declined": 0
+  }
+ },
+ "keloSeat": {
+  "status": 200,
+  "total": 0,
+  "member": {
+   "email": "trinitydirectint@gmail.com",
+   "name": "Kelo Martins",
+   "businessName": "Trinity Direct"
+  }
+ }
+}
