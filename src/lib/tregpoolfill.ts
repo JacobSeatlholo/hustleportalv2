@@ -42,13 +42,16 @@ const SOURCE = 'TREG'
 export interface AutofillResult {
   /** True when a treg search ran to completion (rows or none). */
   ran: boolean
-  /** The honest reason nothing ran (budget, coverage, TTL, no industry…). */
+  /** The honest reason nothing ran or nothing inserted. */
   reason?: string
   industry: string | null
   city: string | null
   query?: string
   fetched?: number
   zaRows?: number
+  /** Rows that passed the trade-relevance gate. */
+  relevant?: number
+  droppedIrrelevant?: number
   inserted?: number
   costUsd?: number
   companies?: string[]
@@ -72,6 +75,63 @@ interface DescovoRow {
 
 function topicKey(industry: string, city: string): string {
   return `TREG_AUTOFILL_LAST:${normKey(industry)}|${normKey(city || 'za')}`
+}
+
+// ---------- the relevance gate ----------
+//
+// Lesson of the first live run: the natural-language provider answers a
+// trade+city query with big city-headquartered companies (a "wedding
+// photographers in Durban" search returned Mr Price and Transnet). The house
+// pool feeds member scans and the co-founder's chat — irrelevant rows there
+// are bad leads served with confidence. So the filler NEVER inserts a row the
+// provider itself does not tie to the trade: every candidate is tested
+// against the industry's trade words before it may enter the pool. Fewer
+// relevant rows beat padded irrelevant ones — the boss's law, applied to the
+// pool's front door.
+
+const TRADE_STOPWORDS = new Set(['business', 'businesses', 'services', 'service', 'companies', 'company', 'firms', 'firm', 'owner', 'operated', 'small', 'local', 'town', 'south', 'africa', 'za'])
+
+/** The trade words a candidate must echo: "wedding photographers" → wedding, photograph. */
+export function tradeWordsFor(industry: string): string[] {
+  return String(industry || '')
+    .toLowerCase()
+    .split(/[^a-z]+/)
+    .filter((w) => w.length >= 4 && !TRADE_STOPWORDS.has(w))
+    .map((w) => w.replace(/(ers|ings|ing|es|s)$/, ''))
+    .filter((w) => w.length >= 4)
+}
+
+/** Does a text haystack itself talk about the trade? Never guesses — reads the row's own words. */
+function haystackRelevant(hay: string, words: string[]): boolean {
+  if (words.length === 0) return true // no testable words: the row passes unjudged
+  const low = hay.toLowerCase()
+  return words.some((w) => low.includes(w))
+}
+
+/** Does a provider row itself talk about the trade? Never guesses — reads the row's own words. */
+export function isTradeRelevant(row: DescovoRow, words: string[]): boolean {
+  return haystackRelevant(
+    [
+      row.li_headline || '',
+      row.li_description || '',
+      Array.isArray(row.li_industries) ? row.li_industries.map((x) => x?.name || '').join(' ') : '',
+      Array.isArray(row.standard_industries) ? row.standard_industries.map((x) => String(x)).join(' ') : '',
+      Array.isArray(row.domains) ? row.domains.join(' ') : '',
+    ].join(' '),
+    words
+  )
+}
+
+/**
+ * The same gate for rows ALREADY in the pool (purge mode): judged on what the
+ * pool stored — company, industry, the why line (which carries the provider's
+ * own description), the website. The stored facts are the row's own words.
+ */
+export function poolRowRelevant(row: { company?: string | null; industry?: string | null; why?: string | null; website?: string | null; sourceRef?: string | null }, words: string[]): boolean {
+  return haystackRelevant(
+    [row.company, row.industry, row.why, row.website, row.sourceRef].map((x) => String(x || '')).join(' '),
+    words
+  )
 }
 
 async function markTopicFilled(industry: string, city: string, inserted: number, costUsd: number): Promise<void> {
@@ -165,7 +225,7 @@ export async function autoFillPoolForIndustry(
       return { ...base, reason: 'this industry+city was filled inside the last 7 days' }
     }
 
-    const query = `${ind} businesses${cityTrim ? ` in ${cityTrim}` : ' in South Africa'}`
+    const query = `${ind}${cityTrim ? ` in ${cityTrim}` : ' in South Africa'}`
     const r = await tregAutofillCall(
       'descovo.companies.search.natural_language',
       { params: { query, pageSize: AUTOFILL_PAGE_SIZE } },
@@ -185,7 +245,13 @@ export async function autoFillPoolForIndustry(
       return /ZAF/i.test(cc) || /south africa|za\b/i.test(ln)
     })
 
-    const candidates = za
+    // The relevance gate: a row enters the pool only if the provider's own
+    // words tie it to the trade (see tradeWordsFor / isTradeRelevant above).
+    const words = tradeWordsFor(ind)
+    const relevant = za.filter((c) => isTradeRelevant(c, words))
+    const dropped = za.length - relevant.length
+
+    const candidates = relevant
       .map((c) => {
         const company = String(c.preferred_name || (Array.isArray(c.names) && c.names[0]) || '').trim()
         if (!company) return null
@@ -245,9 +311,12 @@ export async function autoFillPoolForIndustry(
       query,
       fetched: rows.length,
       zaRows: za.length,
+      relevant: relevant.length,
+      droppedIrrelevant: dropped,
       inserted: fresh.length,
       costUsd: r.costUsd ?? 0,
       companies: fresh.slice(0, 10).map((c) => c.company),
+      ...(fresh.length === 0 ? { reason: `provider returned ${za.length} ZA rows, ${relevant.length} passed the trade-relevance gate — nothing inserted (never padding)` } : {}),
     }
   } catch (e) {
     return { ...base, reason: `fill failed safely: ${e instanceof Error ? e.message : String(e)}` }
