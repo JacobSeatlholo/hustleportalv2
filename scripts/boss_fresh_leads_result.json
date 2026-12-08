@@ -1,0 +1,51 @@
+{
+ "boss": {
+  "email": "ceo@businesshustle.co.za"
+ },
+ "campaign": "Founding 100 — boss recruitment outreach",
+ "definition": "South African owner-operated small businesses and professional practices actively looking for more customers: accounting firms, law practices, veterinary clinics, estate agencies, trades contractors, consultancies and SMME founders marketing their services",
+ "runs": [
+  {
+   "city": "Johannesburg",
+   "message": "No new faces this round. Widen the search words or try again after the next scans warm the pool.",
+   "mode": "POOL",
+   "served": 0,
+   "added": 0,
+   "skipped": 0,
+   "poolCounts": {
+    "NEW": 0,
+    "ADDED": 0,
+    "DISMISSED": 0
+   },
+   "note": "Explee responded with HTTP 401: {\"detail\":\"Invalid API key\",\"code\":\"invalid_api_key\",\"request_id\":\"5e1a533f7f2944bfa2900c5a7b679f31\"}, no verified results to show."
+  },
+  {
+   "city": "Pretoria",
+   "message": "No new faces this round. Widen the search words or try again after the next scans warm the pool.",
+   "mode": "POOL",
+   "served": 0,
+   "added": 0,
+   "skipped": 0,
+   "poolCounts": {
+    "NEW": 0,
+    "ADDED": 0,
+    "DISMISSED": 0
+   },
+   "note": "Explee responded with HTTP 401: {\"detail\":\"Invalid API key\",\"code\":\"invalid_api_key\",\"request_id\":\"3514d1bc73d34971b7bae2ec1031716d\"}, no verified results to show."
+  },
+  {
+   "city": "Cape Town",
+   "message": "No new faces this round. Widen the search words or try again after the next scans warm the pool.",
+   "mode": "POOL",
+   "served": 0,
+   "added": 0,
+   "skipped": 0,
+   "poolCounts": {
+    "NEW": 0,
+    "ADDED": 0,
+    "DISMISSED": 0
+   },
+   "note": "Explee responded with HTTP 401: {\"detail\":\"Invalid API key\",\"code\":\"invalid_api_key\",\"request_id\":\"5ffb8b9e69024beabb56f967400bfb3f\"}, no verified results to show."
+  }
+ ]
+}
