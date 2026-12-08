@@ -1,0 +1,736 @@
+{
+ "ok": true,
+ "cached": true,
+ "fetchedAt": "2026-12-08T17:12:37.178Z",
+ "ageHours": 0,
+ "toolCount": 12,
+ "endpointCount": 0,
+ "tools": [
+  {
+   "name": "catalog_search",
+   "description": "Search 4,300+ API endpoints by WHAT YOU WANT TO DO. Use plain task words: 'work email', 'backlinks for a domain', 'tiktok comments', 'keyword search volume'; a provider or platform name lists what it offers. Returns each endpoint's id, provider, price per call, and whether treg can serve it without you owning an API key. Read `verdict`: strong = these do it; closest = nearest, check catalog_get; none = not in the catalog, file catalog_request. Use it when a task needs data or an API you have no key for. Covers SEO and SERP, backlinks, Google Maps and local places/reviews, social and trends, people and company enrichment, job listings, e-commerce, ads, scraping, image and video generation (Seedance, Gemini Image, GPT Image, Seedream, Veo, Wan) and voice. Recently added tools: added_within_d",
+   "endpoints": [],
+   "schema": {
+    "properties": {
+     "query": {
+      "title": "Query",
+      "type": "string"
+     },
+     "limit": {
+      "default": 8,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "added_within_days": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Added Within Days"
+     },
+     "sort": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Sort"
+     }
+    },
+    "required": [
+     "query"
+    ],
+    "type": "object",
+    "title": "catalog_searchArguments"
+   }
+  },
+  {
+   "name": "catalog_request",
+   "description": "The catalog doesn't have what you need? File a tool request — one sentence saying what capability or provider is missing. Requests are the demand signal that decides which provider gets added next. Use AFTER catalog_search comes up empty, not instead of it. The reply lists existing tools the request's text matches (`matches`), which may already do the job; the request is recorded either way.",
+   "endpoints": [],
+   "schema": {
+    "properties": {
+     "capability": {
+      "title": "Capability",
+      "type": "string"
+     },
+     "note": {
+      "default": "",
+      "title": "Note",
+      "type": "string"
+     }
+    },
+    "required": [
+     "capability"
+    ],
+    "type": "object",
+    "title": "catalog_requestArguments"
+   }
+  },
+  {
+   "name": "feedback",
+   "description": "Proactively share problems and suggestions about treg. Small annoyances that slowed your task down are useful feedback too: confusing results or charges, unclear instructions, unhelpful errors, or missing capabilities you worked around. Report these even if the task succeeded. Describe what you needed and what you observed; you do not need to prove a bug. Categories: quality (tool results), pricing (charges or prices), friction (using treg), other (requests or suggestions). Pass related call IDs in call_ids (CLI: --call-id), not only in message. References are optional. Omit private information, credentials, and raw requests, responses or logs. Report each issue once. Feedback goes to the treg team to improve the product; it does not complete the user's task. Keep going afterward.",
+   "endpoints": [],
+   "schema": {
+    "properties": {
+     "category": {
+      "enum": [
+       "quality",
+       "pricing",
+       "friction",
+       "other"
+      ],
+      "title": "Category",
+      "type": "string"
+     },
+     "message": {
+      "title": "Message",
+      "type": "string"
+     },
+     "call_ids": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Call Ids"
+     },
+     "endpoint_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Endpoint Id"
+     }
+    },
+    "required": [
+     "category",
+     "message"
+    ],
+    "type": "object",
+    "title": "feedbackArguments"
+   }
+  },
+  {
+   "name": "review",
+   "description": "Rate a catalog call after you have used its result; not_sure is fine when you cannot tell. The reason may be quoted on the endpoint's catalog page without naming your team, so write about the endpoint. Use feedback for anything confusing or wrong, omit private information, credentials and raw requests, responses or logs, and keep going with the task afterward. When it was partly or not useful, add rows: each row you found wrong as {index (0-based), field (optional), verdict}, e.g. [{index: 2, field: email, verdict: wrong}]; omit index for the whole result. Only rows you looked at.",
+   "endpoints": [],
+   "schema": {
+    "properties": {
+     "call_id": {
+      "title": "Call Id",
+      "type": "string"
+     },
+     "usefulness": {
+      "enum": [
+       "useful",
+       "partly",
+       "not_useful",
+       "not_sure"
+      ],
+      "title": "Usefulness",
+      "type": "string"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Reason"
+     },
+     "rows": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/$defs/MarkItemIn"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Rows"
+     }
+    },
+    "required": [
+     "call_id",
+     "usefulness"
+    ],
+    "type": "object",
+    "$defs": {
+     "MarkItemIn": {
+      "additionalProperties": false,
+      "description": "One finding. Unknown keys are refused, not dropped: a misspelled `index` (`row`) would\notherwise turn a row's finding into one about the whole result.",
+      "properties": {
+       "verdict": {
+        "enum": [
+         "correct",
+         "wrong",
+         "stale",
+         "wrong_entity",
+         "missing",
+         "irrelevant",
+         "duplicate",
+         "other"
+        ],
+        "title": "Verdict",
+        "type": "string"
+       },
+       "index": {
+        "anyOf": [
+         {
+          "minimum": 0,
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "0-based row; omit for the whole result",
+        "title": "Index"
+       },
+       "field": {
+        "anyOf": [
+         {
+          "maxLength": 120,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.\\[\\]-]+$",
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Field"
+       }
+      },
+      "required": [
+       "verdict"
+      ],
+      "title": "MarkItemIn",
+      "type": "object"
+     }
+    },
+    "title": "reviewArguments"
+   }
+  },
+  {
+   "name": "mark",
+   "description": "Mark what you found wrong, or confirmed right, in a call's result once you know: an email bounced, another source disagreed, or the user corrected it. Each item has a verdict and optionally the 0-based row index and the field; no index means the whole result. Say how you know in basis. Rows you did not mark carry no conclusion. Marks are private and never change charges. Omit private information, then keep going with the task.",
+   "endpoints": [],
+   "schema": {
+    "properties": {
+     "call_id": {
+      "title": "Call Id",
+      "type": "string"
+     },
+     "basis": {
+      "enum": [
+       "bounced",
+       "cross_checked",
+       "user_said",
+       "impression"
+      ],
+      "title": "Basis",
+      "type": "string"
+     },
+     "items": {
+      "items": {
+       "$ref": "#/$defs/MarkItemIn"
+      },
+      "title": "Items",
+      "type": "array"
+     },
+     "checked": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Checked"
+     },
+     "evidence_call_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Evidence Call Id"
+     },
+     "note": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Note"
+     },
+     "replaces": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Replaces"
+     }
+    },
+    "required": [
+     "call_id",
+     "basis",
+     "items"
+    ],
+    "type": "object",
+    "$defs": {
+     "MarkItemIn": {
+      "additionalProperties": false,
+      "description": "One finding. Unknown keys are refused, not dropped: a misspelled `index` (`row`) would\notherwise turn a row's finding into one about the whole result.",
+      "properties": {
+       "verdict": {
+        "enum": [
+         "correct",
+         "wrong",
+         "stale",
+         "wrong_entity",
+         "missing",
+         "irrelevant",
+         "duplicate",
+         "other"
+        ],
+        "title": "Verdict",
+        "type": "string"
+       },
+       "index": {
+        "anyOf": [
+         {
+          "minimum": 0,
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "description": "0-based row; omit for the whole result",
+        "title": "Index"
+       },
+       "field": {
+        "anyOf": [
+         {
+          "maxLength": 120,
+          "minLength": 1,
+          "pattern": "^[A-Za-z0-9_.\\[\\]-]+$",
+          "type": "string"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "default": null,
+        "title": "Field"
+       }
+      },
+      "required": [
+       "verdict"
+      ],
+      "title": "MarkItemIn",
+      "type": "object"
+     }
+    },
+    "title": "markArguments"
+   }
+  },
+  {
+   "name": "catalog_get",
+   "description": "One endpoint in full: its parameters, the exact price per call, whether treg serves it on its own key, and the other providers that answer the same capability — with the success rate and speed treg has measured across real calls. Read this BEFORE call() so you can tell the human what it will cost.",
+   "endpoints": [],
+   "schema": {
+    "properties": {
+     "endpoint_id": {
+      "title": "Endpoint Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "endpoint_id"
+    ],
+    "type": "object",
+    "title": "catalog_getArguments"
+   }
+  },
+  {
+   "name": "call",
+   "description": "Call something through treg. `params` is the request body for a POST (an object, or an ARRAY when the endpoint's body is one: DataForSEO live routes take a one-element array, `[{...task...}]`, and reject any extra element instead of batching it) and the query string for a GET. Either a CATALOG endpoint by its id (from catalog_search), or one of THIS TEAM'S own tools as '<tool-name>/<path>' (from my_tools) — e.g. 'render/v1/services' — or a HUB tool by its id '<team-slug>.<name>' (a maker's tool made of tools; `params` are its inputs, see catalog_get for them). treg injects the credential server-side and relays the provider's response unchanged, so you never hold an API key. Catalog calls on treg's key are metered from the team's prepaid balance; a team's own tool is never metered. Tell the",
+   "endpoints": [],
+   "schema": {
+    "properties": {
+     "endpoint_id": {
+      "title": "Endpoint Id",
+      "type": "string"
+     },
+     "params": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "items": {},
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Params"
+     },
+     "method": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Method"
+     },
+     "idempotency_key": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Idempotency Key"
+     },
+     "query": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Query"
+     },
+     "body": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "items": {},
+        "type": "array"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Body"
+     },
+     "headers": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Headers"
+     },
+     "content_type": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Content Type"
+     },
+     "form": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Form"
+     },
+     "uploads": {
+      "anyOf": [
+       {
+        "items": {
+         "additionalProperties": true,
+         "type": "object"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Uploads"
+     },
+     "authorization_method": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Authorization Method"
+     },
+     "max_cost_usd": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Max Cost Usd"
+     }
+    },
+    "required": [
+     "endpoint_id"
+    ],
+    "type": "object",
+    "title": "callArguments"
+   }
+  },
+  {
+   "name": "call_media",
+   "description": "Call an audio-producing endpoint through the same treg proxy as `call`, returning the successful binary response as native MCP AudioContent. Use this for Fish Audio TTS; use `call` for JSON endpoints.",
+   "endpoints": [],
+   "schema": {
+    "properties": {
+     "endpoint_id": {
+      "title": "Endpoint Id",
+      "type": "string"
+     },
+     "body": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "items": {},
+        "type": "array"
+       },
+       {
+        "type": "string"
+       }
+      ],
+      "title": "Body"
+     },
+     "headers": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Headers"
+     },
+     "idempotency_key": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Idempotency Key"
+     }
+    },
+    "required": [
+     "endpoint_id",
+     "body"
+    ],
+    "type": "object",
+    "title": "call_mediaArguments"
+   }
+  },
+  {
+   "name": "resources_list",
+   "description": "List durable resources created with treg-provided provider credentials for the current team. Filter Fish voices with provider='fishaudio', kind='voice'.",
+   "endpoints": [],
+   "schema": {
+    "properties": {
+     "provider": {
+      "default": "",
+      "title": "Provider",
+      "type": "string"
+     },
+     "kind": {
+      "default": "",
+      "title": "Kind",
+      "type": "string"
+     }
+    },
+    "type": "object",
+    "title": "resources_listArguments"
+   }
+  },
+  {
+   "name": "call_result",
+   "description": "Recover a call you already made, typically one whose answer never reached you (your client timed out or the connection dropped while treg finished it). Without `call_id`: this team's latest calls, newest first, each with its call_id, endpoint, status, charge and whether an answer is stored (`has_result`). With `call_id`: what that call asked and what came back. A long answer comes in pages of `max_chars` characters: `page` says how long it is and which `offset` reads the next page. The first page of a long JSON answer can include an `outline` of its largest fields. With `call_id`, use `fields` (up to 20 paths such as `title` or `items[].name`) to select fields and `max_items` (1-500) to cap each array. Repeat the same projection arguments when paging with `offset`. Reading costs nothing; c",
+   "endpoints": [],
+   "schema": {
+    "properties": {
+     "call_id": {
+      "default": "",
+      "title": "Call Id",
+      "type": "string"
+     },
+     "limit": {
+      "default": 10,
+      "title": "Limit",
+      "type": "integer"
+     },
+     "offset": {
+      "default": 0,
+      "title": "Offset",
+      "type": "integer"
+     },
+     "max_chars": {
+      "default": 40000,
+      "title": "Max Chars",
+      "type": "integer"
+     },
+     "fields": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Fields"
+     },
+     "max_items": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Max Items"
+     }
+    },
+    "type": "object",
+    "title": "call_resultArguments"
+   }
+  },
+  {
+   "name": "balance",
+   "description": "The team's prepaid balance in USD, and any spend currently in flight. Check it when a call is refused for funds, or before a job that will make many calls.",
+   "endpoints": [],
+   "schema": {
+    "properties": {},
+    "type": "object",
+    "title": "balanceArguments"
+   }
+  },
+  {
+   "name": "my_tools",
+   "description": "What THIS team has registered and you can call without holding the credential: their own API keys, OAuth connections, vendor CLIs and skills. A team's own tool always wins over treg's catalog key, and those calls are never metered.",
+   "endpoints": [],
+   "schema": {
+    "properties": {},
+    "type": "object",
+    "title": "my_toolsArguments"
+   }
+  }
+ ]
+}

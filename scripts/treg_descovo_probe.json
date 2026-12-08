@@ -1,0 +1,4087 @@
+{
+ "ok": true,
+ "status": 200,
+ "costUsd": 0.2376,
+ "callId": "01a256a5b0f27acf9e663ff646c3502d",
+ "body": {
+  "data": {
+   "data": [
+    {
+     "linkedin_id": "-22852976",
+     "accelerator_statuses": [],
+     "accelerators": null,
+     "blog_urls": [],
+     "custom_data": null,
+     "domains": [
+      "reigngigs.com"
+     ],
+     "emails": [],
+     "phone_numbers": [],
+     "employee_count_consensus": {
+      "gte": 37,
+      "lte": 37
+     },
+     "facebook_urls": [],
+     "fortune_rankings": null,
+     "founded_on_consensus": "2022-01-01T00:00:00.000Z",
+     "github_usernames": [],
+     "instagram_handles": [],
+     "latest_funding_consensus": null,
+     "linkedin_slugs": [
+      "reigngigs"
+     ],
+     "linkedin_primary_slug": "reigngigs",
+     "li_org_id": "90845343",
+     "li_category": "C",
+     "li_job_posts_stats": null,
+     "li_description": "Reign Gigs is your independent resource for navigating the dynamic world of UN careers. We are not affiliated with the United Nations, but passionate about connecting talented individuals with impactful opportunities.",
+     "li_follower_count": 450582,
+     "li_headline": "Reign Gigs: Independent & Up-to-Date UN Job Openings",
+     "li_industries": [
+      {
+       "id": "100",
+       "name": "Non-profit Organizations",
+       "primary": true
+      }
+     ],
+     "li_locations": null,
+     "li_specialties": [
+      "Online Learning",
+      "Global Opportunities",
+      "United Nations",
+      "International Jobs",
+      "Remote Jobs"
+     ],
+     "location_consensus": {
+      "street_address": null,
+      "neighborhood": null,
+      "city": "Pretoria",
+      "state_name": "GT",
+      "state_code": null,
+      "county": null,
+      "postal_code": null,
+      "country_code": "ZAF",
+      "country_name": "South Africa",
+      "coordinates": {
+       "lat": -25.74601936,
+       "lon": 28.18712044
+      },
+      "full_address": "Pretoria, Gauteng",
+      "formatted_address": "Pretoria, South Africa"
+     },
+     "locations_stats": {
+      "USA": 1,
+      "X-AFRICA": 1,
+      "X-AMERICAS": 1,
+      "X-ANGLOSPHERE": 1,
+      "X-BRICS": 1,
+      "X-EMEA": 1,
+      "X-G20": 2,
+      "X-NORTH_AMERICA": 1,
+      "X-OECD": 1,
+      "X-SOUTHERN_AFRICA": 1,
+      "ZAF": 1
+     },
+     "market_cap_usd": null,
+     "naics_codes": [
+      "561311"
+     ],
+     "names": [
+      "Reign Gigs"
+     ],
+     "preferred_name": "Reign Gigs",
+     "preferred_name_word_count": 2,
+     "revenue_estimate": {
+      "sources": [],
+      "fiscal_year": 2025,
+      "value_usd": {
+       "gte": 2749190,
+       "lte": 2749190
+      }
+     },
+     "standard_industries": [
+      "Nonprofit"
+     ],
+     "status_consensus": "active",
+     "stock_info_consensus": null,
+     "tags": [],
+     "total_funding_consensus": null,
+     "twitter_handles": [],
+     "websites": [
+      "reigngigs.com"
+     ],
+     "wellfound_slugs": [],
+     "youtube_urls": [],
+     "role_count_matches": null,
+     "num_matching_locations": null,
+     "linkedin_ids": [
+      "-27190330",
+      "-18944997",
+      "-22852976"
+     ],
+     "last_sort_key": "gAAAAABrGDrWoPt453OrA_0M_p68Y2sManZXO4jdg2-0e6HiYRu49OzEczd7phXV4BaYmYgOqgmGULFkEavzS2Q2Z1DW2p-RXpR-1COqPMbrsAM3sW_xe1s=",
+     "relevance_score": 5.6537747,
+     "technology_spend_usd": 0,
+     "historical_headcount": null,
+     "cik_numbers": [],
+     "cage_codes": [],
+     "duns_numbers": [],
+     "num_li_locations": 2,
+     "location_name": "Pretoria, Gauteng",
+     "crunchbase_slug": null,
+     "primary_role": null,
+     "roles": null,
+     "short_description": null,
+     "long_description": null,
+     "is_subsidiary": null,
+     "parent": null,
+     "num_funding_rounds": null,
+     "funding_rounds": null,
+     "num_exits": null,
+     "investors": null,
+     "acquisitions": null,
+     "best_funding_round": null,
+     "funding_stage": null,
+     "alt_industries": [
+      "nonprofit organization management"
+     ],
+     "alt_keywords": [
+      "remote jobs",
+      "international jobs",
+      "global opportunities",
+      "online learning",
+      "united nations",
+      "nonprofit organization management",
+      "non-profit organizations",
+      "e-learning",
+      "internet",
+      "information technology & services",
+      "computer software",
+      "education",
+      "education management"
+     ],
+     "alt_description": null,
+     "employee_trends": null,
+     "logo_url": "https://api.descovo.com/v1/company-logo/bt_5a64130cdcf44696231e303f6513e515.jpeg",
+     "similar_companies": null,
+     "full_funding_rounds": null,
+     "funding_round_stats": null,
+     "investment_stats": null,
+     "is_investor": null,
+     "investor_type": null,
+     "investor_categories": null,
+     "technologies_used": [
+      {
+       "name": "pinterest"
+      },
+      {
+       "name": "whatsapp"
+      },
+      {
+       "name": "amazon_route_53"
+      },
+      {
+       "name": "american_express"
+      },
+      {
+       "name": "angular_js"
+      },
+      {
+       "name": "audioeye"
+      },
+      {
+       "name": "bancontact"
+      },
+      {
+       "name": "bing_universal_event_tracking"
+      },
+      {
+       "name": "braintree"
+      },
+      {
+       "name": "canva_websites"
+      },
+      {
+       "name": "cloudflare_radar"
+      },
+      {
+       "name": "facebook_conversion_tracking"
+      },
+      {
+       "name": "facebook_custom_audiences"
+      },
+      {
+       "name": "facebook_pixel"
+      },
+      {
+       "name": "facebook_signal"
+      },
+      {
+       "name": "fastly"
+      },
+      {
+       "name": "godaddy_registrar"
+      },
+      {
+       "name": "godaddy_website_builder"
+      },
+      {
+       "name": "google_conversion_linker"
+      },
+      {
+       "name": "google_optimize_360"
+      },
+      {
+       "name": "google_pay"
+      },
+      {
+       "name": "highlevel"
+      },
+      {
+       "name": "hotjar"
+      },
+      {
+       "name": "hubspot"
+      },
+      {
+       "name": "java_ee"
+      },
+      {
+       "name": "mailchimp"
+      },
+      {
+       "name": "microsoft_azure_verified_cdn"
+      },
+      {
+       "name": "pinterest_domain_verify"
+      },
+      {
+       "name": "proton"
+      },
+      {
+       "name": "protonmail"
+      },
+      {
+       "name": "sendgrid"
+      },
+      {
+       "name": "shopify_hosted"
+      },
+      {
+       "name": "shopify_pay"
+      },
+      {
+       "name": "spotify_link"
+      },
+      {
+       "name": "tiktok_conversion_tracking_pixel"
+      },
+      {
+       "name": "vercel"
+      },
+      {
+       "name": "vimeo"
+      },
+      {
+       "name": "vue"
+      },
+      {
+       "name": "webflow"
+      },
+      {
+       "name": "webflow_ecommerce"
+      },
+      {
+       "name": "webpack"
+      },
+      {
+       "name": "weebly"
+      },
+      {
+       "name": "woocommerce_checkout"
+      },
+      {
+       "name": "youtube"
+      },
+      {
+       "name": "zoho_mail"
+      },
+      {
+       "name": "zoho_sites"
+      }
+     ],
+     "platforms": {
+      "ecommerce": null,
+      "cms": [
+       "WordPress",
+       "WordPress 6.8"
+      ],
+      "crm": null,
+      "marketing": null,
+      "payment": null
+     }
+    },
+    {
+     "linkedin_id": "2251233",
+     "accelerator_statuses": [],
+     "accelerators": null,
+     "blog_urls": [],
+     "custom_data": null,
+     "domains": [
+      "compujobs.co.za"
+     ],
+     "emails": [],
+     "phone_numbers": [],
+     "employee_count_consensus": {
+      "gte": 35,
+      "lte": 35
+     },
+     "facebook_urls": [],
+     "fortune_rankings": null,
+     "founded_on_consensus": "2007-01-01T00:00:00.000Z",
+     "github_usernames": [],
+     "instagram_handles": [],
+     "latest_funding_consensus": null,
+     "linkedin_slugs": [
+      "compujobs"
+     ],
+     "linkedin_primary_slug": "compujobs",
+     "li_org_id": "2251233",
+     "li_category": "C",
+     "li_job_posts_stats": null,
+     "li_description": "Find jobs in South Africa with CompuJobs Job Portal. Search available job vacancies in Johannesburg, Cape Town, Durban, Port Elizabeth and Pretoria.",
+     "li_follower_count": 201733,
+     "li_headline": "CompuJobs Job Portal – Your #1 resource for the best jobs in South Africa.",
+     "li_industries": [
+      {
+       "id": "synth-Human Resources Services",
+       "name": "Human Resources Services"
+      }
+     ],
+     "li_locations": null,
+     "li_specialties": null,
+     "location_consensus": {
+      "street_address": null,
+      "neighborhood": null,
+      "city": "Cape Town",
+      "state_name": "WC",
+      "state_code": null,
+      "county": "City of Cape Town",
+      "postal_code": null,
+      "country_code": "ZAF",
+      "country_name": "South Africa",
+      "coordinates": {
+       "lat": -33.92710876,
+       "lon": 18.42006111
+      },
+      "full_address": "Cape Town, Western Cape",
+      "formatted_address": "Cape Town, South Africa"
+     },
+     "locations_stats": {
+      "X-AFRICA": 1,
+      "X-BRICS": 1,
+      "X-EMEA": 1,
+      "X-G20": 1,
+      "X-SOUTHERN_AFRICA": 1,
+      "ZAF": 1
+     },
+     "market_cap_usd": null,
+     "naics_codes": [
+      "561311"
+     ],
+     "names": [
+      "CompuJobs | Jobs in South Africa"
+     ],
+     "preferred_name": "CompuJobs | Jobs in South Africa",
+     "preferred_name_word_count": 5,
+     "revenue_estimate": {
+      "sources": [],
+      "fiscal_year": 2025,
+      "value_usd": {
+       "gte": 6856049,
+       "lte": 6856049
+      }
+     },
+     "standard_industries": [
+      "Business Services"
+     ],
+     "status_consensus": "active",
+     "stock_info_consensus": null,
+     "tags": [],
+     "total_funding_consensus": null,
+     "twitter_handles": [
+      "compujobs"
+     ],
+     "websites": [
+      "compujobs.co.za"
+     ],
+     "wellfound_slugs": [],
+     "youtube_urls": [],
+     "role_count_matches": null,
+     "num_matching_locations": null,
+     "linkedin_ids": [
+      "2251233"
+     ],
+     "last_sort_key": "gAAAAABrGDrWICyItYQYnnnOwAoFQ5wxNsmwsliqfoYk82iLP2MlqX2HSMrUAmJwlP9T_auO3zjUBlfQE0yYrwaJdkd3mgJCRYNcKvHc4KO-lY61ymQVmyA=",
+     "relevance_score": 5.304779,
+     "technology_spend_usd": null,
+     "historical_headcount": null,
+     "cik_numbers": [],
+     "cage_codes": [],
+     "duns_numbers": [],
+     "num_li_locations": 1,
+     "location_name": "Strand",
+     "crunchbase_slug": null,
+     "primary_role": null,
+     "roles": null,
+     "short_description": null,
+     "long_description": null,
+     "is_subsidiary": null,
+     "parent": null,
+     "num_funding_rounds": null,
+     "funding_rounds": null,
+     "num_exits": null,
+     "investors": null,
+     "acquisitions": null,
+     "best_funding_round": null,
+     "funding_stage": null,
+     "alt_industries": [
+      "human resources",
+      "staffing & recruiting"
+     ],
+     "alt_keywords": [
+      "it jobs in south africa",
+      "it recruitment",
+      "it careers",
+      "it vacancies",
+      "recruiting",
+      "employment",
+      "advising & career services",
+      "enterprise software",
+      "software",
+      "information technology",
+      "human resources",
+      "staffing & recruiting",
+      "human resources services",
+      "job search",
+      "employment portal",
+      "job seekers",
+      "submit cv",
+      "job vacancies",
+      "employer recruitment",
+      "job posting",
+      "candidate matching",
+      "resume database",
+      "career opportunities",
+      "job categories",
+      "featured jobs",
+      "remote job listings",
+      "job alerts",
+      "temporary employment",
+      "full-time jobs",
+      "part-time jobs",
+      "contract work",
+      "job application",
+      "employment services",
+      "recruiter services",
+      "hr solutions",
+      "job advertising",
+      "job listings",
+      "employment trends",
+      "local job search",
+      "job filters",
+      "professional networking",
+      "industrial sectors",
+      "career development",
+      "interview tips",
+      "salary guide",
+      "resume upload",
+      "job market",
+      "skills assessment",
+      "job seeker resources",
+      "online job applications",
+      "interview preparation",
+      "job search strategy",
+      "workforce solutions",
+      "job trends",
+      "employment agencies",
+      "recruitment pricing",
+      "candidate dashboard",
+      "job seeker faq",
+      "employer dashboard",
+      "job advertising packages",
+      "recruitment marketing",
+      "job portal",
+      "online recruitment",
+      "employers",
+      "recruitment solutions",
+      "affordable job postings",
+      "user-friendly interface",
+      "permanent positions",
+      "contract jobs",
+      "remote work",
+      "it jobs",
+      "finance jobs",
+      "marketing jobs",
+      "engineering jobs",
+      "customer service roles",
+      "diverse job sectors",
+      "cape town",
+      "south africa",
+      "employment market",
+      "cost-effective recruitment",
+      "targeted advertising",
+      "job search efficiency",
+      "comprehensive job search",
+      "candidate sourcing",
+      "recruitment agencies",
+      "career services",
+      "user engagement",
+      "marketing strategies",
+      "social media recruitment",
+      "google adwords",
+      "customer demographics",
+      "pain points",
+      "value proposition",
+      "enterprises",
+      "computer software",
+      "information technology & services",
+      "b2b",
+      "marketing strategy",
+      "marketing & advertising",
+      "marketing"
+     ],
+     "alt_description": "CompuJobs is a locally based job site for Jobs in South Africa. The CompuJobs job portal is your all in one recruitment solution. Whether you are a candidate seeking a new job or a recruiter looking to hire staff in South Africa, we are here to help you achieve your objectives.See the latest job updates below or visit the website at www.compujobs.co.za.",
+     "employee_trends": null,
+     "logo_url": "https://api.descovo.com/v1/company-logo/ft_SJzSXC39JU_c.jpeg",
+     "similar_companies": [
+      {
+       "name": "Fruition Group Ireland",
+       "industries": [
+        "staffing & recruiting",
+        "human resources"
+       ],
+       "employee_count": 19,
+       "revenue": 9400000,
+       "logo_url": "https://api.descovo.com/v1/company-logo/ct_67e17bd0ccce050001fc2581.jpeg"
+      },
+      {
+       "name": "NextLink Group",
+       "industries": [
+        "information technology & services"
+       ],
+       "employee_count": 160,
+       "revenue": null,
+       "logo_url": "https://api.descovo.com/v1/company-logo/ct_67c8629c1db0180001642511.jpeg"
+      },
+      {
+       "name": "Spark Recruitment",
+       "industries": [
+        "information technology & services"
+       ],
+       "employee_count": 2,
+       "revenue": null,
+       "logo_url": "https://api.descovo.com/v1/company-logo/ct_67c96d80f7a3990001c098e2.jpeg"
+      },
+      {
+       "name": "Potentia",
+       "industries": [
+        "staffing & recruiting"
+       ],
+       "employee_count": 46,
+       "revenue": 153000,
+       "logo_url": "https://api.descovo.com/v1/company-logo/ct_67bb685212b1c10001bbd3f4.jpeg"
+      },
+      {
+       "name": "Kreischer & Partners IT Recruitment",
+       "industries": [
+        "information technology & services"
+       ],
+       "employee_count": 0,
+       "revenue": null,
+       "logo_url": "https://api.descovo.com/v1/company-logo/ct_66e754f58f50470001d751a6.jpeg"
+      }
+     ],
+     "full_funding_rounds": null,
+     "funding_round_stats": null,
+     "investment_stats": null,
+     "is_investor": null,
+     "investor_type": null,
+     "investor_categories": null,
+     "technologies_used": null,
+     "platforms": null
+    },
+    {
+     "linkedin_id": "-704257",
+     "accelerator_statuses": [],
+     "accelerators": null,
+     "blog_urls": [],
+     "custom_data": null,
+     "domains": [
+      "rporecruitment.us"
+     ],
+     "emails": [
+      "clients@rporecruitment.us"
+     ],
+     "phone_numbers": [
+      "14805466432"
+     ],
+     "employee_count_consensus": {
+      "gte": 24,
+      "lte": 24
+     },
+     "facebook_urls": [
+      "https://www.facebook.com/rpo-recruitment-102213745889189"
+     ],
+     "fortune_rankings": null,
+     "founded_on_consensus": "2012-01-01T00:00:00.000Z",
+     "github_usernames": [],
+     "instagram_handles": [],
+     "latest_funding_consensus": null,
+     "linkedin_slugs": [
+      "rpo-recruitment-int"
+     ],
+     "linkedin_primary_slug": "rpo-recruitment-int",
+     "li_org_id": "83163990",
+     "li_category": "C",
+     "li_job_posts_stats": null,
+     "li_description": "RPO is a Specialist Recruitment Agency that focuses on select market segments. Namely Engineering, Finance, Supply Chain, and Manufacturing.",
+     "li_follower_count": 179187,
+     "li_headline": "Sourcing skilled staff for over 12 years. Need us to source your talent, send us an email.",
+     "li_industries": [
+      {
+       "id": "synth-Staffing and Recruiting",
+       "name": "Staffing and Recruiting"
+      }
+     ],
+     "li_locations": null,
+     "li_specialties": [
+      "recruitment agency in cape town",
+      "recruitment agency in south africa",
+      "manufacturing recruitment agency",
+      "engineering jobs in south africa",
+      "engineering recruitment agency in south africa",
+      "finance jobs in south africa",
+      "finance recruitment agency in south africa",
+      "manufacturing recruitment agency in cape town",
+      "manufacturing recruitment agency in durban",
+      "manufacturing recruitment agency in johannesburg",
+      "recruitment agency in durban",
+      "recruitment agency in johannesburg\\",
+      "rpo service provider in cape town",
+      "rpo service provider in johannesburg",
+      "rpo service provider in south africa"
+     ],
+     "location_consensus": {
+      "street_address": "Cape Town",
+      "neighborhood": null,
+      "city": "Cape Town",
+      "state_name": "Western Cape",
+      "state_code": null,
+      "county": "City of Cape Town",
+      "postal_code": null,
+      "country_code": "ZAF",
+      "country_name": "South Africa",
+      "coordinates": {
+       "lat": -33.922497,
+       "lon": 18.420296
+      },
+      "timezone": "Africa/Johannesburg",
+      "full_address": "Cape Town, Western Cape, South Africa",
+      "formatted_address": "Cape Town, Western Cape, South Africa"
+     },
+     "locations_stats": {
+      "X-AFRICA": 1,
+      "X-BRICS": 1,
+      "X-EMEA": 1,
+      "X-G20": 1,
+      "X-SOUTHERN_AFRICA": 1,
+      "ZAF": 1
+     },
+     "market_cap_usd": null,
+     "naics_codes": [
+      "561311"
+     ],
+     "names": [
+      "rpo recruitment",
+      "RPO Recruitment - Executive Search & RPO Services."
+     ],
+     "preferred_name": "RPO Recruitment - Executive Search & RPO Services.",
+     "preferred_name_word_count": 6,
+     "revenue_estimate": {
+      "sources": [],
+      "fiscal_year": 2025,
+      "value_usd": {
+       "gte": 4581761,
+       "lte": 4581761
+      }
+     },
+     "standard_industries": [
+      "Business Services",
+      "Software"
+     ],
+     "status_consensus": "active",
+     "stock_info_consensus": null,
+     "tags": [],
+     "total_funding_consensus": null,
+     "twitter_handles": [],
+     "websites": [
+      "rporecruitment.us"
+     ],
+     "wellfound_slugs": [],
+     "youtube_urls": [],
+     "role_count_matches": null,
+     "num_matching_locations": null,
+     "linkedin_ids": [
+      "-5075766",
+      "-704257",
+      "83163990"
+     ],
+     "last_sort_key": "gAAAAABrGDrWfQMoG6mliWCdG2IQof_fv4OGphwg4mgi91SbFpy905-YVfCuP3_KTcvex0OhJpE0XMNcIckuk3Nki8i7jTAbJt8kJq22J1KAEUyHKJQ0I6k=",
+     "relevance_score": 5.253309,
+     "technology_spend_usd": null,
+     "historical_headcount": {
+      "latest_snapshot_date": "2026-01-01",
+      "snapshots": [
+       {
+        "date": "2023-01-01",
+        "employees": 9
+       },
+       {
+        "date": "2023-02-01",
+        "employees": 10
+       },
+       {
+        "date": "2023-03-01",
+        "employees": 10
+       },
+       {
+        "date": "2023-04-01",
+        "employees": 10
+       },
+       {
+        "date": "2023-05-01",
+        "employees": 9
+       },
+       {
+        "date": "2023-06-01",
+        "employees": 9
+       },
+       {
+        "date": "2023-07-01",
+        "employees": 8
+       },
+       {
+        "date": "2023-08-01",
+        "employees": 8
+       },
+       {
+        "date": "2023-09-01",
+        "employees": 8
+       },
+       {
+        "date": "2023-10-01",
+        "employees": 8
+       },
+       {
+        "date": "2023-11-01",
+        "employees": 8
+       },
+       {
+        "date": "2023-12-01",
+        "employees": 8
+       },
+       {
+        "date": "2024-01-01",
+        "employees": 9
+       },
+       {
+        "date": "2024-02-01",
+        "employees": 9
+       },
+       {
+        "date": "2024-03-01",
+        "employees": 9
+       },
+       {
+        "date": "2024-04-01",
+        "employees": 9
+       },
+       {
+        "date": "2024-05-01",
+        "employees": 9
+       },
+       {
+        "date": "2024-06-01",
+        "employees": 9
+       },
+       {
+        "date": "2024-07-01",
+        "employees": 9
+       },
+       {
+        "date": "2024-08-01",
+        "employees": 9
+       },
+       {
+        "date": "2024-09-01",
+        "employees": 10
+       },
+       {
+        "date": "2024-10-01",
+        "employees": 10
+       },
+       {
+        "date": "2024-11-01",
+        "employees": 10
+       },
+       {
+        "date": "2024-12-01",
+        "employees": 10
+       },
+       {
+        "date": "2025-01-01",
+        "employees": 11
+       },
+       {
+        "date": "2025-02-01",
+        "employees": 10
+       },
+       {
+        "date": "2025-03-01",
+        "employees": 10
+       },
+       {
+        "date": "2025-04-01",
+        "employees": 10
+       },
+       {
+        "date": "2025-05-01",
+        "employees": 10
+       },
+       {
+        "date": "2025-06-01",
+        "employees": 10
+       },
+       {
+        "date": "2025-07-01",
+        "employees": 10
+       },
+       {
+        "date": "2025-08-01",
+        "employees": 10
+       },
+       {
+        "date": "2025-09-01",
+        "employees": 10
+       },
+       {
+        "date": "2025-10-01",
+        "employees": 9
+       },
+       {
+        "date": "2025-11-01",
+        "employees": 9
+       },
+       {
+        "date": "2025-12-01",
+        "employees": 9
+       },
+       {
+        "date": "2026-01-01",
+        "employees": 9
+       }
+      ],
+      "growth": {
+       "1m": {
+        "percent": 0,
+        "quantity": 0
+       },
+       "2m": {
+        "percent": 0,
+        "quantity": 0
+       },
+       "3m": {
+        "percent": 0,
+        "quantity": 0
+       },
+       "6m": {
+        "percent": -0.1,
+        "quantity": -1
+       },
+       "12m": {
+        "percent": -0.18182,
+        "quantity": -2
+       },
+       "18m": {
+        "percent": 0,
+        "quantity": 0
+       },
+       "24m": {
+        "percent": 0,
+        "quantity": 0
+       },
+       "36m": {
+        "percent": 0,
+        "quantity": 0
+       }
+      }
+     },
+     "cik_numbers": [],
+     "cage_codes": [],
+     "duns_numbers": [],
+     "num_li_locations": 1,
+     "location_name": "Cape Town",
+     "crunchbase_slug": "rpo-recruitment-cc24",
+     "primary_role": "company",
+     "roles": [
+      "company"
+     ],
+     "short_description": "RPO Recruitment provides talent acquisition, recruitment sourcing, and workforce support services.",
+     "long_description": "RPO Recruitment provides recruitment and workforce services to employers and connects job seekers with employment opportunities. Its services include talent acquisition, candidate sourcing, application response management, and international recruitment. The company also offers employer-of-record services, strategic talent support, and outplacement programs. Its recruitment work covers areas including engineering, finance, supply chain, and manufacturing.",
+     "is_subsidiary": false,
+     "parent": null,
+     "num_funding_rounds": null,
+     "funding_rounds": null,
+     "num_exits": null,
+     "investors": null,
+     "acquisitions": null,
+     "best_funding_round": null,
+     "funding_stage": "no_funding_yet",
+     "alt_industries": [
+      "staffing & recruiting"
+     ],
+     "alt_keywords": [
+      "rpo service provider in south africa",
+      "recruitment agency in south africa",
+      "engineering recruitment agency in south africa",
+      "finance recruitment agency in south africa",
+      "recruitment agency in johannesburg",
+      "recruitment agency in cape town",
+      "recruitment agency in durban",
+      "engineering jobs in south africa",
+      "finance jobs in south africa",
+      "rpo service provider in johannesburg",
+      "rpo service provider in cape town",
+      "manufacturing recruitment agency",
+      "manufacturing recruitment agency in johannesburg",
+      "manufacturing recruitment agency in cape town",
+      "manufacturing recruitment agency in durban",
+      "staffing & recruiting",
+      "specialized recruitment",
+      "engineering recruitment",
+      "finance recruitment",
+      "supply chain recruitment",
+      "manufacturing recruitment",
+      "talent acquisition",
+      "candidate sourcing",
+      "recruitment process outsourcing",
+      "executive search",
+      "workforce solutions",
+      "industry expertise",
+      "candidate network",
+      "recruitment analytics",
+      "employer branding",
+      "diversity & inclusion",
+      "north america recruitment",
+      "strategic hiring",
+      "hard-to-fill roles",
+      "recruitment efficiency",
+      "flexible recruitment solutions",
+      "client partnerships",
+      "recruitment technology",
+      "skilled professionals",
+      "recruitment services",
+      "market segments",
+      "recruitment strategies",
+      "customer demographics",
+      "seasonal hiring",
+      "project rpo",
+      "end-to-end rpo",
+      "selective rpo"
+     ],
+     "alt_description": null,
+     "employee_trends": null,
+     "logo_url": "https://api.descovo.com/v1/company-logo/ft_436b423e736bcfa7c7f9f7a9ff8e4c8a.jpeg",
+     "similar_companies": null,
+     "full_funding_rounds": null,
+     "funding_round_stats": null,
+     "investment_stats": null,
+     "is_investor": false,
+     "investor_type": null,
+     "investor_categories": null,
+     "technologies_used": null,
+     "platforms": null
+    },
+    {
+     "linkedin_id": "14559736",
+     "accelerator_statuses": [],
+     "accelerators": null,
+     "blog_urls": [],
+     "custom_data": null,
+     "domains": [
+      "gocareers.co.za"
+     ],
+     "emails": [],
+     "phone_numbers": [],
+     "employee_count_consensus": {
+      "gte": 14,
+      "lte": 14
+     },
+     "facebook_urls": [
+      "https://facebook.com/gocareerssa"
+     ],
+     "fortune_rankings": null,
+     "founded_on_consensus": "2018-01-01T00:00:00.000Z",
+     "github_usernames": [],
+     "instagram_handles": [
+      "gocareersofficial"
+     ],
+     "latest_funding_consensus": null,
+     "linkedin_slugs": [
+      "gocareers"
+     ],
+     "linkedin_primary_slug": "gocareers",
+     "li_org_id": "14559736",
+     "li_category": "C",
+     "li_job_posts_stats": null,
+     "li_description": "Plain-English guides on how to apply for SA Youth, government programmes, learnerships, and major South African employers. Updated regularly.",
+     "li_follower_count": 165822,
+     "li_headline": "Find Out The Best Career Opportunities in South Africa.",
+     "li_industries": [
+      {
+       "id": "synth-Information Services",
+       "name": "Information Services"
+      }
+     ],
+     "li_locations": null,
+     "li_specialties": [
+      "Apprenticeships",
+      "Jobs",
+      "Internships",
+      "Bursaries",
+      "Learnerships",
+      "Graduate Programmes"
+     ],
+     "location_consensus": {
+      "street_address": "Gqeberha",
+      "neighborhood": null,
+      "city": "Gqeberha",
+      "state_name": "Eastern Cape",
+      "state_code": null,
+      "county": "Nelson Mandela Bay",
+      "postal_code": null,
+      "country_code": "ZAF",
+      "country_name": "South Africa",
+      "coordinates": {
+       "lat": -33.918,
+       "lon": 25.5701
+      },
+      "timezone": "Africa/Johannesburg",
+      "full_address": "Gqeberha, Eastern Cape, South Africa",
+      "formatted_address": "Gqeberha, Eastern Cape, South Africa"
+     },
+     "locations_stats": {
+      "X-AFRICA": 1,
+      "X-BRICS": 1,
+      "X-EMEA": 1,
+      "X-G20": 1,
+      "X-SOUTHERN_AFRICA": 1,
+      "ZAF": 1
+     },
+     "market_cap_usd": null,
+     "naics_codes": [
+      "561311",
+      "519290"
+     ],
+     "names": [
+      "GoCareers"
+     ],
+     "preferred_name": "GoCareers",
+     "preferred_name_word_count": 1,
+     "revenue_estimate": {
+      "sources": [],
+      "fiscal_year": 2025,
+      "value_usd": {
+       "gte": 500000,
+       "lte": 999999
+      }
+     },
+     "standard_industries": [
+      "Information Technology"
+     ],
+     "status_consensus": "active",
+     "stock_info_consensus": null,
+     "tags": [],
+     "total_funding_consensus": null,
+     "twitter_handles": [
+      "gocareerssa"
+     ],
+     "websites": [
+      "gocareers.co.za"
+     ],
+     "wellfound_slugs": [],
+     "youtube_urls": [],
+     "role_count_matches": null,
+     "num_matching_locations": null,
+     "linkedin_ids": [
+      "14559736"
+     ],
+     "last_sort_key": "gAAAAABrGDrWAGoIQAQMppdz4EQvAgqPwa-B3ll_9n0KlNNoC7Iz1Hhp5glJjsVn2J028n4TKP9Kt8ltIEd3aHm_LYGCo4obUpvL9kAmEfeGdRLTYoN88CU=",
+     "relevance_score": 5.2196445,
+     "technology_spend_usd": 48,
+     "historical_headcount": {
+      "latest_snapshot_date": "2025-07-01",
+      "snapshots": [
+       {
+        "date": "2021-01-01",
+        "employees": 1
+       },
+       {
+        "date": "2023-05-01",
+        "employees": 0
+       },
+       {
+        "date": "2025-07-01",
+        "employees": 1
+       }
+      ],
+      "growth": {
+       "1m": {
+        "percent": 0,
+        "quantity": 0
+       },
+       "2m": {
+        "percent": 0,
+        "quantity": 0
+       },
+       "3m": {
+        "percent": 0,
+        "quantity": 0
+       },
+       "6m": {
+        "percent": 0,
+        "quantity": 0
+       },
+       "12m": {
+        "percent": 0,
+        "quantity": 0
+       },
+       "18m": {
+        "percent": 1,
+        "quantity": 1
+       },
+       "24m": {
+        "percent": 1,
+        "quantity": 1
+       },
+       "36m": {
+        "percent": 1,
+        "quantity": 1
+       }
+      }
+     },
+     "cik_numbers": [],
+     "cage_codes": [],
+     "duns_numbers": [],
+     "num_li_locations": 9,
+     "location_name": "Gqeberha",
+     "crunchbase_slug": null,
+     "primary_role": null,
+     "roles": null,
+     "short_description": null,
+     "long_description": null,
+     "is_subsidiary": null,
+     "parent": null,
+     "num_funding_rounds": null,
+     "funding_rounds": null,
+     "num_exits": null,
+     "investors": null,
+     "acquisitions": null,
+     "best_funding_round": null,
+     "funding_stage": null,
+     "alt_industries": [
+      "information services"
+     ],
+     "alt_keywords": [
+      "internships",
+      "apprenticeships",
+      "bursaries",
+      "graduate programmes",
+      "learnerships",
+      "jobs",
+      "information services",
+      "job opportunities",
+      "skills development",
+      "career portal",
+      "young professionals",
+      "entry level jobs",
+      "career advice",
+      "training programmes",
+      "national qualifications framework",
+      "international scholarships",
+      "work-based learning",
+      "career options",
+      "job listings",
+      "company directories",
+      "student programs",
+      "resume building",
+      "graduate schemes",
+      "employment guidance",
+      "job search",
+      "career coaching",
+      "financial aid",
+      "technical training",
+      "vocational education",
+      "placement services",
+      "industry experience",
+      "job applications",
+      "full-time employment",
+      "career advancement",
+      "certificate programs",
+      "educational funding",
+      "professional development",
+      "career networking",
+      "job market insights",
+      "personal development",
+      "job readiness",
+      "temporary positions",
+      "working experience",
+      "youth employment",
+      "career resources",
+      "talent acquisition",
+      "salary negotiation",
+      "community engagement",
+      "work experience",
+      "government internships",
+      "field training",
+      "career guidance",
+      "graduate programs",
+      "interview preparation",
+      "career development",
+      "students",
+      "recent graduates",
+      "job seekers",
+      "employment resources",
+      "south africa",
+      "job market",
+      "entry-level positions",
+      "diverse industries",
+      "digital engagement",
+      "employer recruitment",
+      "job security",
+      "skill enhancement",
+      "job search platform",
+      "competitive landscape",
+      "professional growth",
+      "workforce development",
+      "information technology & services",
+      "professional training & coaching"
+     ],
+     "alt_description": null,
+     "employee_trends": null,
+     "logo_url": "https://api.descovo.com/v1/company-logo/ft_3c696b5ecfec144d95b1ce39d6b07e38.jpeg",
+     "similar_companies": null,
+     "full_funding_rounds": null,
+     "funding_round_stats": null,
+     "investment_stats": null,
+     "is_investor": null,
+     "investor_type": null,
+     "investor_categories": null,
+     "technologies_used": [
+      {
+       "name": "whatsapp"
+      },
+      {
+       "name": "pinterest"
+      },
+      {
+       "name": "akamai"
+      },
+      {
+       "name": "akamai_dns"
+      },
+      {
+       "name": "amazon_cloudfront"
+      },
+      {
+       "name": "amazon_cognito"
+      },
+      {
+       "name": "amazon_route_53"
+      },
+      {
+       "name": "azure_edge"
+      },
+      {
+       "name": "cloudflare_insights"
+      },
+      {
+       "name": "cloudflare_rocket_loader"
+      },
+      {
+       "name": "cloudflare_web_analytics"
+      },
+      {
+       "name": "drupal"
+      },
+      {
+       "name": "facebook_conversion_tracking"
+      },
+      {
+       "name": "facebook_signal"
+      },
+      {
+       "name": "flodesk"
+      },
+      {
+       "name": "godaddy_website_builder"
+      },
+      {
+       "name": "google_conversion_linker"
+      },
+      {
+       "name": "google_registrar"
+      },
+      {
+       "name": "google_search_appliance"
+      },
+      {
+       "name": "highlevel"
+      },
+      {
+       "name": "hubspot"
+      },
+      {
+       "name": "leaseweb"
+      },
+      {
+       "name": "linkedin_insights"
+      },
+      {
+       "name": "maestro"
+      },
+      {
+       "name": "mailerlite"
+      },
+      {
+       "name": "microsoft_azure"
+      },
+      {
+       "name": "microsoft_azure_verified_cdn"
+      },
+      {
+       "name": "new_relic"
+      },
+      {
+       "name": "omnisend"
+      },
+      {
+       "name": "perplexity"
+      },
+      {
+       "name": "pinterest_conversion_tracking"
+      },
+      {
+       "name": "pinterest_domain_verify"
+      },
+      {
+       "name": "proton"
+      },
+      {
+       "name": "protonmail"
+      },
+      {
+       "name": "python"
+      },
+      {
+       "name": "sentry"
+      },
+      {
+       "name": "shopify_hosted"
+      },
+      {
+       "name": "shopify_pay"
+      },
+      {
+       "name": "soundcloud"
+      },
+      {
+       "name": "spotify_link"
+      },
+      {
+       "name": "supabase"
+      },
+      {
+       "name": "tailwind_css"
+      },
+      {
+       "name": "trustratings"
+      },
+      {
+       "name": "twitter_ads"
+      },
+      {
+       "name": "twitter_analytics"
+      },
+      {
+       "name": "venmo"
+      },
+      {
+       "name": "vimeo"
+      },
+      {
+       "name": "visa"
+      },
+      {
+       "name": "vite"
+      },
+      {
+       "name": "webpack"
+      },
+      {
+       "name": "weebly"
+      },
+      {
+       "name": "wix_bookings"
+      },
+      {
+       "name": "zoho_mail"
+      },
+      {
+       "name": "zoom_video_conferencing"
+      }
+     ],
+     "platforms": {
+      "ecommerce": null,
+      "cms": null,
+      "crm": null,
+      "marketing": null,
+      "payment": null
+     }
+    },
+    {
+     "linkedin_id": "5144647",
+     "accelerator_statuses": [],
+     "accelerators": null,
+     "blog_urls": [],
+     "custom_data": null,
+     "domains": [
+      "therecruitmentpeople.co.za"
+     ],
+     "emails": [],
+     "phone_numbers": [],
+     "employee_count_consensus": {
+      "gte": 14,
+      "lte": 14
+     },
+     "facebook_urls": [],
+     "fortune_rankings": null,
+     "founded_on_consensus": "2014-01-01T00:00:00.000Z",
+     "github_usernames": [],
+     "instagram_handles": [],
+     "latest_funding_consensus": null,
+     "linkedin_slugs": [
+      "the-recruitment-people"
+     ],
+     "linkedin_primary_slug": "the-recruitment-people",
+     "li_org_id": "5144647",
+     "li_category": "C",
+     "li_job_posts_stats": null,
+     "li_description": "The Recruitment People is a financial recruitment agency based in Centurion, South Africa. Since 2014, we have been committed to proactively identifying top talent within the market, shortening delivery time frames, and building an extensive network of candidates through direct and indirect sourcing channels. With a dedicated team of experienced professionals, we specialize in placing financial experts across various industries. Our client-centric approach, combined with our deep industry knowledge, allows us to consistently deliver exceptional recruitment solutions to our valued clients.",
+     "li_follower_count": 138697,
+     "li_headline": "Celebrating over 10 years of placing financial pro's across SA!",
+     "li_industries": [
+      {
+       "id": "synth-Staffing and Recruiting",
+       "name": "Staffing and Recruiting"
+      }
+     ],
+     "li_locations": null,
+     "li_specialties": [
+      "Financial Recruitment",
+      "Background Checks",
+      "Reference Checks",
+      "Direct and Indirect Sourcing"
+     ],
+     "location_consensus": {
+      "street_address": null,
+      "neighborhood": "Highveld",
+      "city": null,
+      "state_name": "Gauteng",
+      "state_code": null,
+      "county": "City of Tshwane",
+      "postal_code": null,
+      "country_code": "ZAF",
+      "country_name": "South Africa",
+      "coordinates": {
+       "lat": -26.205,
+       "lon": 28.049722
+      },
+      "timezone": null,
+      "full_address": "Gauteng, South Africa",
+      "formatted_address": "Gauteng, South Africa"
+     },
+     "locations_stats": {
+      "X-AFRICA": 1,
+      "X-BRICS": 1,
+      "X-EMEA": 1,
+      "X-G20": 1,
+      "X-SOUTHERN_AFRICA": 1,
+      "ZAF": 1
+     },
+     "market_cap_usd": null,
+     "naics_codes": [
+      "561311"
+     ],
+     "names": [
+      "The Recruitment People"
+     ],
+     "preferred_name": "The Recruitment People",
+     "preferred_name_word_count": 3,
+     "revenue_estimate": {
+      "sources": [],
+      "fiscal_year": 2025,
+      "value_usd": {
+       "gte": 2119480,
+       "lte": 2119480
+      }
+     },
+     "standard_industries": [
+      "Business Services"
+     ],
+     "status_consensus": "active",
+     "stock_info_consensus": null,
+     "tags": [],
+     "total_funding_consensus": null,
+     "twitter_handles": [],
+     "websites": [
+      "therecruitmentpeople.co.za"
+     ],
+     "wellfound_slugs": [],
+     "youtube_urls": [],
+     "role_count_matches": null,
+     "num_matching_locations": null,
+     "linkedin_ids": [
+      "5144647"
+     ],
+     "last_sort_key": "gAAAAABrGDrWZUnfa2UzF8BVEhG8WzYxIRL8-8ZYUt15wxQL7YQ6sXNN4-dKX7CsvxKxC4AF-xM6R-KvCw8rAxI3SOKvdT36TUulmbC_MyTMzElg86PujkA=",
+     "relevance_score": 5.1420703,
+     "technology_spend_usd": null,
+     "historical_headcount": {
+      "latest_snapshot_date": "2025-09-01",
+      "snapshots": [
+       {
+        "date": "2020-03-01",
+        "employees": 8
+       },
+       {
+        "date": "2020-04-01",
+        "employees": 9
+       },
+       {
+        "date": "2020-10-01",
+        "employees": 10
+       },
+       {
+        "date": "2020-11-01",
+        "employees": 8
+       },
+       {
+        "date": "2020-12-01",
+        "employees": 9
+       },
+       {
+        "date": "2021-01-01",
+        "employees": 8
+       },
+       {
+        "date": "2021-04-01",
+        "employees": 9
+       },
+       {
+        "date": "2021-05-01",
+        "employees": 10
+       },
+       {
+        "date": "2021-06-01",
+        "employees": 10
+       },
+       {
+        "date": "2021-11-01",
+        "employees": 11
+       },
+       {
+        "date": "2022-01-01",
+        "employees": 13
+       },
+       {
+        "date": "2022-02-01",
+        "employees": 13
+       },
+       {
+        "date": "2022-05-01",
+        "employees": 14
+       },
+       {
+        "date": "2022-06-01",
+        "employees": 15
+       },
+       {
+        "date": "2022-08-01",
+        "employees": 14
+       },
+       {
+        "date": "2022-09-01",
+        "employees": 14
+       },
+       {
+        "date": "2023-01-01",
+        "employees": 15
+       },
+       {
+        "date": "2023-02-01",
+        "employees": 15
+       },
+       {
+        "date": "2023-03-01",
+        "employees": 14
+       },
+       {
+        "date": "2023-05-01",
+        "employees": 14
+       },
+       {
+        "date": "2023-06-01",
+        "employees": 13
+       },
+       {
+        "date": "2023-08-01",
+        "employees": 12
+       },
+       {
+        "date": "2023-10-01",
+        "employees": 12
+       },
+       {
+        "date": "2023-11-01",
+        "employees": 13
+       },
+       {
+        "date": "2024-01-01",
+        "employees": 10
+       },
+       {
+        "date": "2024-02-01",
+        "employees": 12
+       },
+       {
+        "date": "2024-03-01",
+        "employees": 12
+       },
+       {
+        "date": "2024-06-01",
+        "employees": 12
+       },
+       {
+        "date": "2024-08-01",
+        "employees": 13
+       },
+       {
+        "date": "2024-10-01",
+        "employees": 14
+       },
+       {
+        "date": "2025-01-01",
+        "employees": 16
+       },
+       {
+        "date": "2025-02-01",
+        "employees": 16
+       },
+       {
+        "date": "2025-03-01",
+        "employees": 15
+       },
+       {
+        "date": "2025-04-01",
+        "employees": 13
+       },
+       {
+        "date": "2025-07-01",
+        "employees": 12
+       },
+       {
+        "date": "2025-08-01",
+        "employees": 11
+       },
+       {
+        "date": "2025-09-01",
+        "employees": 12
+       }
+      ],
+      "growth": {
+       "1m": {
+        "percent": 0.09091,
+        "quantity": 1
+       },
+       "2m": {
+        "percent": 0,
+        "quantity": 0
+       },
+       "3m": {
+        "percent": 0,
+        "quantity": 0
+       },
+       "6m": {
+        "percent": -0.2,
+        "quantity": -3
+       },
+       "12m": {
+        "percent": -0.14286,
+        "quantity": -2
+       },
+       "18m": {
+        "percent": 0,
+        "quantity": 0
+       },
+       "24m": {
+        "percent": 0,
+        "quantity": 0
+       },
+       "36m": {
+        "percent": -0.14286,
+        "quantity": -2
+       }
+      }
+     },
+     "cik_numbers": [],
+     "cage_codes": [],
+     "duns_numbers": [],
+     "num_li_locations": 1,
+     "location_name": "Highveld Techno Park, Centurion, Gauteng",
+     "crunchbase_slug": null,
+     "primary_role": null,
+     "roles": null,
+     "short_description": null,
+     "long_description": null,
+     "is_subsidiary": null,
+     "parent": null,
+     "num_funding_rounds": null,
+     "funding_rounds": null,
+     "num_exits": null,
+     "investors": null,
+     "acquisitions": null,
+     "best_funding_round": null,
+     "funding_stage": null,
+     "alt_industries": [
+      "staffing & recruiting"
+     ],
+     "alt_keywords": [
+      "financial recruitment",
+      "reference checks",
+      "direct & indirect sourcing",
+      "background checks",
+      "staffing & recruiting",
+      "recruitment",
+      "job placement",
+      "candidate sourcing",
+      "job vacancies",
+      "interview preparation",
+      "client requirements",
+      "talent acquisition",
+      "career coaching",
+      "professional recruitment",
+      "job specification",
+      "human resources",
+      "employment services",
+      "internal auditing",
+      "financial analysis",
+      "tax accounting",
+      "management accounting",
+      "skills assessment",
+      "job matching",
+      "candidate screening",
+      "contact recruitment agency",
+      "resume submission",
+      "career development",
+      "job market insights",
+      "industry expertise",
+      "job transition support",
+      "administrative support",
+      "candidate follow-up",
+      "client communication",
+      "recruitment process",
+      "personalized recruitment",
+      "employee retention",
+      "interview feedback",
+      "placement services",
+      "client satisfaction",
+      "professional networking",
+      "job opportunities",
+      "specialist recruiters",
+      "recruitment strategies",
+      "diversity in hiring",
+      "business consultancy",
+      "job hunting assistance",
+      "feedback mechanisms",
+      "customized solutions",
+      "client testimonials",
+      "job application process",
+      "career advancement",
+      "client-centric approach",
+      "personalized service",
+      "finance professionals",
+      "accountants",
+      "financial analysts",
+      "cfos",
+      "proactive recruitment",
+      "diverse talent pool",
+      "south africa",
+      "financial services",
+      "manufacturing",
+      "pharmaceutical",
+      "retail",
+      "construction",
+      "electronic solutions",
+      "industry specialization",
+      "long-term partnerships",
+      "candidate support",
+      "efficiency",
+      "professionalism",
+      "tailored solutions",
+      "recruitment agency",
+      "centurion",
+      "gauteng",
+      "professional training & coaching",
+      "business consulting",
+      "b2b",
+      "consulting",
+      "management consulting",
+      "mechanical or industrial engineering",
+      "medical"
+     ],
+     "alt_description": "The Recruitment People is a financial recruitment agency based in Centurion, South Africa. Since 2014, we have been committed to proactively identifying top talent within the market, shortening delivery time frames, and building an extensive network of candidates through direct and indirect sourcing channels. With a dedicated team of experienced professionals, we specialize in placing financial experts across various industries. Our client-centric approach, combined with our deep industry knowledge, allows us to consistently deliver exceptional recruitment solutions to our valued clients.",
+     "employee_trends": null,
+     "logo_url": "https://api.descovo.com/v1/company-logo/ft_3a39d9a1af5c8aaf14839ab6b09d7d75.jpeg",
+     "similar_companies": [
+      {
+       "name": "Hudson Paradise, LLC",
+       "industries": [
+        "staffing & recruiting"
+       ],
+       "employee_count": 1,
+       "revenue": 584000,
+       "logo_url": "https://api.descovo.com/v1/company-logo/ct_6612b6eccd4eaa0007da0811.jpeg"
+      },
+      {
+       "name": "Platinum Recruiting",
+       "industries": [
+        "staffing & recruiting"
+       ],
+       "employee_count": 20,
+       "revenue": 35000000,
+       "logo_url": "https://api.descovo.com/v1/company-logo/ct_67c0af6ce103d500013b9cb5.jpeg"
+      }
+     ],
+     "full_funding_rounds": null,
+     "funding_round_stats": null,
+     "investment_stats": null,
+     "is_investor": null,
+     "investor_type": null,
+     "investor_categories": null,
+     "technologies_used": null,
+     "platforms": null
+    },
+    {
+     "linkedin_id": "2504512",
+     "accelerator_statuses": [],
+     "accelerators": null,
+     "blog_urls": [],
+     "custom_data": null,
+     "domains": [
+      "kontak.co.za"
+     ],
+     "emails": [
+      "placements@kontak.co.za"
+     ],
+     "phone_numbers": [
+      "0114313542"
+     ],
+     "employee_count_consensus": {
+      "gte": 34,
+      "lte": 34
+     },
+     "facebook_urls": [
+      "https://www.facebook.com/kontakrecruitment",
+      "www.facebook.com/kontakrecruitment"
+     ],
+     "fortune_rankings": null,
+     "founded_on_consensus": "2009-01-01T00:00:00.000Z",
+     "github_usernames": [],
+     "instagram_handles": [],
+     "latest_funding_consensus": null,
+     "linkedin_slugs": [
+      "kontak-recruitment"
+     ],
+     "linkedin_primary_slug": "kontak-recruitment",
+     "li_org_id": "2504512",
+     "li_category": "C",
+     "li_job_posts_stats": null,
+     "li_description": "Kontak Recruitment is a leading generalist recruitment agency based in Johannesburg. They assist employers by sourcing suitable candidates for temporary, contract, and permanent vacancies.",
+     "li_follower_count": 123461,
+     "li_headline": "Recruitment Agency Johannesburg\nhttps://www.kontak.co.za/",
+     "li_industries": [
+      {
+       "id": "synth-Staffing and Recruiting",
+       "name": "Staffing and Recruiting"
+      }
+     ],
+     "li_locations": null,
+     "li_specialties": [
+      "Professional & Business Services (Consulting, Legal, HR)"
+     ],
+     "location_consensus": {
+      "street_address": "Randburg",
+      "neighborhood": null,
+      "city": "Randburg",
+      "state_name": "Gauteng",
+      "state_code": null,
+      "county": "Johannesburg",
+      "postal_code": null,
+      "country_code": "ZAF",
+      "country_name": "South Africa",
+      "coordinates": {
+       "lat": -26.205,
+       "lon": 28.049722
+      },
+      "timezone": "Africa/Johannesburg",
+      "full_address": "Randburg, Gauteng, South Africa",
+      "formatted_address": "Randburg, Gauteng, South Africa"
+     },
+     "locations_stats": {
+      "X-AFRICA": 1,
+      "X-BRICS": 1,
+      "X-EMEA": 1,
+      "X-G20": 1,
+      "X-SOUTHERN_AFRICA": 1,
+      "ZAF": 1
+     },
+     "market_cap_usd": null,
+     "naics_codes": [
+      "561311"
+     ],
+     "names": [
+      "Kontak Recruitment"
+     ],
+     "preferred_name": "Kontak Recruitment",
+     "preferred_name_word_count": 2,
+     "revenue_estimate": {
+      "sources": [
+       "https://prospeo.io/c/kontak-recruitment-revenue"
+      ],
+      "fiscal_year": 2025,
+      "value_usd": {
+       "gte": 2566650,
+       "lte": 2566650
+      }
+     },
+     "standard_industries": [
+      "Business Services",
+      "Logistics",
+      "Marketing & Advertising"
+     ],
+     "status_consensus": "active",
+     "stock_info_consensus": null,
+     "tags": [],
+     "total_funding_consensus": null,
+     "twitter_handles": [
+      "kontak1"
+     ],
+     "websites": [
+      "kontak.co.za"
+     ],
+     "wellfound_slugs": [],
+     "youtube_urls": [],
+     "role_count_matches": null,
+     "num_matching_locations": null,
+     "linkedin_ids": [
+      "2504512"
+     ],
+     "last_sort_key": "gAAAAABrGDrW2aJMeb_uShinF_SRZJ93ZdcsrVGT-CO8r0y6mIQ-iy8ugJO6b7bWhW2wux28qLQn8xdyYWdaSgwbgnr3EPsW0WkPfbjbusXmnC7a76ql2cI=",
+     "relevance_score": 5.091533,
+     "technology_spend_usd": null,
+     "historical_headcount": {
+      "latest_snapshot_date": "2025-06-01",
+      "snapshots": [
+       {
+        "date": "2009-01-01",
+        "employees": 1
+       },
+       {
+        "date": "2012-01-01",
+        "employees": 0
+       },
+       {
+        "date": "2017-01-01",
+        "employees": 1
+       },
+       {
+        "date": "2019-09-01",
+        "employees": 2
+       },
+       {
+        "date": "2020-03-01",
+        "employees": 3
+       },
+       {
+        "date": "2020-06-01",
+        "employees": 4
+       },
+       {
+        "date": "2020-08-01",
+        "employees": 5
+       },
+       {
+        "date": "2020-12-01",
+        "employees": 6
+       },
+       {
+        "date": "2021-03-01",
+        "employees": 7
+       },
+       {
+        "date": "2021-04-01",
+        "employees": 8
+       },
+       {
+        "date": "2021-06-01",
+        "employees": 7
+       },
+       {
+        "date": "2021-09-01",
+        "employees": 7
+       },
+       {
+        "date": "2021-10-01",
+        "employees": 8
+       },
+       {
+        "date": "2022-01-01",
+        "employees": 9
+       },
+       {
+        "date": "2022-04-01",
+        "employees": 10
+       },
+       {
+        "date": "2022-06-01",
+        "employees": 11
+       },
+       {
+        "date": "2022-10-01",
+        "employees": 12
+       },
+       {
+        "date": "2023-02-01",
+        "employees": 10
+       },
+       {
+        "date": "2023-08-01",
+        "employees": 10
+       },
+       {
+        "date": "2023-10-01",
+        "employees": 11
+       },
+       {
+        "date": "2024-01-01",
+        "employees": 12
+       },
+       {
+        "date": "2024-07-01",
+        "employees": 12
+       },
+       {
+        "date": "2025-06-01",
+        "employees": 9
+       }
+      ],
+      "growth": {
+       "1m": {
+        "percent": 0,
+        "quantity": 0
+       },
+       "2m": {
+        "percent": 0,
+        "quantity": 0
+       },
+       "3m": {
+        "percent": 0,
+        "quantity": 0
+       },
+       "6m": {
+        "percent": -0.25,
+        "quantity": -3
+       },
+       "12m": {
+        "percent": -0.25,
+        "quantity": -3
+       },
+       "18m": {
+        "percent": -0.25,
+        "quantity": -3
+       },
+       "24m": {
+        "percent": -0.1,
+        "quantity": -1
+       },
+       "36m": {
+        "percent": -0.18182,
+        "quantity": -2
+       }
+      }
+     },
+     "cik_numbers": [],
+     "cage_codes": [],
+     "duns_numbers": [],
+     "num_li_locations": 1,
+     "location_name": "Randburg",
+     "crunchbase_slug": "kontak-recruitment",
+     "primary_role": "company",
+     "roles": [
+      "company"
+     ],
+     "short_description": "Kontak Recruitment is a leading Generalist Recruitment Agency based in Johannesburg",
+     "long_description": "Kontak Recruitment is a leading Generalist Recruitment Agency based in Johannesburg assisting employers with sourcing of the best suitable candidate for their available vacancies. Our recruitment agency can assist with your recruitment requirements for temporary, contract and permanent positions",
+     "is_subsidiary": false,
+     "parent": null,
+     "num_funding_rounds": null,
+     "funding_rounds": null,
+     "num_exits": null,
+     "investors": null,
+     "acquisitions": null,
+     "best_funding_round": null,
+     "funding_stage": "no_funding_yet",
+     "alt_industries": [
+      "staffing & recruiting",
+      "human resources"
+     ],
+     "alt_keywords": [
+      "financial & payroll",
+      "medical",
+      "sales & marketing",
+      "human resources",
+      "staffing & recruiting",
+      "recruitment agency",
+      "hiring staff",
+      "job seekers",
+      "talent acquisition",
+      "staffing solutions",
+      "executive search",
+      "employment agency",
+      "contract staffing",
+      "permanent placement",
+      "headhunting services",
+      "job portals",
+      "candidate screening",
+      "cv writing services",
+      "job market news",
+      "staff retention",
+      "employment sectors",
+      "background checks",
+      "job interview preparation",
+      "entry-level positions",
+      "human resources recruitment",
+      "digital marketing recruitment",
+      "it recruitment",
+      "sales & marketing recruitment",
+      "admin recruitment",
+      "accounting & finance recruitment",
+      "medical recruitment",
+      "hospitality recruitment",
+      "graduate recruitment",
+      "recruitment strategy",
+      "job listings",
+      "applicant tracking system",
+      "customer service staffing",
+      "remote work recruitment",
+      "temporary staffing",
+      "personalized staffing solutions",
+      "niche recruitment",
+      "headhunter services",
+      "job roles",
+      "workforce solutions",
+      "job vacancy postings",
+      "recruitment process",
+      "job application process",
+      "talent management",
+      "integrated staffing solutions",
+      "professional recruitment services",
+      "job search assistance",
+      "job matching services",
+      "custom recruitment solutions",
+      "recruitment services",
+      "outsourced recruitment",
+      "job placements",
+      "permanent positions",
+      "freelance recruitment",
+      "entry-level jobs",
+      "job analysis",
+      "job description writing",
+      "vacancy advertising",
+      "application screening",
+      "interviews",
+      "onboarding",
+      "accounting recruitment",
+      "finance staffing",
+      "administrative support",
+      "sales recruitment",
+      "medical staffing",
+      "headhunting",
+      "job portal",
+      "personalized recruitment solutions",
+      "employer branding",
+      "career guidance",
+      "job seeker support",
+      "industry expertise",
+      "south africa recruitment",
+      "diverse workforce",
+      "bee status",
+      "woman-owned business",
+      "technology integration",
+      "efficient hiring process",
+      "client satisfaction",
+      "tailored recruitment strategies",
+      "recruitment challenges",
+      "skilled professionals"
+     ],
+     "alt_description": null,
+     "employee_trends": null,
+     "logo_url": "https://api.descovo.com/v1/company-logo/at_w9tdi0qq8nv8lthy7fnc.jpeg",
+     "similar_companies": [
+      {
+       "name": "Ring International Recruitment Ltd",
+       "industries": [
+        "staffing & recruiting",
+        "human resources"
+       ],
+       "employee_count": 25,
+       "revenue": null,
+       "logo_url": "https://api.descovo.com/v1/company-logo/ct_63edac09a4ccae0001634980.jpeg"
+      },
+      {
+       "name": "Dynamic Recruiting Durban",
+       "industries": [
+        "human resources"
+       ],
+       "employee_count": 9,
+       "revenue": null,
+       "logo_url": "https://api.descovo.com/v1/company-logo/ct_670b8e9a4341970001fe38d6.jpeg"
+      },
+      {
+       "name": "Clark James Financial Services and Insurance Recruitment Specialists",
+       "industries": [
+        "staffing & recruiting",
+        "human resources"
+       ],
+       "employee_count": 39,
+       "revenue": 10200000,
+       "logo_url": "https://api.descovo.com/v1/company-logo/ct_6777b4f5345ffc000128b184.jpeg"
+      },
+      {
+       "name": "The SearchLogix Group",
+       "industries": [
+        "staffing & recruiting",
+        "human resources"
+       ],
+       "employee_count": 9,
+       "revenue": 11000000,
+       "logo_url": "https://api.descovo.com/v1/company-logo/ct_67e3d9de9d9c3a00012ef519.jpeg"
+      }
+     ],
+     "full_funding_rounds": null,
+     "funding_round_stats": null,
+     "investment_stats": null,
+     "is_investor": false,
+     "investor_type": null,
+     "investor_categories": null,
+     "technologies_used": null,
+     "platforms": null
+    },
+    {
+     "linkedin_id": "10611742",
+     "accelerator_statuses": [],
+     "accelerators": null,
+     "blog_urls": [],
+     "custom_data": null,
+     "domains": [
+      "talentcru.co.za"
+     ],
+     "emails": [
+      "info@talentcru.co.za"
+     ],
+     "phone_numbers": [
+      "27108000000"
+     ],
+     "employee_count_consensus": {
+      "gte": 35,
+      "lte": 35
+     },
+     "facebook_urls": [
+      "https://www.facebook.com/talentcruza",
+      "www.facebook.com/talentcruza"
+     ],
+     "fortune_rankings": null,
+     "founded_on_consensus": "2010-01-01T00:00:00.000Z",
+     "github_usernames": [],
+     "instagram_handles": [],
+     "latest_funding_consensus": null,
+     "linkedin_slugs": [
+      "talentcru"
+     ],
+     "linkedin_primary_slug": "talentcru",
+     "li_org_id": "10611742",
+     "li_category": "C",
+     "li_job_posts_stats": null,
+     "li_description": "talentCRU is a talent acquisition company that provides a comprehensive suite of HR functions and recruitment process outsourcing solutions. Their services encompass talent mapping, screening, assessments, selection, interviewing, onboarding, and offboarding. They also manage vendor relationships and offer managed services, specializing in commercial and financial markets recruitment, as well as permanent recruitment solutions and executive search.",
+     "li_follower_count": 113234,
+     "li_headline": "Specialists in talent acquisition across a number of models: Permanent Recruitment, RPO, MSP, PODS & Contractor Services",
+     "li_industries": [
+      {
+       "id": "synth-Staffing and Recruiting",
+       "name": "Staffing and Recruiting"
+      }
+     ],
+     "li_locations": null,
+     "li_specialties": [
+      "Professional & Business Services (Consulting, Legal, HR)"
+     ],
+     "location_consensus": {
+      "street_address": "Johannesburg",
+      "neighborhood": null,
+      "city": "Johannesburg",
+      "state_name": "Gauteng",
+      "state_code": null,
+      "county": "Johannesburg",
+      "postal_code": null,
+      "country_code": "ZAF",
+      "country_name": "South Africa",
+      "coordinates": {
+       "lat": -26.20145226,
+       "lon": 28.04548836
+      },
+      "timezone": "Africa/Johannesburg",
+      "full_address": "Johannesburg, Gauteng, South Africa",
+      "formatted_address": "Johannesburg, Gauteng, South Africa"
+     },
+     "locations_stats": {
+      "X-AFRICA": 1,
+      "X-BRICS": 1,
+      "X-EMEA": 1,
+      "X-G20": 1,
+      "X-SOUTHERN_AFRICA": 1,
+      "ZAF": 1
+     },
+     "market_cap_usd": null,
+     "naics_codes": [
+      "561311",
+      "541612"
+     ],
+     "names": [
+      "talentCRU"
+     ],
+     "preferred_name": "talentCRU",
+     "preferred_name_word_count": 1,
+     "revenue_estimate": {
+      "sources": [],
+      "fiscal_year": 2025,
+      "value_usd": {
+       "gte": 6132673,
+       "lte": 6132673
+      }
+     },
+     "standard_industries": [
+      "Business Services"
+     ],
+     "status_consensus": "active",
+     "stock_info_consensus": null,
+     "tags": [],
+     "total_funding_consensus": null,
+     "twitter_handles": [
+      "talentcruza"
+     ],
+     "websites": [
+      "kelly.co.za",
+      "talentcru.co.za"
+     ],
+     "wellfound_slugs": [],
+     "youtube_urls": [],
+     "role_count_matches": null,
+     "num_matching_locations": null,
+     "linkedin_ids": [
+      "10611742"
+     ],
+     "last_sort_key": "gAAAAABrGDrWQLFSrjdmi-M4DVWBI3-kaPviwFMUmIdmQlDkRChKRuwoa3FNuV4bmxnaVWyuI2bZnZq04dS3CzVmZz8hDb8LEmKM1tW2d38Q0FKKOLf0bG8=",
+     "relevance_score": 5.053981,
+     "technology_spend_usd": null,
+     "historical_headcount": {
+      "latest_snapshot_date": "2026-01-01",
+      "snapshots": [
+       {
+        "date": "2023-01-01",
+        "employees": 54
+       },
+       {
+        "date": "2023-02-01",
+        "employees": 55
+       },
+       {
+        "date": "2023-03-01",
+        "employees": 57
+       },
+       {
+        "date": "2023-04-01",
+        "employees": 56
+       },
+       {
+        "date": "2023-05-01",
+        "employees": 56
+       },
+       {
+        "date": "2023-06-01",
+        "employees": 65
+       },
+       {
+        "date": "2023-07-01",
+        "employees": 63
+       },
+       {
+        "date": "2023-08-01",
+        "employees": 65
+       },
+       {
+        "date": "2023-09-01",
+        "employees": 61
+       },
+       {
+        "date": "2023-10-01",
+        "employees": 60
+       },
+       {
+        "date": "2023-11-01",
+        "employees": 57
+       },
+       {
+        "date": "2023-12-01",
+        "employees": 54
+       },
+       {
+        "date": "2024-01-01",
+        "employees": 56
+       },
+       {
+        "date": "2024-02-01",
+        "employees": 55
+       },
+       {
+        "date": "2024-03-01",
+        "employees": 54
+       },
+       {
+        "date": "2024-04-01",
+        "employees": 54
+       },
+       {
+        "date": "2024-05-01",
+        "employees": 52
+       },
+       {
+        "date": "2024-06-01",
+        "employees": 45
+       },
+       {
+        "date": "2024-07-01",
+        "employees": 44
+       },
+       {
+        "date": "2024-08-01",
+        "employees": 37
+       },
+       {
+        "date": "2024-09-01",
+        "employees": 34
+       },
+       {
+        "date": "2024-10-01",
+        "employees": 34
+       },
+       {
+        "date": "2024-11-01",
+        "employees": 35
+       },
+       {
+        "date": "2024-12-01",
+        "employees": 33
+       },
+       {
+        "date": "2025-01-01",
+        "employees": 33
+       },
+       {
+        "date": "2025-02-01",
+        "employees": 33
+       },
+       {
+        "date": "2025-03-01",
+        "employees": 32
+       },
+       {
+        "date": "2025-04-01",
+        "employees": 31
+       },
+       {
+        "date": "2025-05-01",
+        "employees": 28
+       },
+       {
+        "date": "2025-06-01",
+        "employees": 28
+       },
+       {
+        "date": "2025-07-01",
+        "employees": 27
+       },
+       {
+        "date": "2025-08-01",
+        "employees": 26
+       },
+       {
+        "date": "2025-09-01",
+        "employees": 26
+       },
+       {
+        "date": "2025-10-01",
+        "employees": 26
+       },
+       {
+        "date": "2025-11-01",
+        "employees": 26
+       },
+       {
+        "date": "2025-12-01",
+        "employees": 26
+       },
+       {
+        "date": "2026-01-01",
+        "employees": 26
+       }
+      ],
+      "growth": {
+       "1m": {
+        "percent": 0,
+        "quantity": 0
+       },
+       "2m": {
+        "percent": 0,
+        "quantity": 0
+       },
+       "3m": {
+        "percent": 0,
+        "quantity": 0
+       },
+       "6m": {
+        "percent": -0.03704,
+        "quantity": -1
+       },
+       "12m": {
+        "percent": -0.21212,
+        "quantity": -7
+       },
+       "18m": {
+        "percent": -0.40909,
+        "quantity": -18
+       },
+       "24m": {
+        "percent": -0.53571,
+        "quantity": -30
+       },
+       "36m": {
+        "percent": -0.51852,
+        "quantity": -28
+       }
+      }
+     },
+     "cik_numbers": [],
+     "cage_codes": [],
+     "duns_numbers": [],
+     "num_li_locations": 1,
+     "location_name": "Johannesburg",
+     "crunchbase_slug": "talentcru",
+     "primary_role": "company",
+     "roles": [
+      "company"
+     ],
+     "short_description": "talentCRU provides recruitment process outsourcing, managed services, permanent recruitment services.",
+     "long_description": "talentCRU provides, talent mapping, screening and assessments, selection process, interviewing, talent acquisition, onboarding and offboarding, vendor management, HR functions, recruitment process outsourcing, managed services, commercial recruitment, financial markets recruitment, permanent recruitment solutions, executive search.",
+     "is_subsidiary": false,
+     "parent": null,
+     "num_funding_rounds": null,
+     "funding_rounds": null,
+     "num_exits": null,
+     "investors": null,
+     "acquisitions": null,
+     "best_funding_round": null,
+     "funding_stage": "no_funding_yet",
+     "alt_industries": [
+      "staffing & recruiting",
+      "management consulting"
+     ],
+     "alt_keywords": [
+      "recruitment process outsourcing",
+      "managed service providers",
+      "hosted recruitment process outsourcing",
+      "vendor management system",
+      "blended model",
+      "consulting",
+      "advisory services",
+      "compliance leadership",
+      "mi & bi services",
+      "staffing & recruiting",
+      "management consulting",
+      "job placement",
+      "recruitment agency",
+      "bulk recruitment",
+      "staffing solutions",
+      "permanent staffing",
+      "temporary staffing",
+      "candidate profiles",
+      "job opportunities",
+      "talent acquisition",
+      "scalable hiring",
+      "rapid recruitment",
+      "candidate sourcing",
+      "diversity & inclusion",
+      "employee benefits",
+      "customer centricity",
+      "personalized placement",
+      "agile staffing",
+      "high-volume recruitment",
+      "industry insights",
+      "candidate assessment",
+      "workforce solutions",
+      "talent deployment",
+      "employee retention",
+      "fast hiring",
+      "effective recruitment",
+      "client partnership",
+      "job vacancies",
+      "intern recruitment",
+      "graduate recruitment",
+      "hr consultancy",
+      "compliance",
+      "workforce diversity",
+      "administrative placement",
+      "sales recruitment",
+      "it recruitment",
+      "customer service staffing",
+      "financial markets recruitment",
+      "ohs compliance",
+      "employee engagement",
+      "job seeker database",
+      "remote recruitment",
+      "local recruitment",
+      "sustainable hiring",
+      "quality candidates",
+      "efficiency",
+      "customized hiring solutions",
+      "partnerships",
+      "staff management",
+      "job matching",
+      "recruitment solutions",
+      "recruitment process outsourcing (rpo)",
+      "managed service provider (msp)",
+      "workforce management",
+      "customized solutions",
+      "market intelligence",
+      "analytics",
+      "cost efficiency",
+      "staffing services",
+      "contingent labor",
+      "employer branding",
+      "digital transformation",
+      "hr management",
+      "business optimization",
+      "scalable solutions",
+      "talent strategy",
+      "client-centric services",
+      "industry expertise",
+      "workforce trends",
+      "strategic partnerships",
+      "employee value proposition",
+      "recruitment methodologies",
+      "supply chain management",
+      "job profiling",
+      "onboarding",
+      "talent experts",
+      "gauteng",
+      "south africa",
+      "diverse industries",
+      "business size",
+      "decision-makers",
+      "information technology & services",
+      "logistics & supply chain"
+     ],
+     "alt_description": "talentCRU is the recruitment partner of choice. The team of talent experts who manage ever-changing permanent and contingent workforce needs. With our deep understanding of the talent strategy process and our bespoke MSP and RPO solutions, talentCRU revolutionises clients' workforce strategies.   Recruitment Process Outsourcing (RPO)  We provide a tailored, end-to-end Recruitment Process Outsourcing (RPO) service that gives you control of all hiring decisions. Plus, we partner with you from within your organisation, committing to 100% understanding of your environment.  Using our Market Intelligence (MI) and Analytics skills, we tailor a recruitment methodology uniquely for you. And, by optimising your existing process, we enable you to work on the things that truly matter in your business.  Your Managed Service Provider (MSP)  When you're looking to fill a temporary gap in your workforce, you need a strategic partner who understands contingent-workforce needs. One who offers end-to-end supply-chain management that drives efficiencies and cost reduction. You need talentCRU.  Our Managed Service Provider (MSP) experts work as an extension of your business; collaborating with you to manage your hiring strategy, while using specialised software to meet your regulatory and compliance needs.    A strategic partner for your business.www.talentcru.co.za+27 10 800 0000",
+     "employee_trends": null,
+     "logo_url": "https://api.descovo.com/v1/company-logo/at_l6srmpob0qveozuxunc3.jpeg",
+     "similar_companies": null,
+     "full_funding_rounds": null,
+     "funding_round_stats": null,
+     "investment_stats": null,
+     "is_investor": false,
+     "investor_type": null,
+     "investor_categories": null,
+     "technologies_used": null,
+     "platforms": null
+    },
+    {
+     "linkedin_id": "-25710420",
+     "accelerator_statuses": [],
+     "accelerators": null,
+     "blog_urls": [],
+     "custom_data": null,
+     "domains": [
+      "matriq.co.za"
+     ],
+     "emails": [],
+     "phone_numbers": [],
+     "employee_count_consensus": {
+      "gte": 45,
+      "lte": 45
+     },
+     "facebook_urls": [],
+     "fortune_rankings": null,
+     "founded_on_consensus": "2024-01-01T00:00:00.000Z",
+     "github_usernames": [],
+     "instagram_handles": [],
+     "latest_funding_consensus": null,
+     "linkedin_slugs": [
+      "youthzoneza"
+     ],
+     "linkedin_primary_slug": "youthzoneza",
+     "li_org_id": "104862133",
+     "li_category": "C",
+     "li_job_posts_stats": null,
+     "li_description": "edit Learnerships March 31, 2026 Unemployed Learner – Automated Packaging Learnership 2026 at Unilever (Boksburg) edit Remote March 30, 2026 The Alliance for",
+     "li_follower_count": 112588,
+     "li_headline": "Career Opportunities and Resources for the Youth in South Africa",
+     "li_industries": [
+      {
+       "id": "synth-Information Services",
+       "name": "Information Services"
+      }
+     ],
+     "li_locations": null,
+     "li_specialties": [
+      "Internships",
+      "Bursaries",
+      "Job tips",
+      "CV Revamo"
+     ],
+     "location_consensus": {
+      "street_address": "Johannesburg",
+      "neighborhood": null,
+      "city": "Johannesburg",
+      "state_name": "Gauteng",
+      "state_code": null,
+      "county": "Johannesburg",
+      "postal_code": null,
+      "country_code": "ZAF",
+      "country_name": "South Africa",
+      "coordinates": {
+       "lat": -26.20145226,
+       "lon": 28.04548836
+      },
+      "timezone": "Africa/Johannesburg",
+      "full_address": "Johannesburg, Gauteng, South Africa",
+      "formatted_address": "Johannesburg, Gauteng, South Africa"
+     },
+     "locations_stats": {
+      "X-AFRICA": 1,
+      "X-BRICS": 1,
+      "X-EMEA": 1,
+      "X-G20": 1,
+      "X-SOUTHERN_AFRICA": 1,
+      "ZAF": 1
+     },
+     "market_cap_usd": null,
+     "naics_codes": [
+      "519290"
+     ],
+     "names": [
+      "YouthZone"
+     ],
+     "preferred_name": "YouthZone",
+     "preferred_name_word_count": 1,
+     "revenue_estimate": {
+      "sources": [],
+      "fiscal_year": 2025,
+      "value_usd": {
+       "gte": 0,
+       "lte": 499999
+      }
+     },
+     "standard_industries": [
+      "Information Technology"
+     ],
+     "status_consensus": "active",
+     "stock_info_consensus": null,
+     "tags": [],
+     "total_funding_consensus": null,
+     "twitter_handles": [],
+     "websites": [
+      "matriq.co.za"
+     ],
+     "wellfound_slugs": [],
+     "youtube_urls": [],
+     "role_count_matches": null,
+     "num_matching_locations": null,
+     "linkedin_ids": [
+      "-25710420",
+      "104862133"
+     ],
+     "last_sort_key": "gAAAAABrGDrWRzbi6plEKky-te__Y0B1g0092KaSaNgeW-DjmD1VZfdLLaQ4E80YqHGbkfx5PjJBIc8-2ZzLzOwxIdBRbCzFTW15CypSvmN8nP52DzRWr2g=",
+     "relevance_score": 5.051496,
+     "technology_spend_usd": null,
+     "historical_headcount": {
+      "latest_snapshot_date": "2025-07-01",
+      "snapshots": [
+       {
+        "date": "2024-01-01",
+        "employees": 1
+       },
+       {
+        "date": "2024-03-01",
+        "employees": 2
+       },
+       {
+        "date": "2025-02-01",
+        "employees": 1
+       },
+       {
+        "date": "2025-03-01",
+        "employees": 0
+       },
+       {
+        "date": "2025-04-01",
+        "employees": 1
+       },
+       {
+        "date": "2025-05-01",
+        "employees": 2
+       },
+       {
+        "date": "2025-06-01",
+        "employees": 2
+       },
+       {
+        "date": "2025-07-01",
+        "employees": 3
+       }
+      ],
+      "growth": {
+       "1m": {
+        "percent": 0.5,
+        "quantity": 1
+       },
+       "2m": {
+        "percent": 0.5,
+        "quantity": 1
+       },
+       "3m": {
+        "percent": 2,
+        "quantity": 2
+       },
+       "6m": {
+        "percent": 2,
+        "quantity": 2
+       },
+       "12m": {
+        "percent": 0.5,
+        "quantity": 1
+       },
+       "18m": {
+        "percent": 2,
+        "quantity": 2
+       },
+       "24m": {
+        "percent": 2,
+        "quantity": 2
+       },
+       "36m": {
+        "percent": 2,
+        "quantity": 2
+       }
+      }
+     },
+     "cik_numbers": [],
+     "cage_codes": [],
+     "duns_numbers": [],
+     "num_li_locations": 1,
+     "location_name": "Johannesburg",
+     "crunchbase_slug": null,
+     "primary_role": null,
+     "roles": null,
+     "short_description": null,
+     "long_description": null,
+     "is_subsidiary": null,
+     "parent": null,
+     "num_funding_rounds": null,
+     "funding_rounds": null,
+     "num_exits": null,
+     "investors": null,
+     "acquisitions": null,
+     "best_funding_round": null,
+     "funding_stage": null,
+     "alt_industries": [
+      "information services"
+     ],
+     "alt_keywords": [
+      "bursaries",
+      "job tips",
+      "cv revamo",
+      "internships",
+      "information services",
+      "youth development",
+      "mental health",
+      "restorative justice",
+      "substance use prevention",
+      "community service",
+      "trauma-informed care",
+      "parental guidance",
+      "lgbtqia+ support",
+      "life skills training",
+      "juvenile diversion",
+      "peer support groups",
+      "client advocacy",
+      "family counseling",
+      "diversion programs",
+      "colorado youth services",
+      "youth mentorship",
+      "community partnerships",
+      "emotional support",
+      "youth engagement",
+      "behavioral intervention",
+      "advocacy programs",
+      "educational workshops",
+      "risk assessment",
+      "success stories",
+      "community outreach",
+      "volunteer opportunities",
+      "fundraising events",
+      "youth counseling",
+      "evidence-based programs",
+      "crisis intervention",
+      "youth assessment",
+      "collaborative care",
+      "social justice",
+      "community health",
+      "nonprofit organization",
+      "youth & families",
+      "youth resources",
+      "court programs",
+      "individual counseling",
+      "resource guide",
+      "youth empowerment",
+      "trauma assistance",
+      "supportive environment",
+      "community initiatives",
+      "family support services",
+      "career opportunities",
+      "financial transparency",
+      "board of directors",
+      "community wellness",
+      "non-profit",
+      "mental health support",
+      "substance use intervention",
+      "community engagement",
+      "advocacy",
+      "family support",
+      "counseling services",
+      "comprehensive assessment",
+      "prevention programs",
+      "emotional stress management",
+      "trauma support",
+      "parenting classes",
+      "community-based services",
+      "juvenile justice",
+      "positive relationships",
+      "personal growth",
+      "accountability",
+      "educational services",
+      "community healing",
+      "youth leadership",
+      "cultural diversity",
+      "western colorado",
+      "9th judicial district",
+      "safe communities",
+      "youth advocacy",
+      "community involvement",
+      "information technology & services",
+      "hospital & health care",
+      "nonprofit organization management"
+     ],
+     "alt_description": "Internships, Jobs and Bursaries is a platform by South African youths keen to share opportunities with other job seekers.",
+     "employee_trends": null,
+     "logo_url": "https://api.descovo.com/v1/company-logo/ft_c83bc99c12094a3d9260ce011d850127.jpeg",
+     "similar_companies": null,
+     "full_funding_rounds": null,
+     "funding_round_stats": null,
+     "investment_stats": null,
+     "is_investor": null,
+     "investor_type": null,
+     "investor_categories": null,
+     "technologies_used": null,
+     "platforms": null
+    },
+    {
+     "linkedin_id": "19066357",
+     "accelerator_statuses": [],
+     "accelerators": null,
+     "blog_urls": [],
+     "custom_data": null,
+     "domains": [
+      "froggrecruit-sa.co.za"
+     ],
+     "emails": [
+      "info@froggsa.co.za"
+     ],
+     "phone_numbers": [
+      "27215565598"
+     ],
+     "employee_count_consensus": {
+      "gte": 8,
+      "lte": 8
+     },
+     "facebook_urls": [
+      "https://www.facebook.com/froggrecruitmentsa"
+     ],
+     "fortune_rankings": null,
+     "founded_on_consensus": "2010-01-01T00:00:00.000Z",
+     "github_usernames": [],
+     "instagram_handles": [],
+     "latest_funding_consensus": null,
+     "linkedin_slugs": [
+      "frogg-recruitment"
+     ],
+     "linkedin_primary_slug": "frogg-recruitment",
+     "li_org_id": "19066357",
+     "li_category": "C",
+     "li_job_posts_stats": {
+      "total_count": 35,
+      "seniority_stats": {
+       "Associate": {
+        "count": 3,
+        "fraction": 0.08571428571428572
+       },
+       "Entry level": {
+        "count": 1,
+        "fraction": 0.02857142857142857
+       },
+       "Mid-Senior level": {
+        "count": 31,
+        "fraction": 0.8857142857142857
+       }
+      },
+      "employment_type_stats": {
+       "Contract": {
+        "count": 4,
+        "fraction": 0.11428571428571428
+       },
+       "Full-time": {
+        "count": 31,
+        "fraction": 0.8857142857142857
+       }
+      },
+      "country_location_stats": {
+       "ZAF": {
+        "count": 35,
+        "fraction": 1
+       }
+      },
+      "puree_job_functions_stats": {
+       "Accounting": {
+        "count": 13,
+        "fraction": 0.37142857142857144
+       },
+       "Administrative": {
+        "count": 14,
+        "fraction": 0.4
+       },
+       "Business Development": {
+        "count": 5,
+        "fraction": 0.14285714285714285
+       },
+       "Customer Service": {
+        "count": 1,
+        "fraction": 0.02857142857142857
+       },
+       "Engineering": {
+        "count": 1,
+        "fraction": 0.02857142857142857
+       },
+       "Finance": {
+        "count": 17,
+        "fraction": 0.4857142857142857
+       },
+       "General Business": {
+        "count": 1,
+        "fraction": 0.02857142857142857
+       },
+       "Human Resources": {
+        "count": 2,
+        "fraction": 0.05714285714285714
+       },
+       "Legal": {
+        "count": 5,
+        "fraction": 0.14285714285714285
+       },
+       "Management": {
+        "count": 1,
+        "fraction": 0.02857142857142857
+       },
+       "Manufacturing": {
+        "count": 2,
+        "fraction": 0.05714285714285714
+       },
+       "Product Management": {
+        "count": 1,
+        "fraction": 0.02857142857142857
+       },
+       "Production": {
+        "count": 1,
+        "fraction": 0.02857142857142857
+       },
+       "Project Management": {
+        "count": 5,
+        "fraction": 0.14285714285714285
+       },
+       "Public Relations": {
+        "count": 1,
+        "fraction": 0.02857142857142857
+       },
+       "Purchasing": {
+        "count": 1,
+        "fraction": 0.02857142857142857
+       },
+       "Sales": {
+        "count": 9,
+        "fraction": 0.2571428571428571
+       },
+       "Strategy / Planning": {
+        "count": 2,
+        "fraction": 0.05714285714285714
+       },
+       "Supply Chain": {
+        "count": 2,
+        "fraction": 0.05714285714285714
+       }
+      },
+      "standard_industries_stats": {
+       "Business Services": {
+        "count": 12,
+        "fraction": 0.34285714285714286
+       },
+       "Construction": {
+        "count": 1,
+        "fraction": 0.02857142857142857
+       },
+       "Environmental": {
+        "count": 1,
+        "fraction": 0.02857142857142857
+       },
+       "Farming & Agriculture": {
+        "count": 1,
+        "fraction": 0.02857142857142857
+       },
+       "Finance": {
+        "count": 20,
+        "fraction": 0.5714285714285714
+       },
+       "Food & Beverage": {
+        "count": 2,
+        "fraction": 0.05714285714285714
+       },
+       "Healthcare": {
+        "count": 2,
+        "fraction": 0.05714285714285714
+       },
+       "Hospitality": {
+        "count": 2,
+        "fraction": 0.05714285714285714
+       },
+       "Insurance": {
+        "count": 1,
+        "fraction": 0.02857142857142857
+       },
+       "Legal": {
+        "count": 5,
+        "fraction": 0.14285714285714285
+       },
+       "Logistics": {
+        "count": 2,
+        "fraction": 0.05714285714285714
+       },
+       "Manufacturing": {
+        "count": 11,
+        "fraction": 0.3142857142857143
+       },
+       "Mining": {
+        "count": 1,
+        "fraction": 0.02857142857142857
+       },
+       "Retail": {
+        "count": 1,
+        "fraction": 0.02857142857142857
+       },
+       "Science & Engineering": {
+        "count": 5,
+        "fraction": 0.14285714285714285
+       }
+      },
+      "job_location_type_stats": {
+       "Hybrid": {
+        "count": 2,
+        "fraction": 0.05714285714285714
+       },
+       "On-site": {
+        "count": 17,
+        "fraction": 0.4857142857142857
+       },
+       "Remote": {
+        "count": 16,
+        "fraction": 0.45714285714285713
+       }
+      }
+     },
+     "li_description": "We have been established since 2010 and are seen as a bespoke and reputable recruitment agency in traditional and contingent recruitment. Part of our network and specialist recruitment experience is to streamline your search. Recruiters based in Cape Town, Johannesburg, and Durban South Africa.\n\nFROGG Recruitment specialist sectors cover financial services recruitment, accounting & finance recruitment, legal, risk & compliance recruitment, and HR recruitment. Recruitment services include sales & marketing recruitment, supply chain & procurement recruitment to business support recruitment services. \n\nOur Recruitment Solutions:\nTo find you the best people, we go above and beyond.\nOur ability to connect to millions of jobseeker professionals allows us to minimise your concerns in finding permanent talent. We are providers of professional recruitment services with the power to find talent. Our professional recruiters can help you to effectively recruit entry-level positions to senior leadership roles on a permanent or fixed-term contract basis. \n\nFind out how our specialist recruiters can help you achieve your talent acquisition goals, now and in the future. We will help you find exceptional talent through our streamlined recruitment strategies and processes. \nOur expert recruitment team can help you to effectively recruit entry-level positions through to senior leadership roles on a permanent or fixed-term contract basis.\n\nFollow us on Facebook - https://www.facebook.com/FROGGRecruitmentSA/",
+     "li_follower_count": 97994,
+     "li_headline": "Founded 2010, providers of professional recruitment services. We are based in Cape Town and Johannesburg, South Africa.",
+     "li_industries": [
+      {
+       "id": "137",
+       "name": "Human Resources Services",
+       "primary": true
+      }
+     ],
+     "li_locations": null,
+     "li_specialties": [
+      "Recruiters",
+      "Recruitment",
+      "Contract Recruitment",
+      "Jobs",
+      "employment",
+      "recruiter",
+      "HR",
+      "Permanent Recruitment",
+      "Staff",
+      "Human Resources",
+      "Head Hunting",
+      "recruitment agency",
+      "employment agency",
+      "financial recruitment",
+      "recruitment agencies",
+      "Financial recruitment agency",
+      "finance recruiters",
+      "financial employment agency",
+      "accounting recruitment agency",
+      "recruitment agency in cape town",
+      "recruitment cape town",
+      "recruitment johannesburg",
+      "personnel agencies",
+      "recruiters cape town",
+      "recruiters gauteng",
+      "recruiters in SA",
+      "recruiters johannesburg",
+      "recruitment agencies in cape town",
+      "recruitment agencies in durban",
+      "recruitment agencies in gauteng",
+      "recruitment agencies in johannesburg",
+      "recruitment agencies in pretoria",
+      "recruitment in cape town",
+      "recruitment in johannesburg",
+      "recruitment in the UK"
+     ],
+     "location_consensus": {
+      "street_address": null,
+      "neighborhood": null,
+      "city": "Cape Town",
+      "state_name": "WC",
+      "state_code": null,
+      "county": "City of Cape Town",
+      "postal_code": null,
+      "country_code": "ZAF",
+      "country_name": "South Africa",
+      "coordinates": {
+       "lat": -33.92710876,
+       "lon": 18.42006111
+      },
+      "timezone": "Africa/Johannesburg",
+      "full_address": "Cape Town, Western Cape",
+      "formatted_address": "Cape Town, South Africa"
+     },
+     "locations_stats": {
+      "X-AFRICA": 2,
+      "X-BRICS": 2,
+      "X-EMEA": 2,
+      "X-G20": 2,
+      "X-SOUTHERN_AFRICA": 2,
+      "ZAF": 2
+     },
+     "market_cap_usd": null,
+     "naics_codes": [
+      "561311"
+     ],
+     "names": [
+      "FROGG",
+      "Frogg Recruitment",
+      "FROGG Recruitment",
+      "Frogg Recruitment SA."
+     ],
+     "preferred_name": "FROGG Recruitment",
+     "preferred_name_word_count": 2,
+     "revenue_estimate": {
+      "sources": [],
+      "fiscal_year": 2025,
+      "value_usd": {
+       "gte": 1238935,
+       "lte": 1238935
+      }
+     },
+     "standard_industries": [
+      "Business Services",
+      "Consulting"
+     ],
+     "status_consensus": "active",
+     "stock_info_consensus": null,
+     "tags": [],
+     "total_funding_consensus": null,
+     "twitter_handles": [
+      "froggrecruitsa"
+     ],
+     "websites": [
+      "froggrecruit-sa.co.za"
+     ],
+     "wellfound_slugs": [],
+     "youtube_urls": [],
+     "role_count_matches": null,
+     "num_matching_locations": null,
+     "linkedin_ids": [
+      "19066357"
+     ],
+     "last_sort_key": "gAAAAABrGDrWbHPwZLYqdcgPqwYEDaqdCeDvqj9wKco1PnMBLyCUQdq65PEClLwrBS2HFyMqX0NN47aazeBfNOKkRDK4MoiOJsFqsKGp0v-NYux4EuDShus=",
+     "relevance_score": 4.991204,
+     "technology_spend_usd": null,
+     "historical_headcount": null,
+     "cik_numbers": [],
+     "cage_codes": [],
+     "duns_numbers": [],
+     "num_li_locations": 2,
+     "location_name": "Cape Town, Western Cape",
+     "crunchbase_slug": "frogg-recruitment",
+     "primary_role": "company",
+     "roles": [
+      "company"
+     ],
+     "short_description": "Frogg Recruitment provides professional recruitment services.",
+     "long_description": "Frogg Recruitment provides professional employment agency includes permanent, contract, and disability placements across various industries. Their strive to provide professional cutting-edge recruitment services to their clients and candidates. They recruit Permanent and contract placement staff in various industries, sectors, and locations. They offer their clients a pre-employment reference check service based on a role, skillset, and responsibilities.",
+     "is_subsidiary": false,
+     "parent": null,
+     "num_funding_rounds": null,
+     "funding_rounds": null,
+     "num_exits": null,
+     "investors": null,
+     "acquisitions": null,
+     "best_funding_round": null,
+     "funding_stage": "no_funding_yet",
+     "alt_industries": [
+      "human resources",
+      "staffing & recruiting"
+     ],
+     "alt_keywords": [
+      "recruitment",
+      "staff",
+      "jobs",
+      "head hunting",
+      "contract recruitment",
+      "permanent recruitment",
+      "recruiters",
+      "employment agency",
+      "recruitment agency",
+      "financial recruitment agency",
+      "finance recruiters",
+      "financial employment agency",
+      "financial recruitment",
+      "accounting recruitment agency",
+      "employment",
+      "recruiter",
+      "recruitment cape town",
+      "recruitment johannesburg",
+      "recruitment agencies",
+      "recruitment agency in cape town",
+      "recruitment in johannesburg",
+      "recruitment in cape town",
+      "recruitment in the uk",
+      "personnel agencies",
+      "recruitment agencies in cape town",
+      "recruitment agencies in johannesburg",
+      "recruitment agencies in pretoria",
+      "recruitment agencies in durban",
+      "recruitment agencies in gauteng",
+      "recruiters cape town",
+      "recruiters johannesburg",
+      "recruiters gauteng",
+      "recruiters in sa",
+      "human resources",
+      "staffing & recruiting",
+      "human resources services",
+      "job placement",
+      "executive search",
+      "staff hiring",
+      "candidate sourcing",
+      "job vacancies",
+      "hr recruitment",
+      "client relationships",
+      "talent acquisition",
+      "job seekers",
+      "employment services",
+      "professional recruitment",
+      "recruitment solutions",
+      "industry expertise",
+      "risk & compliance recruitment",
+      "finance & accounting recruitment",
+      "digital marketing recruitment",
+      "business support recruitment",
+      "supply chain recruitment",
+      "logistics recruitment",
+      "customer service recruitment",
+      "candidate screening",
+      "resume submission",
+      "job alerts",
+      "online job application",
+      "cv template",
+      "interview preparation",
+      "market intelligence",
+      "salary negotiation",
+      "job vacancy advertisements",
+      "job market trends",
+      "personalized recruitment",
+      "recruitment strategy",
+      "career development",
+      "job matching",
+      "specialist recruiters",
+      "client consultations",
+      "professional networking",
+      "job placement services",
+      "diverse talent pool",
+      "employee onboarding",
+      "workforce planning",
+      "recruitment metrics",
+      "candidate engagement",
+      "professional growth",
+      "employee retention",
+      "recruitment agency reviews",
+      "staffing solutions",
+      "headhunting"
+     ],
+     "alt_description": "We have been established since 2010 and are seen as a bespoke and reputable recruitment agency in traditional and contingent recruitment. Part of our network and specialist recruitment experience is to streamline your search. Recruiters based in Cape Town, Johannesburg, and Durban South Africa.FROGG Recruitment specialist sectors cover financial services recruitment, accounting & finance recruitment, legal, risk & compliance recruitment, and HR recruitment. Recruitment services include sales & marketing recruitment, supply chain & procurement recruitment to business support recruitment services. Our Recruitment Solutions:To find you the best people, we go above and beyond.Our ability to connect to millions of jobseeker professionals allows us to minimise your concerns in finding permanent talent. We are providers of professional recruitment services with the power to find talent. Our professional recruiters can help you to effectively recruit entry-level positions to senior leadership roles on a permanent or fixed-term contract basis. Find out how our specialist recruiters can help you achieve your talent acquisition goals, now and in the future. We will help you find exceptional talent through our streamlined recruitment strategies and processes. Our expert recruitment team can help you to effectively recruit entry-level positions through to senior leadership roles on a permanent or fixed-term contract basis.Follow us on Facebook - https://www.facebook.com/FROGGRecruitmentSA/",
+     "employee_trends": null,
+     "logo_url": "https://api.descovo.com/v1/company-logo/at_yeiroarfftvyxcj0zepu.jpeg",
+     "similar_companies": null,
+     "full_funding_rounds": null,
+     "funding_round_stats": null,
+     "investment_stats": null,
+     "is_investor": false,
+     "investor_type": null,
+     "investor_categories": null,
+     "technologies_used": null,
+     "platforms": null
+    },
+    {
+     "linkedin_id": "-22553362",
+     "accelerator_statuses": [],
+     "accelerators": null,
+     "blog_urls": [],
+     "custom_data": null,
+     "domains": [
+      "smart4energytalent.com"
+     ],
+     "emails": [],
+     "phone_numbers": [
+      "27212131040"
+     ],
+     "employee_count_consensus": {
+      "gte": 24,
+      "lte": 24
+     },
+     "facebook_urls": [],
+     "fortune_rankings": null,
+     "founded_on_consensus": null,
+     "github_usernames": [],
+     "instagram_handles": [],
+     "latest_funding_consensus": null,
+     "linkedin_slugs": [
+      "smart-4-energy"
+     ],
+     "linkedin_primary_slug": "smart-4-energy",
+     "li_org_id": "102322104",
+     "li_category": "C",
+     "li_job_posts_stats": {
+      "total_count": 162,
+      "seniority_stats": {
+       "Associate": {
+        "count": 24,
+        "fraction": 0.14814814814814814
+       },
+       "Director": {
+        "count": 8,
+        "fraction": 0.04938271604938271
+       },
+       "Entry level": {
+        "count": 5,
+        "fraction": 0.030864197530864196
+       },
+       "Executive": {
+        "count": 4,
+        "fraction": 0.024691358024691357
+       },
+       "Mid-Senior level": {
+        "count": 121,
+        "fraction": 0.7469135802469136
+       }
+      },
+      "employment_type_stats": {
+       "Contract": {
+        "count": 34,
+        "fraction": 0.20987654320987653
+       },
+       "Full-time": {
+        "count": 127,
+        "fraction": 0.7839506172839507
+       },
+       "Part-time": {
+        "count": 1,
+        "fraction": 0.006172839506172839
+       }
+      },
+      "country_location_stats": {
+       "BGR": {
+        "count": 1,
+        "fraction": 0.006172839506172839
+       },
+       "BWA": {
+        "count": 1,
+        "fraction": 0.006172839506172839
+       },
+       "COD": {
+        "count": 1,
+        "fraction": 0.006172839506172839
+       },
+       "CYP": {
+        "count": 1,
+        "fraction": 0.006172839506172839
+       },
+       "DEU": {
+        "count": 4,
+        "fraction": 0.024691358024691357
+       },
+       "GBR": {
+        "count": 4,
+        "fraction": 0.024691358024691357
+       },
+       "HUN": {
+        "count": 1,
+        "fraction": 0.006172839506172839
+       },
+       "KEN": {
+        "count": 5,
+        "fraction": 0.030864197530864196
+       },
+       "LSO": {
+        "count": 1,
+        "fraction": 0.006172839506172839
+       },
+       "MOZ": {
+        "count": 2,
+        "fraction": 0.012345679012345678
+       },
+       "MWI": {
+        "count": 1,
+        "fraction": 0.006172839506172839
+       },
+       "POL": {
+        "count": 1,
+        "fraction": 0.006172839506172839
+       },
+       "ROU": {
+        "count": 1,
+        "fraction": 0.006172839506172839
+       },
+       "SEN": {
+        "count": 3,
+        "fraction": 0.018518518518518517
+       },
+       "SLE": {
+        "count": 3,
+        "fraction": 0.018518518518518517
+       },
+       "USA": {
+        "count": 9,
+        "fraction": 0.05555555555555555
+       },
+       "ZAF": {
+        "count": 119,
+        "fraction": 0.7345679012345679
+       },
+       "ZMB": {
+        "count": 3,
+        "fraction": 0.018518518518518517
+       },
+       "ZWE": {
+        "count": 1,
+        "fraction": 0.006172839506172839
+       }
+      },
+      "puree_job_functions_stats": {
+       "Accounting": {
+        "count": 9,
+        "fraction": 0.05555555555555555
+       },
+       "Administrative": {
+        "count": 2,
+        "fraction": 0.012345679012345678
+       },
+       "Analyst": {
+        "count": 4,
+        "fraction": 0.024691358024691357
+       },
+       "Business Development": {
+        "count": 11,
+        "fraction": 0.06790123456790123
+       },
+       "Consulting": {
+        "count": 4,
+        "fraction": 0.024691358024691357
+       },
+       "Design": {
+        "count": 3,
+        "fraction": 0.018518518518518517
+       },
+       "Engineering": {
+        "count": 29,
+        "fraction": 0.17901234567901234
+       },
+       "Finance": {
+        "count": 19,
+        "fraction": 0.11728395061728394
+       },
+       "General Business": {
+        "count": 3,
+        "fraction": 0.018518518518518517
+       },
+       "Human Resources": {
+        "count": 7,
+        "fraction": 0.043209876543209874
+       },
+       "Information Technology": {
+        "count": 82,
+        "fraction": 0.5061728395061729
+       },
+       "Legal": {
+        "count": 2,
+        "fraction": 0.012345679012345678
+       },
+       "Management": {
+        "count": 4,
+        "fraction": 0.024691358024691357
+       },
+       "Manufacturing": {
+        "count": 1,
+        "fraction": 0.006172839506172839
+       },
+       "Product Management": {
+        "count": 1,
+        "fraction": 0.006172839506172839
+       },
+       "Production": {
+        "count": 1,
+        "fraction": 0.006172839506172839
+       },
+       "Project Management": {
+        "count": 31,
+        "fraction": 0.19135802469135801
+       },
+       "Purchasing": {
+        "count": 2,
+        "fraction": 0.012345679012345678
+       },
+       "Quality Assurance": {
+        "count": 3,
+        "fraction": 0.018518518518518517
+       },
+       "Research": {
+        "count": 1,
+        "fraction": 0.006172839506172839
+       },
+       "Sales": {
+        "count": 5,
+        "fraction": 0.030864197530864196
+       },
+       "Strategy / Planning": {
+        "count": 6,
+        "fraction": 0.037037037037037035
+       }
+      },
+      "standard_industries_stats": {
+       "Business Services": {
+        "count": 4,
+        "fraction": 0.024691358024691357
+       },
+       "Construction": {
+        "count": 8,
+        "fraction": 0.04938271604938271
+       },
+       "Consumer Services": {
+        "count": 2,
+        "fraction": 0.012345679012345678
+       },
+       "Education": {
+        "count": 1,
+        "fraction": 0.006172839506172839
+       },
+       "Energy": {
+        "count": 21,
+        "fraction": 0.12962962962962962
+       },
+       "Environmental": {
+        "count": 50,
+        "fraction": 0.30864197530864196
+       },
+       "Finance": {
+        "count": 29,
+        "fraction": 0.17901234567901234
+       },
+       "Information Technology": {
+        "count": 42,
+        "fraction": 0.25925925925925924
+       },
+       "Insurance": {
+        "count": 18,
+        "fraction": 0.1111111111111111
+       },
+       "Logistics": {
+        "count": 2,
+        "fraction": 0.012345679012345678
+       },
+       "Manufacturing": {
+        "count": 6,
+        "fraction": 0.037037037037037035
+       },
+       "Mining": {
+        "count": 10,
+        "fraction": 0.06172839506172839
+       },
+       "Science & Engineering": {
+        "count": 9,
+        "fraction": 0.05555555555555555
+       },
+       "Software": {
+        "count": 2,
+        "fraction": 0.012345679012345678
+       },
+       "Telecom": {
+        "count": 5,
+        "fraction": 0.030864197530864196
+       },
+       "Trade": {
+        "count": 2,
+        "fraction": 0.012345679012345678
+       },
+       "Utilities": {
+        "count": 6,
+        "fraction": 0.037037037037037035
+       },
+       "Venture Capital": {
+        "count": 2,
+        "fraction": 0.012345679012345678
+       }
+      },
+      "job_location_type_stats": {
+       "Hybrid": {
+        "count": 85,
+        "fraction": 0.5246913580246914
+       },
+       "On-site": {
+        "count": 65,
+        "fraction": 0.4012345679012346
+       },
+       "Remote": {
+        "count": 12,
+        "fraction": 0.07407407407407407
+       }
+      }
+     },
+     "li_description": "Smart4 Energy is a specialist talent partner for businesses with embedded energy assets. We represent the people who finance, build, and operate energy assets, from renewables and BESS to conventional power, industrial OEM, critical minerals, and the emerging green hydrogen economy.\n \nSmart4 Energy wins on depth, not volume, from placing the project finance specialists and tax professionals who structure the deal and navigate the credits, incentives, and fiscal frameworks that get projects funded, to the engineers and construction leaders who deliver the plant as well as the executives who scale the business.\n \nWith deep established networks in Africa, and a presence across North America and Europe, no other partner provides access to networks across the full energy value chain, from the lithium in the ground to the hydrogen in the pipeline, with executive search capabilities and genuine global reach.",
+     "li_follower_count": 97676,
+     "li_headline": "Powering energy through people.",
+     "li_industries": [
+      {
+       "id": "104",
+       "name": "Staffing and Recruiting",
+       "primary": true
+      }
+     ],
+     "li_locations": null,
+     "li_specialties": [
+      "Contract Recruitment",
+      "Executive Recruitment",
+      "Client Relationship Management",
+      "Permanent Recruitment",
+      "Engineering Recruitment",
+      "Energy Recruitment",
+      "Client Acquisition"
+     ],
+     "location_consensus": {
+      "street_address": null,
+      "neighborhood": null,
+      "city": "Cape Town",
+      "state_name": "WC",
+      "state_code": null,
+      "county": "City of Cape Town",
+      "postal_code": null,
+      "country_code": "ZAF",
+      "country_name": "South Africa",
+      "coordinates": {
+       "lat": -33.92710876,
+       "lon": 18.42006111
+      },
+      "timezone": "Africa/Johannesburg",
+      "full_address": "Cape Town, Western Cape",
+      "formatted_address": "Cape Town, South Africa"
+     },
+     "locations_stats": {
+      "GBR": 3,
+      "USA": 1,
+      "X-AFRICA": 1,
+      "X-AMERICAS": 1,
+      "X-ANGLOSPHERE": 4,
+      "X-BRICS": 1,
+      "X-EMEA": 4,
+      "X-EUROPE": 3,
+      "X-G20": 5,
+      "X-NORTH_AMERICA": 1,
+      "X-OECD": 4,
+      "X-SOUTHERN_AFRICA": 1,
+      "X-WESTERN_EUROPE": 3,
+      "ZAF": 1
+     },
+     "market_cap_usd": null,
+     "naics_codes": [
+      "561320"
+     ],
+     "names": [
+      "Smart4 Energy",
+      "Smart4 Energy®"
+     ],
+     "preferred_name": "Smart4 Energy",
+     "preferred_name_word_count": 2,
+     "revenue_estimate": {
+      "sources": [],
+      "fiscal_year": 2025,
+      "value_usd": {
+       "gte": 3997840,
+       "lte": 3997840
+      }
+     },
+     "standard_industries": [
+      "Business Services",
+      "Energy",
+      "Mining"
+     ],
+     "status_consensus": "active",
+     "stock_info_consensus": null,
+     "tags": [],
+     "total_funding_consensus": null,
+     "twitter_handles": [],
+     "websites": [
+      "smart4energytalent.com"
+     ],
+     "wellfound_slugs": [],
+     "youtube_urls": [],
+     "role_count_matches": null,
+     "num_matching_locations": null,
+     "linkedin_ids": [
+      "-22553362"
+     ],
+     "last_sort_key": "gAAAAABrGDrWKsXnor1mK-IxXhscI1dzzd995H5D9t8RBL0s8OJmzLuD81ATfV20gH71_CiBMdL-IHTVD5riXLkDILyUtRNjpNv9KjnNAxfw2iqx_WL-9GQ=",
+     "relevance_score": 4.9897923,
+     "technology_spend_usd": null,
+     "historical_headcount": null,
+     "cik_numbers": [],
+     "cage_codes": [],
+     "duns_numbers": [],
+     "num_li_locations": 6,
+     "location_name": "Cape Town, Western Cape",
+     "crunchbase_slug": "smart4-energy",
+     "primary_role": "company",
+     "roles": [
+      "company"
+     ],
+     "short_description": "Smart4 Energy provides recruitment and executive search services for energy and resources businesses.",
+     "long_description": "Smart4 Energy provides permanent, contract, and executive recruitment for companies across energy and resources. It sources candidates for clean energy, energy technology, mining and minerals, energy finance, and trading roles. Its placements span technical, commercial, finance, engineering, project, and leadership functions. It serves employers seeking staff and professionals searching for sector roles.",
+     "is_subsidiary": false,
+     "parent": null,
+     "num_funding_rounds": null,
+     "funding_rounds": null,
+     "num_exits": null,
+     "investors": null,
+     "acquisitions": null,
+     "best_funding_round": null,
+     "funding_stage": "no_funding_yet",
+     "alt_industries": [
+      "staffing & recruiting"
+     ],
+     "alt_keywords": [
+      "permanent recruitment",
+      "energy recruitment",
+      "contract recruitment",
+      "client acquisition",
+      "executive recruitment",
+      "engineering recruitment",
+      "client relationship management",
+      "staffing & recruiting",
+      "talent solutions",
+      "energy sector",
+      "renewable energy",
+      "recruitment services",
+      "job notifications",
+      "global talent acquisition",
+      "executive search",
+      "remote job opportunities",
+      "full-time employment",
+      "freelance jobs",
+      "energy project management",
+      "sustainable solutions",
+      "energy finance",
+      "technical recruitment",
+      "supply chain talent",
+      "environmental expertise",
+      "skills assessment",
+      "energy lifecycle",
+      "job alerts",
+      "specialist recruitment",
+      "talent community",
+      "project development",
+      "construction roles",
+      "engineering professionals",
+      "cybersecurity talent",
+      "network security",
+      "data protection",
+      "health & safety compliance",
+      "candidate sourcing",
+      "staffing solutions",
+      "job placement",
+      "candidate experience",
+      "resourcing strategies",
+      "business development",
+      "organizational partnerships",
+      "climate action",
+      "energy transition",
+      "minerals & metals talent",
+      "energy trading",
+      "analytics experts",
+      "onshore wind talent",
+      "freelance contractors",
+      "professional network",
+      "supply chain optimization",
+      "client-focused solutions",
+      "global recruitment",
+      "skills matching",
+      "energy resource management",
+      "career advancement",
+      "global presence",
+      "project talent",
+      "energy transitions",
+      "energy financials",
+      "sustainable practices",
+      "carbon neutral",
+      "engineering",
+      "procurement",
+      "construction",
+      "it professionals",
+      "talent acquisition",
+      "specialized workforce",
+      "operational excellence",
+      "innovative recruitment",
+      "partnerships",
+      "energy networks",
+      "digitalization",
+      "environmental responsibility",
+      "diverse talent pool",
+      "hybrid working environment",
+      "competitive salaries",
+      "project finance",
+      "transmission & distribution",
+      "cybersecurity",
+      "minerals & metals",
+      "clean energy technologies",
+      "workforce management",
+      "client collaboration",
+      "net-zero emissions",
+      "energy management software",
+      "clean energy & technology",
+      "environmental services",
+      "renewables & environment",
+      "information technology & services",
+      "b2b"
+     ],
+     "alt_description": "At Smart4Energy, we are dedicated to providing innovative talent solutions to support the global Energy & Resources sector. We are a leading talent solutions provider servicing the dynamic global energy & resources markets. With offices in London, Cape Town, Denmark, and Austin, we are at the forefront of connecting top-tier talent with industry-leading organisations. Our mission is clear: to craft innovative talent solutions tailored to the unique needs of growing companies navigating every stage of the energy lifecycle.Smart4Energy has delivered exceptional local talent along with experienced expats across a diverse range of energy & resources companies around the world. We are well-known for supporting 29 countries globally, with an excellent track record across EMEA and over 50 years combined recruitment experience across the leadership team. With a rich history dating back to 2010, Smart4Energy is currently backed by the nGage Talent Group, a global talent business with 1000+ employees, offices in 10 countries, and over 1 billion dollars annual turnover. Their investment, support and experience further enhance Smart4Energy's ability to expand and grow in the services we provide to our clients.We cover a wide range of Permanent, Contract and Executive roles, along with designed search and selection programmes tailored for our clients' needs that offer support services through the whole project lifecycle. Get in contact today and see how we can transform your business with our tailored services",
+     "employee_trends": null,
+     "logo_url": "https://api.descovo.com/v1/company-logo/at_a0a81580d1384607b06bcff5a2ecf138.jpeg",
+     "similar_companies": null,
+     "full_funding_rounds": null,
+     "funding_round_stats": null,
+     "investment_stats": null,
+     "is_investor": false,
+     "investor_type": null,
+     "investor_categories": null,
+     "technologies_used": null,
+     "platforms": null
+    }
+   ],
+   "nextCursor": "gAAAAABrGDrWKsXnor1mK-IxXhscI1dzzd995H5D9t8RBL0s8OJmzLuD81ATfV20gH71_CiBMdL-IHTVD5riXLkDILyUtRNjpNv9KjnNAxfw2iqx_WL-9GQ=",
+   "searchParams": {
+    "headquartersCountryCode": {
+     "anyOf": [
+      "ZAF"
+     ]
+    },
+    "employeeCountV2": {
+     "lowerBoundExclusive": 0,
+     "upperBoundInclusive": 50
+    }
+   }
+  },
+  "credits": {
+   "charged": 12,
+   "available": null
+  }
+ },
+ "budget": {
+  "capUsd": 1,
+  "spentUsd": 0.8497,
+  "remainingUsd": 0.1503
+ },
+ "message": "Probe call cost $0.2376 (call 01a256a5b0f27acf9e663ff646c3502d). Probe budget remaining $0.15."
+}

@@ -1,0 +1,254 @@
+{
+ "boss": "ceo@businesshustle.co.za",
+ "campaign": "Founding 100 — boss recruitment outreach (treg)",
+ "balanceBefore": 6.4152,
+ "balanceAfter": 5.5044,
+ "searches": [
+  {
+   "city": "Johannesburg",
+   "query": "owner-operated accounting firms and bookkeeping practices in Johannesburg South Africa",
+   "ok": true,
+   "costUsd": 0.4356,
+   "rows": 20,
+   "budget": {
+    "capUsd": 3,
+    "spentUsd": 1.2853,
+    "remainingUsd": 1.7147
+   }
+  },
+  {
+   "city": "Pretoria",
+   "query": "owner-operated law firms and veterinary clinics in Pretoria South Africa",
+   "ok": true,
+   "costUsd": 0.297,
+   "rows": 13,
+   "budget": {
+    "capUsd": 3,
+    "spentUsd": 1.5823,
+    "remainingUsd": 1.4177
+   }
+  },
+  {
+   "city": "Cape Town",
+   "query": "owner-operated estate agencies and home services businesses in Cape Town South Africa",
+   "ok": true,
+   "costUsd": 0.1782,
+   "rows": 7,
+   "budget": {
+    "capUsd": 3,
+    "spentUsd": 1.7605,
+    "remainingUsd": 1.2395
+   }
+  }
+ ],
+ "zaRowsCollected": 40,
+ "deduped": 40,
+ "emailsFound": 0,
+ "emailCostUsd": 0,
+ "benchPosts": [
+  {
+   "ok": true,
+   "member": {
+    "email": "ceo@businesshustle.co.za",
+    "name": "Jacob Seatlholo",
+    "businessName": "Business Hustle"
+   },
+   "campaign": "Founding 100 — boss recruitment outreach (treg)",
+   "createdCount": 40,
+   "skippedCount": 0,
+   "deadEmailsStripped": 0,
+   "created": [
+    {
+     "id": "cmxeyw7mt001ejs07k2sxswsa",
+     "company": "The Beancounter"
+    },
+    {
+     "id": "cmxeyw7n0001gjs07fm433k86",
+     "company": "One Percent Accounting and Auditing"
+    },
+    {
+     "id": "cmxeyw7n5001ijs07dd74edlb",
+     "company": "Nexia SAB&T"
+    },
+    {
+     "id": "cmxeyw7n9001kjs076d2jn6jt",
+     "company": "Botha & Van Rooyen Accountants"
+    },
+    {
+     "id": "cmxeyw7ne001mjs079z95til4",
+     "company": "CTF Services"
+    },
+    {
+     "id": "cmxeyw7nk001ojs07mkmz7yet",
+     "company": "Rae & Associates"
+    },
+    {
+     "id": "cmxeyw7no001qjs07o8st0yc9",
+     "company": "SAIPA - South African Institute of Professional Accountants"
+    },
+    {
+     "id": "cmxeyw7nt001sjs07f7viuf8o",
+     "company": "Innovative CFO"
+    },
+    {
+     "id": "cmxeyw7nx001ujs07w69eb1jj",
+     "company": "CVW Accounting & Bookkeeping"
+    },
+    {
+     "id": "cmxeyw7o2001wjs07zu11vnlj",
+     "company": "SAICA"
+    },
+    {
+     "id": "cmxeyw7o6001yjs07m3tmlk9t",
+     "company": "Ubuntu Division Pty Ltd"
+    },
+    {
+     "id": "cmxeyw7oc0020js07sa1nfx4p",
+     "company": "ThriveCFO"
+    },
+    {
+     "id": "cmxeyw7oh0022js07lvhmjxng",
+     "company": "Nadine Lopes Bookkeeping Services"
+    },
+    {
+     "id": "cmxeyw7om0024js07ptxd7wq6",
+     "company": "Apex Digital Accountants (Pty) Ltd"
+    },
+    {
+     "id": "cmxeyw7oq0026js073yz7og4s",
+     "company": "CFO360"
+    },
+    {
+     "id": "cmxeyw7ow0028js07rl9j99ao",
+     "company": "Myccountant"
+    },
+    {
+     "id": "cmxeyw7p0002ajs07s92zct67",
+     "company": "Bizzacc Midrand"
+    },
+    {
+     "id": "cmxeyw7p6002cjs07coh9gc8z",
+     "company": "MGT Accounting and Consulting Inc"
+    },
+    {
+     "id": "cmxeyw7pb002ejs07pyp6zt9o",
+     "company": "Acto Business Solutions"
+    },
+    {
+     "id": "cmxeyw7pg002gjs07u27835cj",
+     "company": "Thalitha Consulting"
+    },
+    {
+     "id": "cmxeyw7pk002ijs076vqs6c4p",
+     "company": "Inlexso"
+    },
+    {
+     "id": "cmxeyw7pq002kjs07y0sg7g02",
+     "company": "PharmaLaw"
+    },
+    {
+     "id": "cmxeyw7pu002mjs07hlgrzy8f",
+     "company": "Ric Martin Incorporated"
+    },
+    {
+     "id": "cmxeyw7pz002ojs074fgpgx3p",
+     "company": "Moss and Associates Inc"
+    },
+    {
+     "id": "cmxeyw7q4002qjs07po87axr0",
+     "company": "LHL Attorneys Inc"
+    },
+    {
+     "id": "cmxeyw7q8002sjs0789yda1l9",
+     "company": "Christopher Consulting"
+    },
+    {
+     "id": "cmxeyw7qc002ujs07b0st6uta",
+     "company": "Farah & Parker Attorneys"
+    },
+    {
+     "id": "cmxeyw7qg002wjs07rhihn8jn",
+     "company": "SAMLA - The South African Medico Legal Association"
+    },
+    {
+     "id": "cmxeyw7ql002yjs076jrd6a3r",
+     "company": "Boqapi Consulting Services (Pty) Ltd"
+    },
+    {
+     "id": "cmxeyw7qq0030js07dor2g0e9",
+     "company": "Khoele & Associates"
+    },
+    {
+     "id": "cmxeyw7qu0032js07ug6kvbee",
+     "company": "Legricon (Pty) Ltd"
+    },
+    {
+     "id": "cmxeyw7qz0034js07hc63qhke",
+     "company": "MACHACHA ATTORNEYS"
+    },
+    {
+     "id": "cmxeyw7r40036js07d6wfalf9",
+     "company": "Swartz Attorneys"
+    },
+    {
+     "id": "cmxeyw7r80038js07y7lovis5",
+     "company": "Petal&Post Pty Ltd"
+    },
+    {
+     "id": "cmxeyw7rc003ajs07vv4gm5xz",
+     "company": "Lifta South Africa"
+    },
+    {
+     "id": "cmxeyw7rh003cjs07yt554i3k",
+     "company": "Kinesis Holdings Pty Ltd"
+    },
+    {
+     "id": "cmxeyw7rl003ejs07ys73i3xt",
+     "company": "David Matthews Painting & Waterproofing Contractors"
+    },
+    {
+     "id": "cmxeyw7rq003gjs075ivon4qc",
+     "company": "Optimus Property Solutions"
+    },
+    {
+     "id": "cmxeyw7rv003ijs07ltufvw5u",
+     "company": "Annette Laing Property Consultants cc"
+    },
+    {
+     "id": "cmxeyw7rz003kjs076n5xlo4b",
+     "company": "NS-char (PTY) Ltd"
+    }
+   ],
+   "skipped": []
+  }
+ ],
+ "bookNow": {
+  "total": 1011,
+  "byStage": [
+   {
+    "stage": "CONTACTED",
+    "count": 320
+   },
+   {
+    "stage": "QUOTE_SENT",
+    "count": 8
+   },
+   {
+    "stage": "LOST",
+    "count": 17
+   },
+   {
+    "stage": "QUALIFIED",
+    "count": 5
+   },
+   {
+    "stage": "WON",
+    "count": 3
+   },
+   {
+    "stage": "NEW",
+    "count": 658
+   }
+  ]
+ }
+}
