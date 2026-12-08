@@ -5,9 +5,12 @@ import { db } from '@/lib/db'
 
 type Ctx = { params: Promise<{ id: string }> }
 
+// The path segment may be the user's id OR their email — same law as the
+// client pool door. Old accounts (the owner's own) predate the roster's
+// newest-500 window and otherwise have no door that answers by email.
 async function loadTarget(id: string) {
   return db.user.findUnique({
-    where: { id },
+    where: id.includes('@') ? { email: id.toLowerCase().trim() } : { id },
     select: {
       id: true, email: true, name: true, businessName: true, industry: true, city: true,
       phone: true, role: true, platformAdmin: true, accountStatus: true, suspendedAt: true,

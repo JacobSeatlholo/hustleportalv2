@@ -28,8 +28,9 @@ import { queueOfflineWrite, isOfflineFailure } from '@/lib/offlineOutbox'
 import {
   Plus, Upload, Sparkles, Loader2, Lock, Eye, Trash2, Phone, Mail, Globe, User,
   Search, RefreshCw, X, HandCoins, MapPin, MailCheck, CalendarPlus, Check,
-  ThumbsUp, ThumbsDown, RotateCcw, Pencil, Lightbulb,
+  ThumbsUp, ThumbsDown, RotateCcw, Pencil, Lightbulb, HelpCircle,
 } from 'lucide-react'
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion'
 
 // Where a lead came from, in words a member understands. Internal tooling
 // names stay internal: the pipeline always shows the honest, neutral face.
@@ -61,6 +62,10 @@ export default function LeadsView() {
   const [view, setView] = useState<'kanban' | 'list'>('kanban')
   const [scope, setScope] = useState<'all' | 'mine' | 'team'>('all')
   const [stageFilter, setStageFilter] = useState<string>('ALL')
+  // The list window cap: when the fetch comes back full, the member knows the
+  // board shows the newest 1000 and filters/search reach the rest.
+  const [listCapped, setListCapped] = useState(false)
+  const [showFaq, setShowFaq] = useState(false)
   const [q, setQ] = useState('')
   const [qDebounced, setQDebounced] = useState('')
   // Workspace focus: follows the active workspace (top nav switcher) until the user picks explicitly.
@@ -137,9 +142,15 @@ export default function LeadsView() {
     if (leads.length === 0) setLoading(true)
     try {
       const pid = effProject && effProject !== 'ALL' ? `&projectId=${encodeURIComponent(effProject)}` : ''
-      const res = await api<{ leads: Lead[]; opens?: Record<string, { openedAt: string; openCount: number }> }>(`/api/leads?scope=${scope}${pid}${qDebounced ? `&q=${encodeURIComponent(qDebounced)}` : ''}`)
+      // Stage filtering runs server side: the client-side filter could only
+      // sift the fetched window, so rows beyond it were invisible no matter
+      // what the stage dropdown said.
+      const st = stageFilter !== 'ALL' ? `&stage=${encodeURIComponent(stageFilter)}` : ''
+      const res = await api<{ leads: Lead[]; opens?: Record<string, { openedAt: string; openCount: number }> }>(`/api/leads?scope=${scope}${pid}${st}${qDebounced ? `&q=${encodeURIComponent(qDebounced)}` : ''}`)
       setLeads(res.leads)
       setOpens(res.opens || {})
+      // The list window is capped; say so instead of silently hiding a big book.
+      setListCapped(res.leads.length >= 1000)
     } catch {
       toast({ title: 'Failed to load leads', variant: 'destructive' })
     } finally {
@@ -154,7 +165,7 @@ export default function LeadsView() {
     const openDiscover = () => setShowDiscover(true)
     window.addEventListener('hp:discover', openDiscover)
     return () => window.removeEventListener('hp:discover', openDiscover)
-  }, [scope, qDebounced, effProject])
+  }, [scope, qDebounced, effProject, stageFilter])
 
   // Typing stays instant; the server search trails 350ms behind.
   useEffect(() => {
@@ -330,7 +341,16 @@ export default function LeadsView() {
           </SelectContent>
         </Select>
         <Button variant="ghost" size="icon" onClick={load} title="Refresh"><RefreshCw className="h-4 w-4" /></Button>
+        <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={() => setShowFaq(true)}>
+          <HelpCircle className="h-4 w-4 mr-1" /> How leads work
+        </Button>
       </div>
+
+      {listCapped && (
+        <div className="rounded-lg border border-border bg-muted/40 px-3 py-2 text-xs text-muted-foreground">
+          Showing your newest 1,000 leads. Use the stage filter or search to reach the rest — nothing is missing, the list just starts at the newest.
+        </div>
+      )}
 
       {/* Content */}
       {loading ? (
@@ -431,6 +451,65 @@ export default function LeadsView() {
       <AddLeadDialog open={showAdd} onOpenChange={setShowAdd} onSaved={() => { load(); bumpRefresh() }} />
       <DiscoverDialog open={showDiscover} onOpenChange={setShowDiscover} onSaved={() => { load(); bumpRefresh() }} />
       <ImportDialog open={showImport} onOpenChange={setShowImport} onSaved={() => { load(); bumpRefresh() }} />
+
+      {/* The lead engine, explained once, where people actually use it. Honest
+          answers only: where rows come from, why contact details vary, what
+          spends wallet money, what makes results sharper. */}
+      <Dialog open={showFaq} onOpenChange={setShowFaq}>
+        <DialogContent className="sm:max-w-xl max-h-[85vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="font-display text-xl">How leads work</DialogTitle>
+            <DialogDescription className="text-sm">
+              Short, honest answers about the lead engine.
+            </DialogDescription>
+          </DialogHeader>
+          <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="q1">
+              <AccordionTrigger className="text-sm font-semibold">How does the lead engine find leads?</AccordionTrigger>
+              <AccordionContent className="text-sm text-muted-foreground">
+                Every search starts from one profile line — <b>who you sell to, what you sell, and where</b>. That line comes from what you typed at signup (your one-line business description and your ideal-customer answer) and your saved profile. The engine then matches real businesses from open business directories and verified data providers against that line, and ranks each one by how likely it is to buy what you sell. The sharper your ideal-customer line, the sharper every result.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="q2">
+              <AccordionTrigger className="text-sm font-semibold">Where do my leads actually come from?</AccordionTrigger>
+              <AccordionContent className="text-sm text-muted-foreground">
+                Three real sources, never invented ones. 1) The OpenStreetMap business directory — real places, listed contact details. 2) Verified data providers — companies checked and enriched, used when configured. 3) The house pool — rows already found and verified in earlier scans that match what you asked for; serving them is instant and free. If a source is down or a search comes back empty, the app tells you exactly that instead of making faces up.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="q3">
+              <AccordionTrigger className="text-sm font-semibold">Why did my first search feel off-target?</AccordionTrigger>
+              <AccordionContent className="text-sm text-muted-foreground">
+                Almost always the profile line, not the engine. A vague description like &ldquo;we help businesses grow&rdquo; makes every business look like a buyer. Say the concrete who: &ldquo;vet practices and accountants in Pretoria that want a steady flow of new clients&rdquo;. Set it once — at signup question 4, or any time in Profile under your ideal customer — and every scan after that runs on it. Saving or dismissing rows also teaches the engine your taste.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="q4">
+              <AccordionTrigger className="text-sm font-semibold">Why do some leads have no email or phone?</AccordionTrigger>
+              <AccordionContent className="text-sm text-muted-foreground">
+                The engine only shows contact details it actually found in a public source — never a guessed address. Directory rows often carry a website or phone but not a named email; verified rows carry checked addresses. Use the reveal on a card to unlock the verified contact where one exists.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="q5">
+              <AccordionTrigger className="text-sm font-semibold">What costs wallet money here?</AccordionTrigger>
+              <AccordionContent className="text-sm text-muted-foreground">
+                Reveals — unlocking a verified email or phone on a lead — spend wallet credit; scans themselves run on the plan. Failed sends never charge, and the app says so on the card when a reveal has a cost before you tap it.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="q6">
+              <AccordionTrigger className="text-sm font-semibold">Why can&rsquo;t I see all my leads in the list?</AccordionTrigger>
+              <AccordionContent className="text-sm text-muted-foreground">
+                The board loads your newest 1,000 rows so it stays fast. Nothing is hidden or lost: pick a stage in the filter (e.g. New) or search a company name and the server fetches exactly those, including older rows. The counts you see on stage columns reflect the loaded window.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="q7">
+              <AccordionTrigger className="text-sm font-semibold">What is the difference between a scan result and a pipeline lead?</AccordionTrigger>
+              <AccordionContent className="text-sm text-muted-foreground">
+                A scan (Find leads with AI) proposes faces; you review and save the ones you want — saved rows land in your pipeline as New. Rows from a campaign run by the team land on your review bench first: they only join your pipeline when you add them. You always get the final say on what enters your book.
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </DialogContent>
+      </Dialog>
+
       <LeadDetailDialog lead={detail} onOpenChange={(o) => !o && setDetail(null)} onReveal={() => reveal(detail!)} onMoved={(s) => detail && moveStage(detail, s)} onVerdict={rateLead} onChanged={() => { load(); bumpRefresh() }} projects={session?.projects ?? []} stageLabels={stageLabels} />
     </div>
   )

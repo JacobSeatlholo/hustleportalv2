@@ -462,8 +462,12 @@ export async function tregToolsCatalog(): Promise<{ ok: boolean; tools: TregCata
 // The probe door's lifetime spend: a dedicated durable counter, NOT the call
 // ledger ring (200 receipts can hold less than the probe budget in paid calls,
 // so the ring's arithmetic could undercount).
+// Raised 1.0 → 3.0 on the owner's explicit order (2026-12-08): "use treg to
+// get the leads as there is balance there". The founder supply for the boss's
+// own outreach spends treg balance directly through this door; the old $1 cap
+// had $0.85 of prior probe spend against it and could not hold one city batch.
 const PROBE_SPEND_KEY = 'TREG_PROBE_SPEND'
-export const TREG_PROBE_BUDGET_USD = 1.0
+export const TREG_PROBE_BUDGET_USD = 3.0
 
 async function probeSpendRead(): Promise<number> {
   try {

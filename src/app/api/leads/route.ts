@@ -14,6 +14,11 @@ export async function GET(req: NextRequest) {
   const scope = url.searchParams.get('scope') || 'all' // all | mine | team
   const q = url.searchParams.get('q') || ''
   const projectId = url.searchParams.get('projectId') || ''
+  // stage= filters server side, as this route's own signature always promised.
+  // Client-side filtering alone could not reach past the list window: a member
+  // with a 900-row book saw the newest 500 only, and rows beyond it were
+  // unreachable by any filter (the boss's invisible 618 NEW, 2026-12-08).
+  const stage = url.searchParams.get('stage') || ''
 
   const memberships = await db.teamMember.findMany({ where: { userId }, select: { teamId: true } })
   const teamIds = memberships.map((m) => m.teamId)
@@ -27,6 +32,7 @@ export async function GET(req: NextRequest) {
     where.OR = [{ userId }, { teamId: { in: teamIds } }]
   } else where.userId = userId
   if (q) where.company = { contains: q }
+  if (stage) where.stage = stage
   if (projectId && projectId !== 'ALL') {
     const project = await resolveProject(userId, projectId)
     if (project.id !== projectId) return NextResponse.json({ error: 'Unknown project.' }, { status: 404 })
@@ -36,7 +42,10 @@ export async function GET(req: NextRequest) {
   const leads = await db.lead.findMany({
     where,
     orderBy: { createdAt: 'desc' },
-    take: 500,
+    // 1000, not 500: a real book outgrew the old window and hid its own rows.
+    // The client shows a notice when the list is capped, and stage/search
+    // filters now run server side, so every row stays reachable.
+    take: 1000,
   })
   // Who already opened our email? One query for the page, keyed by lead.
   // Rows without an open never appear here: no badge means not opened yet.
