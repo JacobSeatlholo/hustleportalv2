@@ -1,0 +1,30 @@
+{
+ "loaded": {
+  "created": 13,
+  "skipped": 1,
+  "deadStripped": 0,
+  "skippedDetail": [
+   {
+    "company": "FAS Chartered Accountants",
+    "reason": "already in this pool"
+   }
+  ]
+ },
+ "neverDelivered": [],
+ "draftsStaged": 6,
+ "draftsSkipped": 0,
+ "pipelineAfter": {
+  "total": 41,
+  "byStage": [
+   {
+    "stage": "CONTACTED",
+    "count": 5
+   },
+   {
+    "stage": "NEW",
+    "count": 36
+   }
+  ]
+ },
+ "walletAtRun": 35600
+}

@@ -1,0 +1,243 @@
+{
+ "rowsTotal": 30,
+ "byStatus": {
+  "SENT": 27,
+  "FAILED": 3
+ },
+ "byProvider": {
+  "PLATFORM": 27,
+  "NONE": 3
+ },
+ "engineRows": 27,
+ "openRows": 8,
+ "opens": [
+  {
+   "subject": "A complimentary Practice Risk & Continuity Checklist for your practice",
+   "to": "seatlholojacob@gmail.com",
+   "openCount": 1,
+   "openedAt": "2026-12-08T05:05:29.711Z",
+   "provider": "PLATFORM",
+   "createdAt": "2026-12-07T15:44:48.706Z"
+  },
+  {
+   "subject": "A complimentary Practice Risk & Continuity Checklist for your practice",
+   "to": "seatlholojacob@gmail.com",
+   "openCount": 2,
+   "openedAt": "2026-12-07T15:47:54.654Z",
+   "provider": "PLATFORM",
+   "createdAt": "2026-12-07T15:44:48.218Z"
+  },
+  {
+   "subject": "A complimentary Practice Risk & Continuity Checklist for your practice",
+   "to": "admin@vusapmb.co.za",
+   "openCount": 1,
+   "openedAt": "2026-12-07T13:26:52.153Z",
+   "provider": "PLATFORM",
+   "createdAt": "2026-12-07T13:26:37.224Z"
+  },
+  {
+   "subject": "A complimentary Practice Risk & Continuity Checklist for your practice",
+   "to": "admin@clarendonvet.co.za",
+   "openCount": 1,
+   "openedAt": "2026-12-07T13:57:49.878Z",
+   "provider": "PLATFORM",
+   "createdAt": "2026-12-07T13:25:51.733Z"
+  },
+  {
+   "subject": "A complimentary Practice Risk & Continuity Checklist for your practice",
+   "to": "mail@agjenkins.co.za",
+   "openCount": 1,
+   "openedAt": "2026-12-07T13:26:03.096Z",
+   "provider": "PLATFORM",
+   "createdAt": "2026-12-07T13:25:51.066Z"
+  },
+  {
+   "subject": "A complimentary Practice Risk & Continuity Checklist for your practice",
+   "to": "info@tathamwilkes.co.za",
+   "openCount": 1,
+   "openedAt": "2026-12-07T14:02:34.917Z",
+   "provider": "PLATFORM",
+   "createdAt": "2026-12-07T13:25:50.689Z"
+  },
+  {
+   "subject": "A complimentary Practice Risk & Continuity Checklist for your practice",
+   "to": "info@srd-accountants.co.za",
+   "openCount": 1,
+   "openedAt": "2026-12-07T15:55:15.599Z",
+   "provider": "PLATFORM",
+   "createdAt": "2026-12-07T13:25:50.493Z"
+  },
+  {
+   "subject": "Your Avenzara project is live: 10 hand-picked outdoor leads",
+   "to": "wealthykabir@gmail.com",
+   "openCount": 4,
+   "openedAt": "2026-11-04T07:07:26.488Z",
+   "provider": "PLATFORM",
+   "createdAt": "2026-11-04T07:05:33.783Z"
+  }
+ ],
+ "byCampaign": {
+  "Sanlam wave-2 outreach — replica": {
+   "total": 2,
+   "sent": 2,
+   "failed": 0,
+   "draft": 0,
+   "opens": 3
+  },
+  "Sanlam wave-2 outreach": {
+   "total": 26,
+   "sent": 23,
+   "failed": 3,
+   "draft": 0,
+   "opens": 5
+  },
+  "(no campaign tag)": {
+   "total": 1,
+   "sent": 1,
+   "failed": 0,
+   "draft": 0,
+   "opens": 0
+  },
+  "avenzara-live": {
+   "total": 1,
+   "sent": 1,
+   "failed": 0,
+   "draft": 0,
+   "opens": 4
+  }
+ },
+ "newest": [
+  {
+   "status": "SENT",
+   "provider": "PLATFORM",
+   "subject": "A complimentary Practice Risk & Continuity Checklist for your practice",
+   "to": "seatlholojacob@gmail.com",
+   "campaign": "Sanlam wave-2 outreach — replica",
+   "createdAt": "2026-12-07T15:44:48.706Z",
+   "error": null,
+   "openCount": 1
+  },
+  {
+   "status": "SENT",
+   "provider": "PLATFORM",
+   "subject": "A complimentary Practice Risk & Continuity Checklist for your practice",
+   "to": "seatlholojacob@gmail.com",
+   "campaign": "Sanlam wave-2 outreach — replica",
+   "createdAt": "2026-12-07T15:44:48.218Z",
+   "error": null,
+   "openCount": 2
+  },
+  {
+   "status": "SENT",
+   "provider": "PLATFORM",
+   "subject": "A complimentary Practice Risk & Continuity Checklist for your practice",
+   "to": "info@pmbsecurity.co.za",
+   "campaign": "Sanlam wave-2 outreach",
+   "createdAt": "2026-12-07T13:26:37.325Z",
+   "error": null,
+   "openCount": 0
+  },
+  {
+   "status": "SENT",
+   "provider": "PLATFORM",
+   "subject": "A complimentary Practice Risk & Continuity Checklist for your practice",
+   "to": "admin@vusapmb.co.za",
+   "campaign": "Sanlam wave-2 outreach",
+   "createdAt": "2026-12-07T13:26:37.224Z",
+   "error": null,
+   "openCount": 1
+  },
+  {
+   "status": "SENT",
+   "provider": "PLATFORM",
+   "subject": "A complimentary Practice Risk & Continuity Checklist for your practice",
+   "to": "claims@phattorneys.co.za",
+   "campaign": "Sanlam wave-2 outreach",
+   "createdAt": "2026-12-07T13:26:37.119Z",
+   "error": null,
+   "openCount": 0
+  },
+  {
+   "status": "FAILED",
+   "provider": "NONE",
+   "subject": "A complimentary Practice Risk & Continuity Checklist for your practice",
+   "to": "info@pmbsecurity.co.za",
+   "campaign": "Sanlam wave-2 outreach",
+   "createdAt": "2026-12-07T13:25:52.211Z",
+   "error": "HustlePortal engine error: Email service error 429: {\"message\":\"Too many requests. You can only make 10 requests per second. See rate limit response headers for more information. Or contact support to increa",
+   "openCount": 0
+  },
+  {
+   "status": "FAILED",
+   "provider": "NONE",
+   "subject": "A complimentary Practice Risk & Continuity Checklist for your practice",
+   "to": "admin@vusapmb.co.za",
+   "campaign": "Sanlam wave-2 outreach",
+   "createdAt": "2026-12-07T13:25:52.168Z",
+   "error": "HustlePortal engine error: Email service error 429: {\"message\":\"Too many requests. You can only make 10 requests per second. See rate limit response headers for more information. Or contact support to increa",
+   "openCount": 0
+  },
+  {
+   "status": "SENT",
+   "provider": "PLATFORM",
+   "subject": "A complimentary Practice Risk & Continuity Checklist for your practice",
+   "to": "mail@khuselani.co.za",
+   "campaign": "Sanlam wave-2 outreach",
+   "createdAt": "2026-12-07T13:25:52.080Z",
+   "error": null,
+   "openCount": 0
+  },
+  {
+   "status": "SENT",
+   "provider": "PLATFORM",
+   "subject": "A complimentary Practice Risk & Continuity Checklist for your practice",
+   "to": "info@mitsecurity.co.za",
+   "campaign": "Sanlam wave-2 outreach",
+   "createdAt": "2026-12-07T13:25:51.990Z",
+   "error": null,
+   "openCount": 0
+  },
+  {
+   "status": "SENT",
+   "provider": "PLATFORM",
+   "subject": "A complimentary Practice Risk & Continuity Checklist for your practice",
+   "to": "admin@hayfieldsvet.co.za",
+   "campaign": "Sanlam wave-2 outreach",
+   "createdAt": "2026-12-07T13:25:51.906Z",
+   "error": null,
+   "openCount": 0
+  },
+  {
+   "status": "SENT",
+   "provider": "PLATFORM",
+   "subject": "A complimentary Practice Risk & Continuity Checklist for your practice",
+   "to": "vethouse@mweb.co.za",
+   "campaign": "Sanlam wave-2 outreach",
+   "createdAt": "2026-12-07T13:25:51.820Z",
+   "error": null,
+   "openCount": 0
+  },
+  {
+   "status": "SENT",
+   "provider": "PLATFORM",
+   "subject": "A complimentary Practice Risk & Continuity Checklist for your practice",
+   "to": "admin@clarendonvet.co.za",
+   "campaign": "Sanlam wave-2 outreach",
+   "createdAt": "2026-12-07T13:25:51.733Z",
+   "error": null,
+   "openCount": 1
+  }
+ ],
+ "kabirId": "cmvf3zwps0000jt08ito66agv",
+ "wallet": {
+  "balance": 35600
+ },
+ "pipeline": {
+  "stages": {
+   "CONTACTED": 5,
+   "NEW": 23
+  },
+  "total": 28
+ },
+ "campaigns": null
+}
