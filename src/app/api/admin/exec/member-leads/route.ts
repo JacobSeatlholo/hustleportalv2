@@ -289,8 +289,25 @@ export async function POST(req: NextRequest) {
     if (stages.length === 0) {
       return NextResponse.json({ error: `stages must be some of: ${ALLOWED_STAGES.join(', ')}.` }, { status: 400 })
     }
+    // Idempotency guard: a lead that already has a SENT row under this
+    // campaign never gets a second one, no matter how often the blast is
+    // re-run (deploy retries, manual pokes). One first touch per lead is
+    // the law the outreach gate was built on. The SENT set is read BEFORE
+    // the candidate query so each run takes the next 100 UNSENT rows: the
+    // wave advances every run instead of staring at the same oldest 100
+    // while the rest of the book waits behind them.
+    const priorRows = await db.emailLog.findMany({
+      where: { userId: user.id, campaign: blastCampaign, status: 'SENT', leadId: { not: null } },
+      select: { leadId: true },
+    })
+    const alreadySent = new Set(priorRows.map((r) => r.leadId!))
     const leads = await db.lead.findMany({
-      where: { userId: user.id, stage: { in: stages }, email: { not: null } },
+      where: {
+        userId: user.id,
+        stage: { in: stages },
+        email: { not: null },
+        ...(alreadySent.size ? { id: { notIn: [...alreadySent] } } : {}),
+      },
       select: { id: true, company: true, contactName: true, email: true },
       orderBy: { createdAt: 'asc' },
       take: 100,
@@ -311,15 +328,6 @@ export async function POST(req: NextRequest) {
       select: { email: true },
     })
     const suppressed = new Set(suppressions.map((s) => s.email.toLowerCase()))
-    // Idempotency guard: a lead that already has a SENT row under this
-    // campaign never gets a second one, no matter how often the blast is
-    // re-run (deploy retries, manual pokes). One first touch per lead is
-    // the law the outreach gate was built on.
-    const priorRows = await db.emailLog.findMany({
-      where: { userId: user.id, campaign: blastCampaign, status: 'SENT', leadId: { not: null } },
-      select: { leadId: true },
-    })
-    const alreadySent = new Set(priorRows.map((r) => r.leadId!))
     const results: { company: string; email: string; status: string; provider?: string; error?: string }[] = []
     let spentCents = 0
     for (const lead of leads) {
