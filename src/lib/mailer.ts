@@ -53,6 +53,10 @@ export type OutgoingMail = {
   /** Open-tracking pixel for engine sends — the read receipts the mail log
    *  shows. Engine lane only; a send from their own Gmail carries no tracker. */
   pixelUrl?: string
+  /** The signed one-tap unsubscribe link of the send's own log row — the
+   *  opt-out law cold mail obeys. The themed chrome renders it in the tail;
+   *  plain sends carry it as a line under the body. */
+  unsubscribeUrl?: string
   /** The mail look the sender picked in the composer. Undefined/'plain' sends
    *  exactly as always (text only); a branded look rides the same body as html
    *  alongside the plain text, on BOTH member lanes (their Gmail + the engine). */

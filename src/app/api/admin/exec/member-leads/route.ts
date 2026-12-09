@@ -7,7 +7,7 @@ import { sendPushToUser } from '@/lib/push'
 import { sendMail } from '@/lib/mailer'
 import { spendCredits, formatRands } from '@/lib/wallet'
 import { SPEND_ACTIONS } from '@/lib/spend'
-import { APP_BASE } from '@/lib/campaignqueue'
+import { APP_BASE, unsubscribeUrl } from '@/lib/campaignqueue'
 import { tregAutofillCall, tregAutofillSpendMicro, tregVerifyEmail, TREG_AUTOFILL_DAILY_BUDGET_USD } from '@/lib/tregverify'
 import crypto from 'node:crypto'
 
@@ -362,11 +362,19 @@ export async function POST(req: NextRequest) {
           campaign: blastCampaign,
         },
       })
+      // The signed one-tap unsubscribe link is derived from the row id, so it
+      // exists only after staging: build it, then write the plain-text line
+      // into the stored body so the log always shows what the recipient saw.
+      // (The themed chrome renders the link itself; the blast sends plain.)
+      const unsub = unsubscribeUrl(row.id)
+      const finalBody = `${mailBody}\n\nNot for you? Unsubscribe in one tap: ${unsub}`
+      await db.emailLog.update({ where: { id: row.id }, data: { body: finalBody } })
       const result = await sendMail(user.id, {
         to: lead.email!,
         subject,
-        body: mailBody,
+        body: finalBody,
         pixelUrl: `${APP_BASE}/api/mail/open/${row.id}`,
+        unsubscribeUrl: unsub,
       })
       await db.emailLog.update({
         where: { id: row.id },
