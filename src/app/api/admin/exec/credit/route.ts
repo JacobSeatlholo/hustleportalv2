@@ -111,3 +111,29 @@ export async function POST(req: NextRequest) {
 
   return NextResponse.json({ ok: true, name: user.name, walletCents: wallet.balance, addedCents: cents })
 }
+
+// GET /api/admin/exec/credit?email=... — the wallet lens: what a member's
+// wallet can actually cover before HQ fires something that spends it (a
+// blast, a supply run). Read-only; the ledger stays the single truth.
+export async function GET(req: NextRequest) {
+  const gate = await requireExec()
+  if (!gate.ok) return gate.res
+
+  const url = new URL(req.url)
+  const email = url.searchParams.get('email')?.trim().toLowerCase() || ''
+  const userIdParam = url.searchParams.get('userId')?.trim() || ''
+  if (!email && !userIdParam) {
+    return NextResponse.json({ error: 'Name the member: email or userId.' }, { status: 400 })
+  }
+  const user = await db.user.findUnique({
+    where: email ? { email } : { id: userIdParam },
+    select: { id: true, name: true, email: true },
+  })
+  if (!user) return NextResponse.json({ error: 'Member not found.' }, { status: 404 })
+  const wallet = await db.wallet.findUnique({ where: { userId: user.id } })
+  return NextResponse.json({
+    ok: true,
+    member: { email: user.email, name: user.name },
+    balanceRands: Number(((wallet?.balance ?? 0) / 100).toFixed(2)),
+  })
+}

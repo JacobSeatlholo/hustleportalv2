@@ -30,23 +30,49 @@ const OUTREACH_BOOKING = {
     'The 15 minutes covers the two continuity questions every practice owner faces — if you couldn\u2019t work tomorrow, how resilient is the practice, and is there a clear plan for the value you\u2019ve built when you eventually step away — plus a walk-through of the complimentary Practice Risk & Continuity Checklist (partner buy-and-sell arrangements, key-person protection, employee benefits, retirement planning and personal estate planning). The checklist is yours to keep and use as you see fit. No obligation, and nothing to prepare beforehand.',
   // Weekday mornings + early afternoons, SAST wall times — protects the
   // practice-day crunch while giving every diary in the Midlands a fair pick.
+    avail: JSON.stringify({
+      1: [{ s: '09:00', e: '11:00' }, { s: '14:00', e: '15:30' }],
+      2: [{ s: '09:00', e: '11:00' }, { s: '14:00', e: '15:30' }],
+      3: [{ s: '09:00', e: '11:00' }, { s: '14:00', e: '15:30' }],
+      4: [{ s: '09:00', e: '11:00' }, { s: '14:00', e: '15:30' }],
+      5: [{ s: '09:00', e: '11:00' }],
+    }),
+}
+
+// The boss's own outreach booking link (2026-12-09): Jacob's cold campaign
+// goes to every kind of small business, not just insurance practices, so the
+// Practice Risk & Continuity branding does not fit. 15 minutes still, same
+// buffer, but the weekday windows plus BOTH weekend days until 17:00 SAST —
+// the boss said "i'm also available on weekends until 17h00".
+const BOSS_OUTREACH_BOOKING = {
+  title: '15-minute call with Jacob Seatlholo — Business Hustle',
+  kind: 'VIDEO',
+  durationMin: 15,
+  bufferMin: 15,
+  description:
+    '15 minutes, no obligation, nothing to prepare. We look at who your real customers are in your market, and the Business Hustle engine shows you the actual businesses that need what you sell — real names, phones and websites, checked before they reach your pipeline, not scraped lists. You leave with a clear picture of how your next customers get found, and how the rest of the work (invoicing, tasks, the money view) runs in the same place.',
+  // Weekday mornings + early afternoons, then BOTH weekend days 09:00–17:00
+  // SAST — the boss's own words for the weekend extension.
   avail: JSON.stringify({
     1: [{ s: '09:00', e: '11:00' }, { s: '14:00', e: '15:30' }],
     2: [{ s: '09:00', e: '11:00' }, { s: '14:00', e: '15:30' }],
     3: [{ s: '09:00', e: '11:00' }, { s: '14:00', e: '15:30' }],
     4: [{ s: '09:00', e: '11:00' }, { s: '14:00', e: '15:30' }],
     5: [{ s: '09:00', e: '11:00' }],
+    6: [{ s: '09:00', e: '17:00' }],
+    0: [{ s: '09:00', e: '17:00' }],
   }),
 }
 
-async function ensureOutreachBookingLink(userId: string): Promise<string> {
+async function ensureOutreachBookingLink(userId: string, titlePrefix = 'Practice Risk & Continuity'): Promise<string> {
   const existing = await db.bookingLink.findFirst({
-    where: { userId, active: true, title: { startsWith: 'Practice Risk & Continuity' } },
+    where: { userId, active: true, title: { startsWith: titlePrefix } },
     orderBy: { createdAt: 'asc' },
   })
   if (existing) return existing.slug
+  const template = titlePrefix === BOSS_OUTREACH_BOOKING.title.slice(0, 20) ? BOSS_OUTREACH_BOOKING : OUTREACH_BOOKING
   const link = await db.bookingLink.create({
-    data: { userId, slug: crypto.randomBytes(12).toString('base64url'), active: true, ...OUTREACH_BOOKING },
+    data: { userId, slug: crypto.randomBytes(12).toString('base64url'), active: true, ...template },
   })
   return link.slug
 }
@@ -307,11 +333,18 @@ export async function POST(req: NextRequest) {
       }
       const firstName = (lead.contactName || '').trim().split(/\s+/)[0] || ''
       let mailBody = template.replaceAll('[Name]', firstName || 'Practice Owner')
+      // [Company]: the one fact the engine genuinely holds about this reader.
+      // Neutral use only — the template may say what the call covers for
+      // them; it may not claim research that never happened.
+      mailBody = mailBody.replaceAll('[Company]', lead.company)
       if (mailBody.includes('[BOOK]')) {
         // The booking link: the member's public /book/<slug> page — real
         // slots from their availability, one tap signs the guest up. The
-        // link row is created BEFORE the send so it can never 404.
-        const bookUrl = `${APP_BASE}/book/${await ensureOutreachBookingLink(user.id)}`
+        // link row is created BEFORE the send so it can never 404. A blast
+        // may name its own booking branding (bookingTitle prefix) — the
+        // boss's own campaign books under the Business Hustle link, not the
+        // practice-continuity one.
+        const bookUrl = `${APP_BASE}/book/${await ensureOutreachBookingLink(user.id, str(body?.bookingTitle) || 'Practice Risk & Continuity')}`
         mailBody = mailBody.replaceAll('[BOOK]', bookUrl)
       }
       // The row exists BEFORE the send so the pixel carries its id — the same
