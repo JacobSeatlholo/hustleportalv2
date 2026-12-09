@@ -57,6 +57,11 @@ export type OutgoingMail = {
    *  opt-out law cold mail obeys. The themed chrome renders it in the tail;
    *  plain sends carry it as a line under the body. */
   unsubscribeUrl?: string
+  /** Lane pick: 'ENGINE' forces the platform engine and skips the member's
+   *  connected Gmail entirely. Bulk waves (outreach blasts) ride the engine
+   *  by law — a personal Gmail has daily recipient caps of its own and a
+   *  cold wave would burn the member's own sender reputation. */
+  lane?: 'AUTO' | 'ENGINE'
   /** The mail look the sender picked in the composer. Undefined/'plain' sends
    *  exactly as always (text only); a branded look rides the same body as html
    *  alongside the plain text, on BOTH member lanes (their Gmail + the engine). */
@@ -731,7 +736,7 @@ export async function sendMail(
   // Gmail always sends as the connected account, no masquerading. When the
   // user picked their From in the composer (fromLocal, or a workspace profile),
   // the pick wins and Gmail waits.
-  if (creds && !gmailOnCooldown(userId) && !mail.fromLocal && !mail.projectId) {
+  if (creds && mail.lane !== 'ENGINE' && !gmailOnCooldown(userId) && !mail.fromLocal && !mail.projectId) {
     const r = await sendViaUserGmail(creds, payload)
     if (r.ok) {
       clearGmailFailure(userId)

@@ -301,6 +301,7 @@ export async function POST(req: NextRequest) {
       select: { leadId: true },
     })
     const alreadySent = new Set(priorRows.map((r) => r.leadId!))
+    let quotaStopped = false
     const leads = await db.lead.findMany({
       where: {
         userId: user.id,
@@ -383,6 +384,11 @@ export async function POST(req: NextRequest) {
         body: finalBody,
         pixelUrl: `${APP_BASE}/api/mail/open/${row.id}`,
         unsubscribeUrl: unsub,
+        // Bulk rides the engine lane by law: the member's personal Gmail has
+        // daily recipient caps of its own and a cold wave would burn their
+        // own sender reputation. The engine sends from the verified domain
+        // with bounce and complaint webhooks attached.
+        lane: 'ENGINE',
       })
       await db.emailLog.update({
         where: { id: row.id },
@@ -395,6 +401,14 @@ export async function POST(req: NextRequest) {
       })
       if (!result.ok) {
         results.push({ company: lead.company, email: lead.email!, status: 'FAILED', error: result.error })
+        // A daily-quota refusal means every send left in this run fails the
+        // same way — stop instead of grinding the rest of the batch into
+        // identical FAILED rows. The wave resumes when the quota resets, and
+        // the alreadySent law guarantees nobody gets mailed twice.
+        if (/daily.?quota/i.test(result.error)) {
+          quotaStopped = true
+          break
+        }
         continue
       }
       await spendCredits(user.id, SPEND_ACTIONS.EMAIL_SEND.cents, `Outreach email to ${lead.company} (${blastCampaign})`, 'FEATURE_SPEND')
@@ -418,6 +432,7 @@ export async function POST(req: NextRequest) {
       candidates: leads.length,
       sent,
       failed: results.filter((r) => r.status === 'FAILED').length,
+      ...(quotaStopped ? { stoppedReason: "DAILY_QUOTA — the mail provider's daily sending quota is used up; resume this campaign when it resets (tomorrow) or upgrade the plan at resend.com. Nobody is mailed twice: the alreadySent law holds." } : {}),
       suppressed: suppressed.size,
       spentCents,
       results,
