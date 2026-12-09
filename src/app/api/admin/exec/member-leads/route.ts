@@ -50,7 +50,7 @@ const BOSS_OUTREACH_BOOKING = {
   durationMin: 15,
   bufferMin: 15,
   description:
-    '15 minutes, no obligation, nothing to prepare. We look at who your real customers are in your market, and the Business Hustle engine shows you the actual businesses that need what you sell — real names, phones and websites, checked before they reach your pipeline, not scraped lists. You leave with a clear picture of how your next customers get found, and how the rest of the work (invoicing, tasks, the money view) runs in the same place.',
+    '15 minutes, no obligation, nothing to prepare. I walk you through how local founders are using HustlePortal: the engine finds the businesses in your market that actually need what you sell (real South African companies — names, phones and websites checked before they reach your pipeline, not scraped lists), and the quotes, invoices, tasks and finances run in the same place. You leave knowing whether it fits your business.',
   // Weekday mornings + early afternoons, then BOTH weekend days 09:00–17:00
   // SAST — the boss's own words for the weekend extension.
   avail: JSON.stringify({
@@ -333,10 +333,11 @@ export async function POST(req: NextRequest) {
       }
       const firstName = (lead.contactName || '').trim().split(/\s+/)[0] || ''
       let mailBody = template.replaceAll('[Name]', firstName || 'there')
-      // [Company]: the one fact the engine genuinely holds about this reader.
-      // Neutral use only — the template may say what the call covers for
-      // them; it may not claim research that never happened.
-      mailBody = mailBody.replaceAll('[Company]', lead.company)
+      // [Company Name] (boss's cold wave-1 template, 2026-12-09) and its
+      // [Company] alias: the one fact the engine genuinely holds about this
+      // reader. Neutral use only — the template may say what the reader can
+      // do on the platform; it may not claim research that never happened.
+      mailBody = mailBody.replaceAll('[Company Name]', lead.company).replaceAll('[Company]', lead.company)
       if (mailBody.includes('[BOOK]')) {
         // The booking link: the member's public /book/<slug> page — real
         // slots from their availability, one tap signs the guest up. The
