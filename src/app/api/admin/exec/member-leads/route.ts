@@ -332,7 +332,7 @@ export async function POST(req: NextRequest) {
         continue
       }
       const firstName = (lead.contactName || '').trim().split(/\s+/)[0] || ''
-      let mailBody = template.replaceAll('[Name]', firstName || 'Practice Owner')
+      let mailBody = template.replaceAll('[Name]', firstName || 'there')
       // [Company]: the one fact the engine genuinely holds about this reader.
       // Neutral use only — the template may say what the call covers for
       // them; it may not claim research that never happened.
