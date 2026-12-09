@@ -251,14 +251,26 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'subject and body are required for the blast.' }, { status: 400 })
     }
     const blastCampaign = str(body?.campaign) || 'Sanlam wave-2 outreach'
+    // Stages: a wave may want more than the untouched rows — the boss's own
+    // cold campaign (2026-12-09) includes rows already CONTACTED, a genuine
+    // follow-up to warm faces. Default stays NEW; anything else must be
+    // named on the body and must be a real pipeline stage. The per-campaign
+    // idempotency guard below still means nobody is emailed twice.
+    const ALLOWED_STAGES = ['NEW', 'CONTACTED', 'QUALIFIED', 'QUOTE_SENT']
+    const stages = Array.isArray(body?.stages) && body.stages.length > 0
+      ? (body.stages as unknown[]).map(String).filter((s) => ALLOWED_STAGES.includes(s))
+      : ['NEW']
+    if (stages.length === 0) {
+      return NextResponse.json({ error: `stages must be some of: ${ALLOWED_STAGES.join(', ')}.` }, { status: 400 })
+    }
     const leads = await db.lead.findMany({
-      where: { userId: user.id, stage: 'NEW', email: { not: null } },
+      where: { userId: user.id, stage: { in: stages }, email: { not: null } },
       select: { id: true, company: true, contactName: true, email: true },
       orderBy: { createdAt: 'asc' },
       take: 100,
     })
     if (leads.length === 0) {
-      return NextResponse.json({ error: 'No contactable NEW leads to blast.' }, { status: 400 })
+      return NextResponse.json({ error: `No contactable leads in stage(s) ${stages.join('/')} to blast.` }, { status: 400 })
     }
     const wallet = await db.wallet.findUnique({ where: { userId: user.id } })
     const need = leads.length * SPEND_ACTIONS.EMAIL_SEND.cents
@@ -528,7 +540,9 @@ export async function POST(req: NextRequest) {
 // GET /api/admin/exec/member-leads?email=... — the campaign lens: what the
 // member's pool holds right now (stage counts + the newest rows), so the
 // boss can verify a load landed before telling the member. ?take= raises the
-// row cap for big pools (default 20, max 200).
+// row cap for big pools (default 20, max 200); ?skip= pages past it, so an
+// audit of a thousand-row book reads every row in slices instead of
+// pretending the first page was the whole book.
 export async function GET(req: NextRequest) {
   const gate = await requireExec()
   if (!gate.ok) return gate.res
@@ -537,6 +551,7 @@ export async function GET(req: NextRequest) {
   const email = str(url.searchParams.get('email'))?.toLowerCase()
   const userIdParam = str(url.searchParams.get('userId'))
   const take = Math.min(Math.max(Number(url.searchParams.get('take')) || 20, 1), 200)
+  const skip = Math.min(Math.max(Number(url.searchParams.get('skip')) || 0, 0), 10_000)
   if (!email && !userIdParam) {
     return NextResponse.json({ error: 'Name the member: email or userId.' }, { status: 400 })
   }
@@ -552,6 +567,7 @@ export async function GET(req: NextRequest) {
       where: { userId: user.id },
       orderBy: { createdAt: 'desc' },
       take,
+      skip,
       select: { id: true, company: true, contactName: true, email: true, phone: true, city: true, industry: true, website: true, stage: true, source: true, notes: true, createdAt: true },
     }),
     db.lead.count({ where: { userId: user.id } }),
